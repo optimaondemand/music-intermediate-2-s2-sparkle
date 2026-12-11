@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Marking the Beating Patterns</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.mg{display:grid;gap:6px;margin:12px auto;max-width:680px}
+.mg .nc{border:3px solid var(--line);border-radius:14px;background:#fff;text-align:center;padding:6px 2px;font-weight:800;font-size:15px;min-height:104px;display:grid;place-items:center}
+.mg .nc svg{height:56px;width:auto}
+.mg .nc.now{border-color:var(--green);box-shadow:0 0 0 5px var(--green-l)}
+.mg .bn{text-align:center;font-weight:900;color:var(--purple);font-size:18px}
+.mg .bn.now{color:var(--green)}
+.cardnote svg{height:60px;width:auto}
+.bank button{margin:5px;font-size:17px;display:inline-flex;align-items:center;gap:8px}
+.bank svg{height:32px;width:auto}
+.sum{font-size:26px;font-weight:900;text-align:center;color:var(--purple)}
+.cmp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sig button,.pick button{font-size:20px;font-weight:900}
+canvas{display:block;margin:0 auto;background:#fff;border:2px solid var(--line);border-radius:16px;max-width:100%;touch-action:none}
+.rub{width:100%;border-collapse:collapse;margin:8px 0}.rub td,.rub th{border:2px solid var(--line);padding:8px;text-align:left}
+.shapes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.shapes figure{margin:0;text-align:center;font-weight:900;font-size:19px;max-width:210px}
+.shapes svg{width:200px;height:150px;background:#fff;border:3px solid var(--line);border-radius:14px}
+.shapes figcaption{font-size:16px;font-weight:700;color:#556}
+.room{border-radius:22px;padding:14px;background:radial-gradient(ellipse at 50% 120%,#3b2a1a 0 30%,#1a1410 31%,#0c0a14 72%);color:#fff;text-align:center;margin:12px 0}
+.room canvas{background:#17121f;border-color:rgba(255,255,255,.25)}
+.tapbtn{width:240px;height:100px;border-radius:22px;font-size:26px;font-weight:900;margin:10px 0}
+</style></head>
+<body data-lesson="mi2s2-w23-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 2 · Marking the Beating Patterns</a></h1><div class="meta">Week 23 · The Conductor's Baton · Lesson 2 of 3 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="The Three Shapes">
+  <h2>🔺 The three beating shapes</h2>
+  <div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to say the two rules every conducting pattern follows.</li><li>I will be able to name the moves of the 2/4, 3/4 and 4/4 patterns.</li><li>I will be able to draw each pattern and mark the downbeat and the upbeat.</li></ul></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>A <b>conducting pattern</b>, also called a <b>beating pattern</b>, is a shape you draw in the air with one hand to mark each beat in a measure. The number on top of the time signature tells you how many beats are in each measure, so it tells you which pattern to draw.</div></div>
+  <p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div>
+  <div class="grid g2"><div class="card"><div style="font-size:44px">⬇️</div><div class="word">Rule 1</div><p>Beat 1 is always a clear motion <b>down</b>. It is the strongest beat, called the <b>downbeat</b>.</p></div><div class="card"><div style="font-size:44px">⬆️</div><div class="word">Rule 2</div><p>The last beat of the measure always <b>rises</b> back up. It is the <b>upbeat</b>. It gets you ready for the next downbeat.</p></div></div>
+  <div class="shapes" id="shapes"></div>
+  <div class="act"><span class="num">2</span><h3>Trace each pattern</h3><p>Pick a pattern. Press start. Follow the gold dot with your finger on the screen, then with your whole hand. Count out loud.</p><div class="choice sig" id="tsig"><button data-n="2">2/4</button><button data-n="3">3/4</button><button data-n="4" class="right">4/4</button></div><canvas id="tv" width="420" height="300"></canvas><p style="text-align:center"><b>Count:</b> <span id="tcnt" style="font-size:34px;color:var(--purple);font-weight:900">-</span></p><div class="cmp"><button class="btn green" id="tgo">▶ Start</button><button class="btn ghost" id="thalt">■ Stop</button></div></div>
+  <div class="act g"><span class="num">3</span><h3>Check the shapes</h3><p><b>1.</b> The number on top of the time signature tells you...</p><div class="choice" data-q="top" data-label="What the top number tells" data-ans="How many beats are in each measure" data-ok="Yes! The top number is the number of beats in each measure, so it picks the pattern." data-no="Look at 3/4. The top number is 3. What does it count?"><button>How long each beat lasts</button><button>How many beats are in each measure</button><button>How fast to play</button><button>Which note to start on</button></div><p><b>2.</b> Which pattern is used in waltzes?</p><div class="choice" data-q="waltz" data-label="Pattern used in waltzes" data-ans="3/4" data-ok="Yes! Waltzes count 1, 2, 3 and use the 3/4 triangle." data-no="Waltzes have three beats in each measure."><button>2/4</button><button>3/4</button><button>4/4</button></div><p><b>3.</b> Which pattern is the most common one?</p><div class="choice" data-q="common" data-label="Most common pattern" data-ans="4/4" data-ok="Yes! 4/4 is the most common pattern: down, in, out, up." data-no="It is the one with four beats in each measure."><button>2/4</button><button>3/4</button><button>4/4</button></div></div>
+  <h3>Watch: Basic conducting patterns</h3>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/DGGtadUAGDc" title="Basic conducting patterns" allowfullscreen></iframe></div>
+  <p class="credit"><a href="https://www.youtube.com/watch?v=DGGtadUAGDc" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+  <details class="ask"><summary>💬 Ask Ms. Melody</summary>
+    <div class="qs"><button data-a="The downbeat is beat 1 and moves down. The upbeat is the last beat of the measure and moves up to get ready for the next downbeat.">What is the difference between the downbeat and the upbeat?</button><button data-a="It has three beats: down, out, up. If you connect those three points, your hand traces a triangle.">Why does 3/4 make a triangle?</button><button data-a="Most conductors use the right hand for the beat. Use whichever hand feels comfortable and keep it steady.">Do I use my left or right hand?</button><button data-a="Rising up gets your hand back to the top, ready to drop for the next downbeat. It also tells the players the next measure is coming.">Why does the last beat go up?</button></div>
+    <div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Draw and Label →</button></div>
+</section>
+<section class="tab" data-title="Draw and Label">
+  <h2>✏️ Draw and label the patterns</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Now draw each pattern yourself. Pick a time signature. Press and drag inside the box. <b>Start at the top</b>, make beat 1 go <b>down</b>, and end with your hand going <b>up</b>. When you let go, I will check your drawing and save it for your PDF.</div></div>
+  <div class="act"><span class="num">4</span><h3>Draw it</h3><div class="choice sig" id="dsigs"><button data-n="2">2/4</button><button data-n="3">3/4</button><button data-n="4" class="right">4/4</button></div><canvas id="dv" width="420" height="320" style="cursor:crosshair"></canvas><div class="fb" id="dfb"></div><div style="text-align:center"><button class="btn ghost" id="dguide">👀 Show or hide the guide</button> <button class="btn ghost" id="dclr">↺ Clear</button></div></div>
+  <div class="act g"><span class="num">5</span><h3>Label the beats</h3><p>Label each pattern in words. Number every beat and say which way the hand moves.</p><textarea id="ans-moves" data-save="moves" data-label="The moves of each pattern" placeholder="2/4: 1 down, 2 up
+3/4: 1 ..., 2 ..., 3 ...
+4/4: 1 ..., 2 ..., 3 ..., 4 ..."></textarea></div>
+  <div class="act g4"><span class="num">6</span><h3>⭐ Grade 4 Challenge</h3><p>Hide the guide and draw all three patterns from memory, one after another, until each one gets both checkmarks. Then explain in 3 to 5 sentences how the 2/4, 3/4 and 4/4 patterns are alike and how they are different. Be sure to mention the downbeat and the upbeat.</p><textarea id="ans-g4alike" data-save="g4alike" data-label="Grade 4 Challenge: alike and different" placeholder="The three patterns are alike because ... They are different because ..."></textarea></div>
+  <p class="ainote">Your teacher may ask for a photo of the patterns you draw on paper. You can also use the drawings saved here in your PDF.</p>
+  <div class="next"><button class="btn">Continue to Mirror the Conductor →</button></div>
+</section>
+<section class="tab" data-title="Mirror the Conductor">
+  <h2>🪞 Mirror the conductor</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Step into the rehearsal room. The gold dot is the conductor's hand. <b>Tap the big button exactly when the dot reaches each numbered point.</b> Beat 1 is the dot at the bottom. You get four clicks to set the speed first.</div></div>
+  <div class="room" id="room" data-obl-immersive="rehearsal room: mirror the conductor and tap on each beat of 2/4, 3/4 and 4/4"><div class="choice" id="msig" style="justify-content:center"><button data-n="2">2/4</button><button data-n="3">3/4</button><button data-n="4" class="right">4/4</button></div><div class="choice" id="mtmp" style="justify-content:center"><button data-ms="900">Slow</button><button data-ms="700" class="right">Medium</button></div><canvas id="mc" width="420" height="300"></canvas><div><button class="btn tapbtn" id="mtap">👆 TAP ON THE BEAT</button></div><div class="fb" id="mfb" style="color:#1d2330"></div><button class="btn green" id="mgo">▶ Start (4 measures)</button></div>
+  <div class="act g"><span class="num">7</span><h3>Think about it</h3><p>What does mirroring the conductor teach your hands and feet?</p><div class="choice" data-q="mir" data-label="Why mirror the conductor" data-ans="To land on every beat at the right time" data-ok="Yes! Good musicians arrive on the beat together." data-no="Think about the gold dot. Where should your tap land?"><button>To land on every beat at the right time</button><button>To play faster than the conductor</button><button>To skip beat 1</button><button>To change the time signature</button></div></div>
+  <div class="next"><button class="btn">Continue to Mid-Quarter Check 2 →</button></div>
+</section>
+<section class="tab" data-title="Mid-Quarter Check 2">
+  <h2>⭐ Mid-Quarter Check, part 2</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Here are three more questions for the mid-quarter check. They look back at Module 21 and at this week.</div></div>
+  <div class="act g"><span class="num">8</span><h3>Questions 5 to 7</h3><p><b>5.</b> Many K-Pop songs repeat a catchy section called the...</p><div class="choice" data-q="mq5" data-label="Mid-Quarter Check 5: the chorus" data-ans="chorus" data-ok="Yes! The chorus (or hook) is the catchy part that repeats in the song." data-no="Not quite. The part that repeats and gets stuck in your head is the chorus."><button>measure</button><button>staff</button><button>chorus</button><button>clef</button></div><p><b>6.</b> In every conducting pattern, beat 1 always moves in which direction?</p><div class="choice" data-q="mq6" data-label="Mid-Quarter Check 6: direction of beat 1" data-ans="down" data-ok="Right! Beat 1 is a clear downward motion, called the downbeat." data-no="Try again. The strongest beat, beat 1, always moves down."><button>up</button><button>out to the side</button><button>in a circle</button><button>down</button></div><p><b>7.</b> Which conducting pattern makes the shape of a triangle (down, out, up)?</p><div class="choice" data-q="mq7" data-label="Mid-Quarter Check 7: triangle pattern" data-ans="the 3/4 pattern" data-ok="Yes! The 3/4 pattern is down, out, up, which traces a triangle." data-no="Not quite. Count to three: down, out, up makes a triangle. That is 3/4."><button>the 3/4 pattern</button><button>the 2/4 pattern</button><button>the 4/4 pattern</button><button>the 5/4 pattern</button></div></div>
+  <div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+  <h2>📝 My notes</h2>
+  <div class="act g"><span class="num">9</span><h3>Which of the three patterns was easiest for you to draw? Which was trickiest? Why?</h3><textarea id="ans-easy" data-save="easy" data-label="Easiest and trickiest pattern" placeholder="The ... pattern was easiest because ... The ... pattern was trickiest because ..."></textarea><h3>What did you learn from mirroring the conductor?</h3><textarea id="ans-mirror" data-save="mirror" data-label="Mirroring the conductor" placeholder="When I mirrored the conductor, I ..."></textarea></div>
+  <div class="act"><span class="num">10</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I traced each pattern.</label><label><input type="checkbox"> I drew at least one pattern and got both checkmarks.</label><label><input type="checkbox"> I labeled the beats in words.</label><label><input type="checkbox"> I tried the rehearsal room.</label><label><input type="checkbox"> I answered Questions 5 to 7.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Your hand knows the shapes! Next you will read music and conduct at the same time.</div></div>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+
+window.markDone=window.markDone||function(){};
+function tn(f,d=.4,v=.18,type='triangle'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const $=id=>document.getElementById(id);
+const sv=(k,v)=>localStorage.setItem(LID+':'+k,JSON.stringify(v)), ld=(k,d)=>{try{const v=localStorage.getItem(LID+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const PATS={2:[[210,235],[210,70]],3:[[210,235],[340,165],[210,70]],4:[[210,235],[90,170],[340,170],[210,70]]};
+function drawPat(cx,n,pos,showNums=true){cx.clearRect(0,0,420,300);const p=PATS[n];cx.strokeStyle='#d9d2e8';cx.lineWidth=8;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();cx.moveTo(p[p.length-1][0],p[p.length-1][1]);p.forEach(q=>cx.lineTo(q[0],q[1]));cx.stroke();
+ if(showNums)p.forEach((q,i)=>{cx.fillStyle='#6b4e9e';cx.font='bold 22px Segoe UI';cx.fillText(i+1,q[0]+14,q[1]+8);});
+ if(pos){cx.fillStyle='#c9a227';cx.beginPath();cx.arc(pos[0],pos[1],16,0,7);cx.fill();}}
+/* the gold dot sits on beat b at the moment of the beat, then travels to the next point */
+function conduct(o){const cx=o.cv.getContext('2d');let raf=null,last=-1,dead=false;const t0=performance.now();
+ function stop(){dead=true;cancelAnimationFrame(raf);}
+ const f=now=>{if(dead)return;const e=(now-t0)/o.beat-(o.countIn||0);
+  if(e<0){const b=Math.floor(e+(o.countIn||0));if(b!==last){last=b;click(b===0);o.onCount&&o.onCount(b);}drawPat(cx,o.n,null);raf=requestAnimationFrame(f);return;}
+  const bi=Math.floor(e);if(bi>=o.total){stop();drawPat(cx,o.n,null);o.done&&o.done();return;}
+  const b=bi%o.n,fr=e-bi,p=PATS[o.n],a=p[b],z=p[(b+1)%o.n],ease=fr*fr*(3-2*fr);
+  drawPat(cx,o.n,[a[0]+(z[0]-a[0])*ease,a[1]+(z[1]-a[1])*ease-Math.sin(fr*Math.PI)*14]);
+  if(bi!==last){last=bi;click(b===0);o.onBeat&&o.onBeat(bi,b);}
+  raf=requestAnimationFrame(f);};
+ raf=requestAnimationFrame(f);return stop;}
+
+
+/* shape pictures */
+const MVN={2:['down','up'],3:['down','out','up'],4:['down','in','out','up']},USE={2:'Used in marches. Down on 1, up on 2.',3:'Used in waltzes. Down on 1, out on 2, up on 3.',4:'The most common pattern. Down, in, out, up.'};
+function shapeSvg(n){const p=PATS[n].map(q=>[q[0]*200/420,q[1]*150/300]);let h='<svg viewBox="0 0 200 150" role="img" aria-label="'+n+'/4 pattern"><defs><marker id="ar'+n+'" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#6b4e9e"/></marker></defs>';
+ const seg=[];for(let i=0;i<n;i++){const a=p[i],z=p[(i+1)%n];seg.push([a,z]);}
+ seg.forEach(([a,z],i)=>{const dx=z[0]-a[0],dy=z[1]-a[1],L=Math.hypot(dx,dy)||1;h+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+(z[0]-dx/L*8)+'" y2="'+(z[1]-dy/L*8)+'" stroke="#6b4e9e" stroke-width="3" marker-end="url(#ar'+n+')" opacity="'+(i===n-1?.45:1)+'"/>';});
+ p.forEach((q,i)=>{h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(i===0?9:7)+'" fill="'+(i===0?'#c9a227':'#fff')+'" stroke="#6b4e9e" stroke-width="3"/><text x="'+q[0]+'" y="'+(q[1]+4)+'" text-anchor="middle" font-size="11" font-weight="900" fill="#1d2330">'+(i+1)+'</text>';});
+ return h+'</svg>';}
+$('shapes').innerHTML=[2,3,4].map(n=>'<figure>'+shapeSvg(n)+'<div>'+n+'/4 pattern</div><figcaption>'+n+' beats: '+MVN[n].join(', ')+'.<br>'+USE[n]+'</figcaption></figure>').join('');
+/* trace */
+const tv=$('tv'),tcx=tv.getContext('2d');let tn_=4,tstop=null;
+function haltT(){if(tstop){tstop();tstop=null;}$('tcnt').textContent='-';drawPat(tcx,tn_,null);}
+document.querySelectorAll('#tsig button').forEach(b=>b.onclick=()=>{tn_=+b.dataset.n;document.querySelectorAll('#tsig button').forEach(x=>x.classList.remove('right'));b.classList.add('right');haltT();const d=ld('traced',[]);if(!d.includes(tn_)){d.push(tn_);sv('traced',d);}});
+$('thalt').onclick=haltT;
+$('tgo').onclick=()=>{haltT();const d=ld('traced',[]);if(!d.includes(tn_)){d.push(tn_);sv('traced',d);}tstop=conduct({cv:tv,n:tn_,beat:750,countIn:0,total:tn_*4,onBeat:(bi,b)=>{$('tcnt').textContent=b+1;},done:()=>{$('tcnt').textContent='-';}});};
+drawPat(tcx,4,null);
+/* drawing */
+const dv=$('dv'),cx=dv.getContext('2d'),dfb=$('dfb');
+const GP={2:[[210,250],[210,70]],3:[[210,250],[340,190],[210,70]],4:[[210,250],[90,190],[340,190],[210,70]]};
+let dn=4,guide=true,pts=[],drawing=false;
+function arrow(x1,y1,x2,y2){const a=Math.atan2(y2-y1,x2-x1),mx=(x1+x2)/2,my=(y1+y2)/2;cx.fillStyle='#b9a9d6';cx.beginPath();cx.moveTo(mx+12*Math.cos(a),my+12*Math.sin(a));cx.lineTo(mx-8*Math.cos(a)+8*Math.sin(a),my-8*Math.sin(a)-8*Math.cos(a));cx.lineTo(mx-8*Math.cos(a)-8*Math.sin(a),my-8*Math.sin(a)+8*Math.cos(a));cx.fill();}
+function redraw(){cx.clearRect(0,0,420,320);cx.fillStyle='#fff';cx.fillRect(0,0,420,320);
+ if(guide){const p=GP[dn];cx.strokeStyle='#e5def0';cx.lineWidth=10;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();cx.moveTo(p[0][0],p[0][1]);p.forEach(q=>cx.lineTo(q[0],q[1]));cx.stroke();for(let i=0;i<p.length-1;i++)arrow(p[i][0],p[i][1],p[i+1][0],p[i+1][1]);p.forEach((q,i)=>{cx.fillStyle='#6b4e9e';cx.font='bold 22px Segoe UI';cx.fillText(i+1,q[0]+14,q[1]+8);});}
+ if(pts.length>1){cx.strokeStyle='#c9a227';cx.lineWidth=7;cx.lineJoin='round';cx.beginPath();cx.moveTo(pts[0][0],pts[0][1]);pts.forEach(q=>cx.lineTo(q[0],q[1]));cx.stroke();cx.fillStyle='#1f3a63';cx.beginPath();cx.arc(pts[0][0],pts[0][1],9,0,7);cx.fill();}}
+function pos(e){const r=dv.getBoundingClientRect();return[(e.clientX-r.left)*420/r.width,(e.clientY-r.top)*320/r.height];}
+dv.onpointerdown=e=>{drawing=true;pts=[pos(e)];dv.setPointerCapture(e.pointerId);dfb.className='fb';dfb.textContent='';redraw();};
+dv.onpointermove=e=>{if(!drawing)return;pts.push(pos(e));redraw();};
+dv.onpointerup=()=>{if(!drawing)return;drawing=false;judge();};
+function judge(){if(pts.length<8){dfb.className='fb no';dfb.textContent='Draw a longer path. Press, drag, and let go at the end.';return;}
+ const k=Math.max(3,Math.floor(pts.length/4)),a=pts[0],b=pts[k],z=pts[pts.length-1],y=pts[pts.length-1-Math.floor(pts.length/5)];
+ const downFirst=(b[1]-a[1])>25,upLast=(z[1]-y[1])<-10;
+ const msg=[downFirst?'✓ Beat 1 moved down.':'✗ Beat 1 should move down first. Start at the top and drop your hand.',upLast?'✓ The last move went up, ready for the next downbeat.':'✗ The last move should go up, back to the top.'];
+ const ok=downFirst&&upLast;dfb.className='fb '+(ok?'ok':'no');dfb.textContent=msg.join(' ');
+ if(ok){chime();const d=ld('drew',[]);if(!d.includes(dn)){d.push(dn);sv('drew',d);}if(!guide){const h=ld('hidden',[]);if(!h.includes(dn)){h.push(dn);sv('hidden',h);}}try{sv('img'+dn,dv.toDataURL('image/png'));}catch(e){}}}
+document.querySelectorAll('#dsigs button').forEach(b=>b.onclick=()=>{dn=+b.dataset.n;pts=[];dfb.className='fb';dfb.textContent='';document.querySelectorAll('#dsigs button').forEach(x=>x.classList.remove('right'));b.classList.add('right');redraw();});
+$('dguide').onclick=()=>{guide=!guide;redraw();};$('dclr').onclick=()=>{pts=[];dfb.className='fb';dfb.textContent='';redraw();};
+redraw();
+/* mirror room */
+const mc=$('mc'),mcx=mc.getContext('2d'),mfb=$('mfb');let mn=4,mms=700,mstop=null,beatT=[],hit=[],armed=false;
+function haltM(){if(mstop){mstop();mstop=null;}armed=false;drawPat(mcx,mn,null);}
+document.querySelectorAll('#msig button').forEach(b=>b.onclick=()=>{mn=+b.dataset.n;document.querySelectorAll('#msig button').forEach(x=>x.classList.remove('right'));b.classList.add('right');haltM();});
+document.querySelectorAll('#mtmp button').forEach(b=>b.onclick=()=>{mms=+b.dataset.ms;document.querySelectorAll('#mtmp button').forEach(x=>x.classList.remove('right'));b.classList.add('right');haltM();});
+$('mgo').onclick=()=>{haltM();beatT=[];hit=[];mfb.className='fb';mfb.textContent='Listen to the four clicks...';
+ mstop=conduct({cv:mc,n:mn,beat:mms,countIn:4,total:mn*4,onCount:b=>{armed=false;},onBeat:(bi,b)=>{armed=true;beatT[bi]=performance.now();mfb.textContent='Beat '+(b+1);},
+  done:()=>{const n=beatT.length,h=hit.filter(Boolean).length;mfb.className='fb '+(h>=n*.7?'ok':'no');mfb.textContent='You landed '+h+' of '+n+' beats. '+(h>=n*.7?'Your taps mirrored the conductor!':'Try again. Watch the dot reach each number, then tap.');const d=ld('mirror',{});d[mn+'/4']=h+' of '+n;sv('mirror',d);if(h>=n*.7)chime();armed=false;}});};
+$('mtap').onclick=()=>{const now=performance.now();tn(660,.1,.2);if(!armed)return;let best=-1,bd=1e9;beatT.forEach((t,i)=>{if(t===undefined)return;const dd=Math.abs(now-t);if(dd<bd){bd=dd;best=i;}});if(best>=0&&bd<260&&!hit[best])hit[best]=1;};
+drawPat(mcx,4,null);
+window.pdfExtra=()=>{let h='<h3>My drawings</h3>';let any=false;[2,3,4].forEach(n=>{const u=ld('img'+n,null);if(u){any=true;h+='<p><b>'+n+'/4</b><br><img src="'+u+'" style="width:260px;border:1px solid #999"></p>';}});if(!any)h+='<p>(none saved)</p>';const m=ld('mirror',{});return h+'<h3>Mirror the conductor</h3><p>'+(Object.keys(m).map(k=>k+': '+m[k]).join('<br>')||'(not tried)')+'</p>';};
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w23-l2-marking-the-beating-patterns", "title": "Lesson 2 · Marking the Beating Patterns", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.4.C.2.1","role":"assess"}],"blocks":{"the-three-beating-shapes":{"hash":"bcc2c31003b4","tags":[{"fw":"fl","code":"MU.4.C.2.1","role":"teach"}]},"your-name":{"hash":"12e656054b19","tags":[{"fw":"fl","code":"MU.4.C.2.1","role":"teach"}]},"check-the-shapes":{"hash":"aa7513e64e24","tags":[{"fw":"fl","code":"MU.4.C.2.1","role":"assess"}]},"draw-and-label-the-patterns":{"hash":"e40fe40355ec","tags":[{"fw":"fl","code":"MU.4.C.2.1","role":"practice"}]},"draw-it":{"hash":"c6e9170073a5","tags":[{"fw":"fl","code":"MU.4.C.2.1","role":"assess"}]},"questions-5-to-7":{"hash":"4be0a9ef1709","tags":[{"fw":"fl","code":"MU.4.C.2.1","role":"assess"}]}}}</script>
+</body></html>

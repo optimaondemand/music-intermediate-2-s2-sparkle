@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Composers and Form Review</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stf{position:relative;height:150px;background:#fff;border:2px solid var(--line);border-radius:16px;margin:10px auto;max-width:100%;overflow:hidden}
+.stf .ln{position:absolute;left:12px;right:12px;height:2px;background:var(--navy)}
+.stf .clef{position:absolute;left:14px;top:20px;font-size:84px;line-height:1;color:var(--navy);font-family:"Segoe UI Symbol","Noto Music","Apple Symbols",serif}
+.stf .nt{position:absolute;width:24px;height:16px;border-radius:50%;background:var(--navy);transform:rotate(-15deg)}
+.stf .nt.hl{background:var(--purple)}
+.stf .stem{position:absolute;width:2px;height:44px;background:var(--navy)}
+.stf .lg{position:absolute;height:2px;width:40px;background:var(--navy)}
+.stf .ac{position:absolute;font-size:28px;line-height:1;color:var(--navy);font-weight:700}
+.stf .row{position:absolute;left:80px;right:0;height:16px;cursor:pointer}
+.stf .row:hover{background:rgba(107,78,158,.18)}
+.stf .row.pick{background:rgba(201,162,39,.35)}
+.piano{position:relative;display:flex;width:max-content;margin:12px auto;max-width:100%}
+.piano .wk{width:62px;height:190px;border:2px solid var(--navy);border-radius:0 0 10px 10px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:800;color:var(--navy);cursor:pointer;font-size:16px}
+.piano .wk.on{background:var(--purple-l);border-color:var(--purple)}
+.piano .wk.glow{background:#f6e7b0}
+.piano .bk{position:absolute;top:0;width:38px;height:116px;background:var(--navy);border-radius:0 0 8px 8px;cursor:pointer;border:0}
+.piano .bk.on{background:var(--purple)}
+.sorter .pool{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;min-height:48px}
+.sorter .it{border:3px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.sorter .it.sel{border-color:var(--gold);box-shadow:0 0 0 4px #f6e7b0}
+.sorter .it.done{border-color:var(--green);background:var(--green-l);cursor:default}
+.sorter .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sorter .bin{border:3px dashed var(--line);border-radius:16px;padding:10px;min-height:120px;background:#fff;cursor:pointer}
+.sorter .bin h4{margin:0 0 6px;color:var(--navy);font-size:19px}
+.sorter .bin .drop{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bin:hover{border-color:var(--purple)}
+.stepgrid{display:grid;gap:6px;margin:8px 0}
+.stepgrid .r{display:flex;gap:6px;align-items:center}
+.stepgrid .lab{width:110px;font-weight:800;color:var(--navy);font-size:16px}
+.stepgrid .st{width:44px;height:44px;border:3px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:16px}
+.stepgrid .st.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.stepgrid .st.now{box-shadow:0 0 0 4px var(--green)}
+.stepgrid .st.q{margin-left:10px}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.blk{border:3px solid var(--purple);background:var(--purple-l);border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;font-weight:800;color:var(--navy);cursor:pointer}
+.bar4{display:flex;gap:4px;height:64px;border:3px solid var(--navy);border-radius:12px;padding:4px;background:#fff;margin:8px 0}
+.bar4 .seg{height:100%;border-radius:8px;background:var(--gold);color:#2a1d05;font-weight:800;display:grid;place-items:center;font-size:15px;text-align:center;overflow:hidden}
+.bar4 .seg.rest{background:#d9d3e6;color:var(--navy)}
+.beatrow{display:flex;gap:6px;margin:6px 0}
+.beatrow i{flex:1;text-align:center;font-style:normal;font-weight:800;color:var(--navy);font-size:16px;border-bottom:3px solid var(--line)}
+.room{position:relative;border-radius:22px;padding:18px;background:radial-gradient(ellipse at 50% 120%,#5a3a1a 0 28%,#1a1410 62%,#0c0a14);margin:12px 0;color:#fff}
+.room h3{color:#e8cf7a;margin:0 0 8px;text-align:center}
+.room .stn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.room .s{border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:16px;padding:10px;text-align:center;cursor:pointer;color:#fff;font:inherit;font-weight:800;font-size:17px}
+.room .s img{display:block;margin:0 auto 6px;height:110px;max-width:100%;object-fit:contain;background:#e9e2d0;border-radius:8px}
+.room .s.on{border-color:var(--gold);background:rgba(201,162,39,.3);box-shadow:0 0 28px 6px rgba(201,162,39,.45)}
+.room .s.seen::after{content:" ✓";color:#9fe3b8}
+.room .info{margin-top:12px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:14px;padding:12px 16px;min-height:70px;font-size:18px}
+.sym{font-size:40px;line-height:1.1}
+.tri{width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-bottom:76px solid #cfd6dd;margin:14px auto 20px}
+.bigbtn{font-size:20px;padding:12px 22px}
+</style></head>
+<body data-lesson="mi2s2-w35-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 2 · Composers and Form Review</a></h1><div class="meta">Week 35 · The Grand Finale · Lesson 2 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Hall of Musicians">
+<h2>🏛️ The Hall of Musicians</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to match a famous composer or musician to what they are known for.</li><li>I will be able to name the form of a song: AB, ABA, or verse and chorus.</li><li>I will be able to build my own song form with an A part and a B part.</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Welcome to the Hall of Musicians! You met five musicians this year. Each one has a room. Walk through every room and see what you remember.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="act g"><span class="num">2</span><h3>Visit all five rooms</h3><div class="room" id="hall" data-obl-immersive="walk-through: the Hall of Musicians with five rooms"><h3>The Hall of Musicians</h3><div class="stn" id="hstn"></div><div class="info" id="hinfo">Tap a door to walk into a room and meet a musician.</div></div><p><b id="hseen">Rooms visited: 0 of 5</b></p></div><p class="cr" style="text-align:center;font-size:12.5px;color:#8a7a5a">Portraits: Vivaldi (portrait made in 1725), Mozart by Barbara Krafft (1819), Beethoven by Joseph Karl Stieler (1820), Louis Armstrong (photo by a New York World-Telegram and the Sun photographer, Library of Congress). All public domain, via Wikimedia Commons or the Library of Congress.</p><div class="act"><span class="num">3</span><h3>Who kept going?</h3><p>Which composer kept writing music even after he became deaf?</p><div class="choice" data-q="deaf" data-label="Composer who kept composing after losing his hearing" data-ans="Beethoven" data-ok="Yes! Beethoven kept composing after he lost his hearing. That took perseverance." data-no="Try again. This composer could not hear well but still wrote great music."><button>Mozart</button><button>Louis Armstrong</button><button>Beethoven</button><button>Dave Brubeck</button></div><p>Louis Armstrong is famous as a...</p><div class="choice" data-q="satch" data-label="What Louis Armstrong is famous as" data-ans="Jazz trumpet player and singer" data-ok="Yes! Louis Armstrong was a famous jazz trumpet player and singer." data-no="Not quite. Louis Armstrong played jazz trumpet and sang."><button>Piano teacher</button><button>Drummer only</button><button>Jazz trumpet player and singer</button><button>Violin maker</button></div></div>
+<div class="next"><button class="btn">Continue to Who Am I →</button></div>
+</section>
+<section class="tab" data-title="Who Am I">
+<h2>🕵️ Who am I?</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Five clues, five musicians. Read each clue and pick who it is. Use what you saw in the hall.</div></div><div class="act g"><span class="num">4</span><h3>Clue 1</h3><p>He wrote music as a young child.</p><div class="choice" data-q="who1" data-label="Clue 1: who am I" data-ans="Mozart" data-ok="Yes! That is Mozart." data-no="Think back to the room in the hall. Which musician matches this clue?"><button>Beethoven</button><button>Mozart</button><button>Vivaldi</button><button>Louis Armstrong</button></div></div><div class="act"><span class="num">5</span><h3>Clue 2</h3><p>He wrote jazz in unusual time signatures.</p><div class="choice" data-q="who2" data-label="Clue 2: who am I" data-ans="Dave Brubeck" data-ok="Yes! That is Dave Brubeck." data-no="Think back to the room in the hall. Which musician matches this clue?"><button>Louis Armstrong</button><button>Mozart</button><button>Dave Brubeck</button><button>Beethoven</button></div></div><div class="act g"><span class="num">6</span><h3>Clue 3</h3><p>He was a famous jazz trumpet player and singer.</p><div class="choice" data-q="who3" data-label="Clue 3: who am I" data-ans="Louis Armstrong" data-ok="Yes! That is Louis Armstrong." data-no="Think back to the room in the hall. Which musician matches this clue?"><button>Louis Armstrong</button><button>Dave Brubeck</button><button>Vivaldi</button><button>Beethoven</button></div></div><div class="act"><span class="num">7</span><h3>Clue 4</h3><p>He kept composing even after he lost his hearing.</p><div class="choice" data-q="who4" data-label="Clue 4: who am I" data-ans="Beethoven" data-ok="Yes! That is Beethoven." data-no="Think back to the room in the hall. Which musician matches this clue?"><button>Mozart</button><button>Vivaldi</button><button>Dave Brubeck</button><button>Beethoven</button></div></div><div class="act g"><span class="num">8</span><h3>Clue 5</h3><p>He lived in Venice, Italy, and wrote The Four Seasons.</p><div class="choice" data-q="who5" data-label="Clue 5: who am I" data-ans="Vivaldi" data-ok="Yes! That is Vivaldi." data-no="Think back to the room in the hall. Which musician matches this clue?"><button>Vivaldi</button><button>Mozart</button><button>Louis Armstrong</button><button>Dave Brubeck</button></div></div>
+<div class="next"><button class="btn">Continue to Name the Form →</button></div>
+</section>
+<section class="tab" data-title="Name the Form">
+<h2>🎭 Name the form</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Form is the plan of a song: how its parts are arranged. We give each different part a letter. A new letter means a section that sounds different. Press play and listen for the parts.</div></div><div class="act"><span class="num">9</span><h3>Words for form</h3><p><b>AB form</b>: a first part (A), then a different second part (B). <b>ABA form</b>: part A, then part B, then part A comes back. In many songs the <b>verse</b> tells the story and changes words, while the <b>chorus</b> repeats with the same words. A <b>phrase</b> is one short musical sentence inside a part.</p><button class="btn green" data-f="AB">▶ Hear an example in AB</button> <button class="btn green" data-f="ABA">▶ Hear an example in ABA</button><div class="beatrow" id="fshow"><i>?</i><i>?</i><i>?</i></div></div><div class="act g"><span class="num">10</span><h3>Name the form</h3><p>Listen to the mystery song. Then pick its form.</p><button class="btn green" data-m="0">▶ Play mystery song 1</button><div class="choice" data-q="m1" data-label="Form of mystery song 1" data-ans="ABA form" data-ok="Yes! The first part came back at the end. That is ABA." data-no="Did the first tune come back at the end? If it did, it is ABA."><button>AB form</button><button>ABA form</button><button>Verse only</button><button>Phrase</button></div><button class="btn green" data-m="1">▶ Play mystery song 2</button><div class="choice" data-q="m2" data-label="Form of mystery song 2" data-ans="AB form" data-ok="Yes! One part, then a different part. That is AB." data-no="Count the different tunes. Did the first one return?"><button>ABA form</button><button>AB form</button><button>Chorus</button><button>Phrase</button></div><p>A song has part A, then a different part B. What form is it?</p><div class="choice" data-q="q1" data-label="A then B" data-ans="AB form" data-ok="Right! A then B is AB form." data-no="Part A, then a different part B, is AB form."><button>Verse and chorus</button><button>ABA form</button><button>AB form</button><button>Phrase</button></div></div><div class="act"><span class="num">11</span><h3>Match each form word</h3><p>The part of a song that repeats with the same words is the...</p><div class="choice" data-q="chorus" data-label="Part that repeats with the same words" data-ans="Chorus" data-ok="Yes! The chorus repeats with the same words." data-no="The verse changes its words. The one that repeats is the chorus."><button>Verse</button><button>Chorus</button><button>Tempo</button><button>Dynamic</button></div><p>One short musical sentence inside a song is called a...</p><div class="choice" data-q="phrase" data-label="Short musical sentence" data-ans="Phrase" data-ok="Yes! A phrase is one short musical sentence." data-no="Think of a sentence in a book. A musical one is a phrase."><button>Phrase</button><button>Chorus</button><button>Verse</button><button>Clef</button></div><p>Part A plays, then part B, then part A returns. What form is it?</p><div class="choice" data-q="aba" data-label="Form with A returning" data-ans="ABA form" data-ok="Right! A, B, then A again is ABA." data-no="Part A returns at the end, so it is ABA."><button>AB form</button><button>Verse only</button><button>Phrase</button><button>ABA form</button></div></div>
+<div class="next"><button class="btn">Continue to Build a Form →</button></div>
+</section>
+<section class="tab" data-title="Build a Form">
+<h2>🧩 Build a form</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Now you are the composer. Build a song form from two tunes. Press A and B to hear each tune. Then tap the tiles to make a form. Make ABA and play it back.</div></div><div class="act g"><span class="num">12</span><h3>Build a form</h3><button class="btn green" data-t="A">▶ Hear A</button> <button class="btn green" data-t="B">▶ Hear B</button><div class="blocks" id="ftiles"><button type="button" class="blk" data-x="A">Add A</button><button type="button" class="blk" data-x="B">Add B</button></div><div class="bar4" id="fbar"></div><p><b id="fname">My form: (empty)</b></p><button class="btn green" id="fPlay">▶ Play my form</button> <button class="btn ghost" id="fUndo">↶ Undo</button> <button class="btn ghost" id="fClear">↺ Clear</button><div class="fb" id="ffb"></div></div><div class="act"><span class="num">13</span><h3>Which form is it?</h3><p>You built ABA. In your ABA song, which part comes back at the end?</p><div class="choice" data-q="back" data-label="Which part returns in ABA" data-ans="Part A" data-ok="Yes! In ABA, part A returns after B." data-no="ABA ends with the same letter it started with."><button>Part B</button><button>Part A</button><button>A new part C</button><button>Nothing</button></div></div><div class="act g4"><h3>⭐ Grade 4 Challenge</h3><p>Pick a song you know by heart. Listen all the way through, in your head or on a speaker at home. Write its form using letters and the words verse and chorus, for example: verse, chorus, verse, chorus. Use only the song title, not the words.</p><textarea id="ans-g4form" data-save="g4form" data-label="Grade 4 Challenge: form of a song I know" placeholder="The song is ... Its form is ..."></textarea></div>
+<div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 My review notes</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Almost done. Add to your Music Journal, then save your PDF.</div></div><div class="act g"><span class="num">14</span><h3>Write it down</h3><p>Add the words form, AB, ABA, verse and chorus to your Music Journal, with what each means in your own words.</p><textarea id="ans-formwords" data-save="formwords" data-label="Form words in my own words" placeholder="Form = ..."></textarea><h3>Pick one musician or music idea you will remember most. Tell what you learned and why it matters.</h3><textarea id="ans-remember" data-save="remember" data-label="Musician or idea I will remember" placeholder="I will remember ... because ..."></textarea></div><div class="act"><span class="num">15</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I visited all five rooms.</label><label><input type="checkbox"> I matched five clues to the right musicians.</label><label><input type="checkbox"> I named the form of two mystery songs.</label><label><input type="checkbox"> I built an ABA form.</label></div><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="Form is the plan of a song. We give each different part a letter, like A and B.">What is form?</button><button data-a="The chorus repeats with the same words each time. The verse changes its words.">How do I know a part is the chorus?</button><button data-a="Dave Brubeck wrote jazz in unusual time signatures. Most songs use 4/4 or 3/4, so his beats feel different to tap along to.">What is unusual about Dave Brubeck&#x27;s jazz?</button><button data-a="No. Use only the title of the song. Never write out the words.">Can I use the words of a song in my answer?</button></div><div class="ans"></div></details>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Pictures are in the public domain. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function tone(f,d=.7,v=.22,type='sine'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+function mallet(f){tone(f,1.0,.3);tone(f*3.9,.18,.08);}
+function keytone(f){tone(f,1.1,.25,'triangle');tone(f*2,.5,.06);}
+function nz(d,o={}){const c=ac(),t=c.currentTime,n=Math.round(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),h=c.createBiquadFilter(),g=c.createGain();s.buffer=b;h.type='highpass';h.frequency.value=o.hp||800;g.gain.setValueAtTime(o.v||.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(h);h.connect(g);g.connect(c.destination);s.start(t);}
+const DR={
+ snare:()=>{nz(.2,{hp:1500,v:.45});tone(190,.12,.35,'triangle');},
+ bass:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.5);},
+ cymbal:()=>nz(1.4,{hp:5000,v:.28}),
+ triangle:()=>{tone(2900,1.6,.12);tone(5100,1.2,.06);},
+ tamb:()=>{nz(.18,{hp:6000,v:.3});setTimeout(()=>nz(.12,{hp:7000,v:.2}),50);},
+ timpani:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(98,t+.5);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.2);},
+ guiro:()=>{for(let i=0;i<7;i++)setTimeout(()=>nz(.04,{hp:2500,v:.35}),i*45);},
+ xylophone:()=>{[60,62,64].forEach((m,i)=>setTimeout(()=>mallet(mf(m+12)),i*260));}
+};
+function clipOr(name,fb,max){let done=false;const go=()=>{if(!done){done=true;try{fb();}catch(e){}}};try{const a=new Audio('audio/'+name+'.mp3');a.onerror=go;const p=a.play();if(p&&p.catch)p.catch(go);if(max)setTimeout(()=>{try{a.pause();}catch(e){}},max*1000);}catch(e){go();}}
+function hear(k){clipOr('percussion-'+k,()=>DR[k]());}
+function seq(list,gap,fn){list.forEach((x,i)=>setTimeout(()=>fn(x,i),i*gap));}
+function woodwind(f,d=.8){tone(f,d,.2,'triangle');tone(f*2,d*.6,.05);}
+function brassn(f,d=.8){const c=ac(),t=c.currentTime,o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.setValueAtTime(f*2,t);fl.frequency.linearRampToValueAtTime(f*6,t+.15);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.06);g.gain.setValueAtTime(.2,t+d-.15);g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);fl.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const FAMS={
+ strings:()=>clipOr('violin-arco',()=>seq([67,71,74],600,(m)=>bow(mf(m-12),.9)),3),
+ woodwinds:()=>clipOr('flute-melody',()=>seq([79,83,86,83],380,(m)=>woodwind(mf(m),.5)),3),
+ brass:()=>clipOr('trumpet-melody',()=>seq([60,64,67,64],420,(m)=>brassn(mf(m),.5)),3),
+ percussion:()=>clipOr('percussion-snare-roll',()=>{DR.snare();setTimeout(DR.snare,200);setTimeout(DR.timpani,400);setTimeout(DR.cymbal,700);},3)
+};
+/* staff drawing: p = steps above the bottom line (E4): 0 E4, 1 F4, ... -2 = middle C */
+const LET=['E','F','G','A','B','C','D'];
+const nameOf=p=>LET[((p%7)+7)%7];
+const BASEM=[64,65,67,69,71,72,74];
+const midiOf=(p,acc)=>BASEM[((p%7)+7)%7]+12*Math.floor(p/7)+(acc==='#'?1:acc==='b'?-1:0);
+function drawStaff(el,notes,o={}){
+ const W=o.click?520:Math.max(300,100+62*notes.length);let h='<div class="stf" style="width:'+W+'px">';
+ for(let i=0;i<5;i++)h+='<i class="ln" style="top:'+(36+i*16)+'px"></i>';
+ h+='<span class="clef" aria-hidden="true">𝄞</span>';
+ notes.forEach((n,i)=>{const x=100+i*62,y=100-n.p*8;
+  if(n.p<=-2)for(let q=-2;q>=n.p;q-=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.p>=10)for(let q=10;q<=n.p;q+=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.acc)h+='<span class="ac" style="left:'+(x-24)+'px;top:'+(y-17)+'px">'+({'#':'♯','b':'♭','n':'♮'}[n.acc])+'</span>';
+  h+='<i class="nt'+(n.hl?' hl':'')+'" style="left:'+x+'px;top:'+(y-8)+'px"></i>';
+  h+=n.p<4?'<i class="stem" style="left:'+(x+22)+'px;top:'+(y-42)+'px"></i>':'<i class="stem" style="left:'+(x+1)+'px;top:'+(y)+'px"></i>';});
+ if(o.click){for(let p=-2;p<=9;p++)h+='<i class="row" data-p="'+p+'" style="top:'+(100-p*8-8)+'px"></i>';}
+ h+='</div>';el.innerHTML=h;
+ if(o.click)el.querySelectorAll('.row').forEach(r=>r.onclick=()=>{el.querySelectorAll('.row').forEach(x=>x.classList.remove('pick'));r.classList.add('pick');o.click(+r.dataset.p);});
+}
+function piano(el,o={}){
+ const W=[60,62,64,65,67,69,71,72],NM=['C','D','E','F','G','A','B','C'],SY=['Do','Re','Mi','Fa','Sol','La','Ti','Do'];
+ let h='';W.forEach((m,i)=>h+='<div class="wk" data-m="'+m+'">'+(o.labels==='syl'?SY[i]:o.labels==='let'?NM[i]:'')+'</div>');
+ [[0,61],[1,63],[3,66],[4,68],[5,70]].forEach(([i,m])=>h+='<button type="button" class="bk" aria-label="black key" data-m="'+m+'" style="left:'+((i+1)*62-19)+'px"></button>');
+ el.classList.add('piano');el.innerHTML=h;
+ el.querySelectorAll('[data-m]').forEach(k=>k.onclick=()=>{const m=+k.dataset.m;keytone(mf(m));k.classList.add('on');setTimeout(()=>k.classList.remove('on'),250);if(o.onkey)o.onkey(m,k);});
+}
+function sorter(id,items,onpick){
+ const box=document.getElementById(id),pool=box.querySelector('.pool'),fb=box.querySelector('.fb');let sel=null,left=items.length;
+ items.forEach(([n,b])=>{const c=document.createElement('button');c.type='button';c.className='it';c.textContent=n;c.dataset.b=b;c.onclick=()=>{if(c.classList.contains('done'))return;box.querySelectorAll('.it.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;if(onpick)onpick(n);};pool.appendChild(c);});
+ box.querySelectorAll('.bin').forEach(bin=>bin.onclick=()=>{if(!sel){fb.className='fb no';fb.textContent='Tap an instrument first.';return;}
+  if(sel.dataset.b===bin.dataset.b){sel.classList.remove('sel');sel.classList.add('done');bin.querySelector('.drop').appendChild(sel);sel.onclick=null;sel=null;left--;fb.className='fb ok';fb.textContent=left?'Yes! Keep going.':'All sorted! Great work.';chime();}
+  else{fb.className='fb no';fb.textContent='Not in that group. Think again, then try the other group.';}});
+}
+
+
+function hold(f,d,v=.22){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+d-.05);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+
+
+
+const ROOMS=[
+ {n:'Mozart',img:'mozart-krafft.jpg',txt:'Wolfgang Amadeus Mozart wrote music as a young child. Listen to a bright, light tune in his honor.',snd:()=>seq([72,76,79,76,72],200,m=>keytone(mf(m)))},
+ {n:'Beethoven',img:'beethoven-stieler.jpg',txt:'Ludwig van Beethoven kept composing even after he lost his hearing. That took perseverance. Hear a strong, deep sound.',snd:()=>{[48,55,60].forEach((m,i)=>setTimeout(()=>keytone(mf(m)),i*260));}},
+ {n:'Vivaldi',img:'vivaldi-portrait.jpg',txt:'Antonio Vivaldi lived in Venice, Italy. He wrote The Four Seasons for violins. Listen to bowed strings.',snd:()=>seq([67,71,74],500,m=>bow(mf(m-12),.7))},
+ {n:'Louis Armstrong',img:'armstrong-nywts.jpg',txt:'Louis Armstrong was a famous jazz trumpet player and singer. Hear a trumpet.',snd:()=>clipOr('trumpet-melody',()=>seq([60,64,67,64],350,m=>brassn(mf(m),.4)),3)},
+ {n:'Dave Brubeck',img:'',emoji:'🎹',txt:'Dave Brubeck wrote jazz in unusual time signatures. Tap along: one, two, three, four, five.',snd:()=>seq([0,1,2,3,4],300,i=>click(i===0))}];
+const hst=document.getElementById('hstn'),hinfo=document.getElementById('hinfo'),hseen=document.getElementById('hseen');let seen=new Set();
+ROOMS.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.className='s';b.innerHTML=(r.img?'<img src="img/'+r.img+'" alt="Portrait of '+r.n+'">':'<div style="font-size:70px;height:110px;line-height:110px;background:#e9e2d0;border-radius:8px;margin-bottom:6px">'+r.emoji+'</div>')+r.n;
+ b.onclick=()=>{hst.querySelectorAll('.s').forEach(x=>x.classList.remove('on'));b.classList.add('on','seen');seen.add(i);hinfo.textContent=r.n+': '+r.txt;hseen.textContent='Rooms visited: '+seen.size+' of 5';r.snd();if(seen.size===5)chime();};hst.appendChild(b);});
+const TA=[[67,69,71,69,67,64,67],[72,74,76,74,72,71,72]],TB=[[60,64,67,64,60,59,60],[55,59,62,59,55,57,55]];
+const TUN={A:[67,69,71,72,71,69,67,64],B:[60,64,60,67,64,60,55,60]};
+function playPart(L,t0,done){TUN[L].forEach((m,i)=>setTimeout(()=>woodwind(mf(L==='A'?m:m+12),.35),t0+i*330));return t0+TUN[L].length*330+200;}
+function playForm(s,cb){let t=0;[...s].forEach((L,i)=>{const st=t;setTimeout(()=>{const c=document.querySelectorAll('#fshow i,#fbar .seg');},st);t=playPart(L,t);});if(cb)setTimeout(cb,t);}
+const fshowEl=document.getElementById('fshow');
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const s=b.dataset.f;fshowEl.innerHTML=[...s].map(c=>'<i>'+c+'</i>').join('');playForm(s);});
+const MY=['ABA','AB'];document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>playForm(MY[+b.dataset.m]));
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>playPart(b.dataset.t,0));
+let fm=JSON.parse(localStorage.getItem('mi2s-w35-l2:form')||'[]');const fbar=document.getElementById('fbar'),fname=document.getElementById('fname'),ffb=document.getElementById('ffb');
+function fsave(){localStorage.setItem('mi2s-w35-l2:form',JSON.stringify(fm));}
+function fpaint(){fbar.innerHTML='';fm.forEach(x=>{const s=document.createElement('div');s.className='seg';s.style.flex='1';s.textContent=x;fbar.appendChild(s);});fname.textContent='My form: '+(fm.join('')||'(empty)');
+ const f=fm.join('');ffb.className='fb';ffb.textContent=f==='ABA'?'That is ABA form: A, then B, then A returns.':f==='AB'?'That is AB form: a first part, then a different part.':'';if(f==='ABA'||f==='AB')ffb.className='fb ok';}
+document.querySelectorAll('#ftiles [data-x]').forEach(b=>b.onclick=()=>{if(fm.length<6){fm.push(b.dataset.x);fsave();fpaint();}});
+document.getElementById('fUndo').onclick=()=>{fm.pop();fsave();fpaint();};document.getElementById('fClear').onclick=()=>{fm=[];fsave();fpaint();};
+document.getElementById('fPlay').onclick=()=>playForm(fm.join(''));fpaint();
+window.pdfExtra=()=>'<h3>My song form</h3><p>'+(fm.join('')||'(not built)')+'</p>';
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w35-l2-composers-review", "title": "Lesson 2 · Composers and Form Review", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.115(b)(1)(D)","role":"assess"},{"fw":"fl","code":"MU.4.S.1.3","role":"practice"},{"fw":"fl","code":"MU.4.F.2.1","role":"assess"}],"blocks":{"who-kept-going":{"hash":"6f2401a48d96","tags":[{"fw":"fl","code":"MU.4.F.2.1","role":"assess"}]},"words-for-form":{"hash":"8a09c4a5c03f","tags":[{"fw":"tx","code":"117.115(b)(1)(D)","role":"teach"}]},"name-the-form":{"hash":"7e7bda716735","tags":[{"fw":"tx","code":"117.115(b)(1)(D)","role":"assess"}]},"build-a-form-2":{"hash":"e11193b66f3f","tags":[{"fw":"fl","code":"MU.4.S.1.3","role":"practice"}]},"grade-4-challenge":{"hash":"8138f6948740","tags":[{"fw":"tx","code":"117.115(b)(1)(D)","role":"assess"}]}}}</script>
+</body></html>

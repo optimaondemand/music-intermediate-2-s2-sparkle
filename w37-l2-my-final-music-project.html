@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · My Final Music Project</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stf{position:relative;height:150px;background:#fff;border:2px solid var(--line);border-radius:16px;margin:10px auto;max-width:100%;overflow:hidden}
+.stf .ln{position:absolute;left:12px;right:12px;height:2px;background:var(--navy)}
+.stf .clef{position:absolute;left:14px;top:20px;font-size:84px;line-height:1;color:var(--navy);font-family:"Segoe UI Symbol","Noto Music","Apple Symbols",serif}
+.stf .nt{position:absolute;width:24px;height:16px;border-radius:50%;background:var(--navy);transform:rotate(-15deg)}
+.stf .nt.hl{background:var(--purple)}
+.stf .stem{position:absolute;width:2px;height:44px;background:var(--navy)}
+.stf .lg{position:absolute;height:2px;width:40px;background:var(--navy)}
+.stf .ac{position:absolute;font-size:28px;line-height:1;color:var(--navy);font-weight:700}
+.stf .row{position:absolute;left:80px;right:0;height:16px;cursor:pointer}
+.stf .row:hover{background:rgba(107,78,158,.18)}
+.stf .row.pick{background:rgba(201,162,39,.35)}
+.piano{position:relative;display:flex;width:max-content;margin:12px auto;max-width:100%}
+.piano .wk{width:62px;height:190px;border:2px solid var(--navy);border-radius:0 0 10px 10px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:800;color:var(--navy);cursor:pointer;font-size:16px}
+.piano .wk.on{background:var(--purple-l);border-color:var(--purple)}
+.piano .wk.glow{background:#f6e7b0}
+.piano .bk{position:absolute;top:0;width:38px;height:116px;background:var(--navy);border-radius:0 0 8px 8px;cursor:pointer;border:0}
+.piano .bk.on{background:var(--purple)}
+@media (max-width:600px){.piano{zoom:.6}.stf{zoom:.52;max-width:none}}
+.sorter .pool{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;min-height:48px}
+.sorter .it{border:3px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.sorter .it.sel{border-color:var(--gold);box-shadow:0 0 0 4px #f6e7b0}
+.sorter .it.done{border-color:var(--green);background:var(--green-l);cursor:default}
+.sorter .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sorter .bin{border:3px dashed var(--line);border-radius:16px;padding:10px;min-height:120px;background:#fff;cursor:pointer}
+.sorter .bin h4{margin:0 0 6px;color:var(--navy);font-size:19px}
+.sorter .bin .drop{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bin:hover{border-color:var(--purple)}
+.stepgrid{display:grid;gap:6px;margin:8px 0}
+.stepgrid .r{display:flex;gap:6px;align-items:center}
+.stepgrid .lab{width:110px;font-weight:800;color:var(--navy);font-size:16px}
+.stepgrid .st{width:44px;height:44px;border:3px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:16px}
+.stepgrid .st.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.stepgrid .st.now{box-shadow:0 0 0 4px var(--green)}
+.stepgrid .st.q{margin-left:10px}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.blk{border:3px solid var(--purple);background:var(--purple-l);border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;font-weight:800;color:var(--navy);cursor:pointer}
+.bar4{display:flex;gap:4px;height:64px;border:3px solid var(--navy);border-radius:12px;padding:4px;background:#fff;margin:8px 0}
+.bar4 .seg{height:100%;border-radius:8px;background:var(--gold);color:#2a1d05;font-weight:800;display:grid;place-items:center;font-size:15px;text-align:center;overflow:hidden}
+.bar4 .seg.rest{background:#d9d3e6;color:var(--navy)}
+.beatrow{display:flex;gap:6px;margin:6px 0}
+.beatrow i{flex:1;text-align:center;font-style:normal;font-weight:800;color:var(--navy);font-size:16px;border-bottom:3px solid var(--line)}
+.room{position:relative;border-radius:22px;padding:18px;background:radial-gradient(ellipse at 50% 120%,#5a3a1a 0 28%,#1a1410 62%,#0c0a14);margin:12px 0;color:#fff}
+.room h3{color:#e8cf7a;margin:0 0 8px;text-align:center}
+.room .stn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.room .s{border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:16px;padding:10px;text-align:center;cursor:pointer;color:#fff;font:inherit;font-weight:800;font-size:17px}
+.room .s img{display:block;margin:0 auto 6px;height:110px;max-width:100%;object-fit:contain;background:#e9e2d0;border-radius:8px}
+.room .s.on{border-color:var(--gold);background:rgba(201,162,39,.3);box-shadow:0 0 28px 6px rgba(201,162,39,.45)}
+.room .s.seen::after{content:" ✓";color:#9fe3b8}
+.room .info{margin-top:12px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:14px;padding:12px 16px;min-height:70px;font-size:18px}
+.sym{font-size:40px;line-height:1.1}
+.tri{width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-bottom:76px solid #cfd6dd;margin:14px auto 20px}
+.bigbtn{font-size:20px;padding:12px 22px}
+</style></head>
+<body data-lesson="mi2s2-w37-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 2 · My Final Music Project</a></h1><div class="meta">Week 37 · The Grand Finale · Lesson 2 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Pick Your Way">
+<h2>🌟 Your year-end music project</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to choose a way to show what I learned this year.</li><li>I will be able to plan three topics and one performance, each with a music word.</li><li>I will be able to check my plan against the four levels of the project rubric.</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>This is your big moment! Show what you know as a music scholar. Your project is worth 40 points, so we will plan it together step by step. First, pick how you want to build it.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="act g"><span class="num">2</span><h3>Pick one way to build your project</h3><p>What did you learn this year as a music scholar? Pick ONE way to show it.</p><div class="grid g4" id="ways"><div class="card tap" data-w="A VR walking review"><div class="sym">🥽</div><div class="word">A. VR walking review</div><p>Pick a VR Location. Set up a stop for each topic. Record your tour.</p></div><div class="card tap" data-w="A Canvas Studio production"><div class="sym">🎬</div><div class="word">B. Canvas Studio production</div><p>Record yourself talking about and showing what you learned.</p></div><div class="card tap" data-w="A slideshow"><div class="sym">🖥️</div><div class="word">C. Slideshow</div><p>A slide for each topic, with pictures and your notes.</p></div></div><p><b id="wayPick">You have not picked yet. Tap a card.</b></p><h3>Why did you pick this way?</h3><textarea id="ans-whyway" data-save="whyway" data-label="Why I picked this way" placeholder="I picked this way because ..."></textarea></div>
+<div class="next"><button class="btn">Continue to Choose Your Stops →</button></div>
+</section>
+<section class="tab" data-title="Choose Your Stops">
+<h2>🗺️ Choose your stops</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Think of your project like a tour. Each stop shows one thing you know. Review at least <b>three topics</b>, and add one stop where you perform. Look through your Music Journal for ideas!</div></div><div class="act"><span class="num">3</span><h3>Stop 1: a topic</h3><select data-save="stop1type" data-label="Stop 1: topic I will review" style="font:inherit;font-size:18px;padding:8px;border-radius:10px;border:2px solid var(--line);max-width:100%"><option value="">Pick a topic...</option><option>An instrument family (strings, woodwinds, brass or percussion)</option><option>A composer or musician (Mozart, Beethoven, Vivaldi, Louis Armstrong or Dave Brubeck)</option><option>Reading music (treble clef, note names or note values)</option><option>A music word and what it means (rhythm, melody, harmony, tempo, dynamics)</option><option>Accidentals (sharp, flat, natural)</option><option>Musical form (AB, ABA, verse and chorus)</option></select><textarea id="ans-stop1say" data-save="stop1say" data-label="Stop 1: what I will say or show" placeholder="At this stop I will ..."></textarea><h3>A music word I will use at this stop</h3><input type="text" data-save="stop1word" data-label="Stop 1: my music word" placeholder="For example: tempo"></div><div class="act g"><span class="num">4</span><h3>Stop 2: a topic</h3><select data-save="stop2type" data-label="Stop 2: topic I will review" style="font:inherit;font-size:18px;padding:8px;border-radius:10px;border:2px solid var(--line);max-width:100%"><option value="">Pick a topic...</option><option>An instrument family (strings, woodwinds, brass or percussion)</option><option>A composer or musician (Mozart, Beethoven, Vivaldi, Louis Armstrong or Dave Brubeck)</option><option>Reading music (treble clef, note names or note values)</option><option>A music word and what it means (rhythm, melody, harmony, tempo, dynamics)</option><option>Accidentals (sharp, flat, natural)</option><option>Musical form (AB, ABA, verse and chorus)</option></select><textarea id="ans-stop2say" data-save="stop2say" data-label="Stop 2: what I will say or show" placeholder="At this stop I will ..."></textarea><h3>A music word I will use at this stop</h3><input type="text" data-save="stop2word" data-label="Stop 2: my music word" placeholder="For example: tempo"></div><div class="act"><span class="num">5</span><h3>Stop 3: a topic</h3><select data-save="stop3type" data-label="Stop 3: topic I will review" style="font:inherit;font-size:18px;padding:8px;border-radius:10px;border:2px solid var(--line);max-width:100%"><option value="">Pick a topic...</option><option>An instrument family (strings, woodwinds, brass or percussion)</option><option>A composer or musician (Mozart, Beethoven, Vivaldi, Louis Armstrong or Dave Brubeck)</option><option>Reading music (treble clef, note names or note values)</option><option>A music word and what it means (rhythm, melody, harmony, tempo, dynamics)</option><option>Accidentals (sharp, flat, natural)</option><option>Musical form (AB, ABA, verse and chorus)</option></select><textarea id="ans-stop3say" data-save="stop3say" data-label="Stop 3: what I will say or show" placeholder="At this stop I will ..."></textarea><h3>A music word I will use at this stop</h3><input type="text" data-save="stop3word" data-label="Stop 3: my music word" placeholder="For example: tempo"></div><div class="act g"><span class="num">6</span><h3>Stop 4: my performance</h3><p>Make music, not just talk about it. Sing a melody, play a rhythm or tune, clap a beat, or show note names. You can use your voice, a keyboard, a drum pad or a classroom instrument.</p><textarea id="ans-stop4say" data-save="stop4say" data-label="Stop 4: what I will perform and how" placeholder="I will perform ... by ..."></textarea></div><div class="act"><span class="num">7</span><h3>Put the stops in order</h3><p>An easy-to-follow project has an order. Write the order of your four stops and one short sentence that connects them.</p><textarea id="ans-order" data-save="order" data-label="My order of stops" placeholder="First ..., then ..., then ..., last ..."></textarea></div>
+<div class="next"><button class="btn">Continue to Practice →</button></div>
+</section>
+<section class="tab" data-title="Practice">
+<h2>🎹 Practice your music</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Your performance stop needs practice. Use the keyboard, the drum pad and the steady beat. Then write down what you will play so you remember it.</div></div><div class="act g"><span class="num">8</span><h3>Keyboard and drums</h3><div id="pkP"></div><div style="text-align:center"><button class="btn ghost" id="lSyl">Show solfege</button> <button class="btn ghost" id="lLet">Show note names</button></div><div style="text-align:center;margin-top:10px"><button class="btn green" onclick="hear('snare')">🥁 Snare</button> <button class="btn green" onclick="hear('tamb')">🔔 Tambourine</button> <button class="btn green" onclick="hear('bass')">🥁 Bass drum</button> <button class="btn green" onclick="hear('triangle')">△ Triangle</button></div></div><div class="act"><span class="num">9</span><h3>Keep a steady beat</h3><p>Pick a tempo, then practice your melody or rhythm along with the clicks. A steady beat is part of a strong performance.</p><div class="choice" id="tempoPick" style="justify-content:center"><button type="button" data-b="60">Slow</button><button type="button" data-b="90">Medium</button><button type="button" data-b="120">Fast</button></div><div style="text-align:center"><button class="btn green" id="mStart">▶ Start the beat</button> <button class="btn ghost" id="mStop">■ Stop</button></div><h3>Write down the melody or rhythm you will perform.</h3><textarea id="ans-perform" data-save="perform" data-label="The melody or rhythm I will perform" placeholder="I will perform ... (for example: do, do, sol, sol, la, la, sol)"></textarea></div><div class="act g4"><h3>⭐ Grade 4 Challenge</h3><p>Choose how you will perform your melody. This is your choice: sing with solfege syllables or note names, play it on the keyboard, or play it on a classroom instrument if you have one at home or at school. Write which one you chose, the notes, and which tempo you will use.</p><textarea id="ans-g4perf" data-save="g4perf" data-label="Grade 4 Challenge: my performance choice" placeholder="I will ... The notes are ... My tempo is ..."></textarea></div>
+<div class="next"><button class="btn">Continue to Check Your Plan →</button></div>
+</section>
+<section class="tab" data-title="Check Your Plan">
+<h2>✅ Check your plan</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Your teacher will use a four-level rubric. It is holistic, which means your teacher looks at the whole project and picks the one level that fits best. Read the four levels, then check your plan against them.</div></div><div class="act g"><span class="num">10</span><h3>The four levels</h3><div class="grid g4"><div class="card"><div class="word" style="font-size:22px">Excellent · 40 points</div><p style="font-size:16px">Reviews three or more topics clearly and correctly. Strong performance. Clear structure. Music words used correctly. Finished with care.</p></div><div class="card"><div class="word" style="font-size:22px">Proficient · 32 points</div><p style="font-size:16px">Reviews three topics. Includes a performance. Mostly clear and organized. Uses some music words.</p></div><div class="card"><div class="word" style="font-size:22px">Developing · 24 points</div><p style="font-size:16px">Reviews one or two topics, or lacks the performance or structure. Few music words. Some parts unfinished.</p></div><div class="card"><div class="word" style="font-size:22px">Beginning · 14 points</div><p style="font-size:16px">Just started. Less than one full topic, no performance, no clear structure.</p></div></div><p>How many topics must a project review to reach Proficient?</p><div class="choice" data-q="three" data-label="Topics needed for Proficient" data-ans="Three" data-ok="Yes! Review three topics, and include a performance." data-no="Look at the Proficient card. How many topics does it name?"><button>One</button><button>Two</button><button>Three</button><button>Ten</button></div></div><div class="act"><span class="num">11</span><h3>Which level is it?</h3><p>Read each sample project. Which level fits it best?</p><p><b>Sample 1.</b> A slideshow reviews strings, brass and Beethoven clearly and correctly. The student sings do, re, mi, sol in tune, the slides are in a clear order, music words are used correctly, and it is finished with care.</p><div class="choice" data-q="s1" data-label="Level of sample 1" data-ans="Excellent" data-ok="Yes! Three or more topics, strong performance, clear structure and music words used correctly." data-no="Count the topics and look at everything the project does well."><button>Excellent</button><button>Proficient</button><button>Developing</button><button>Beginning</button></div><p><b>Sample 2.</b> A video reviews three topics and includes a short sung melody. It is mostly clear and organized and uses some music words.</p><div class="choice" data-q="s2" data-label="Level of sample 2" data-ans="Proficient" data-ok="Yes! Three topics, a performance, mostly clear, some music words. That is Proficient." data-no="It has three topics and a performance, but it is only mostly clear with some music words."><button>Excellent</button><button>Beginning</button><button>Developing</button><button>Proficient</button></div><p><b>Sample 3.</b> A project talks only about the four instrument families. There is no performance, and the parts are not in order.</p><div class="choice" data-q="s3" data-label="Level of sample 3" data-ans="Developing" data-ok="Yes! One topic and no performance or structure puts it at Developing." data-no="It covers one topic, but it is more than just started. Which level says one or two topics and no performance?"><button>Proficient</button><button>Developing</button><button>Excellent</button><button>Beginning</button></div></div><div class="act g"><span class="num">12</span><h3>My plan, my level</h3><p>Which level will you aim for? Write one thing you will do to reach it.</p><textarea id="ans-aim" data-save="aim" data-label="The level I will aim for and how" placeholder="I will aim for ... To reach it I will ..."></textarea><div class="checklist"><label><input type="checkbox"> I picked a way to build my project.</label><label><input type="checkbox"> I have three topics, each with a music word.</label><label><input type="checkbox"> I planned a performance.</label><label><input type="checkbox"> My stops are in a clear order.</label><label><input type="checkbox"> I will finish it with care.</label></div></div><div class="act"><span class="num">13</span><h3>The live finale in VR</h3><p>Your year ends with a full-orchestra celebration in VR with your class. Your teacher will share the date and time. Finish your project first so you can share it.</p><div class="grid g4"><div class="card"><div class="word" style="font-size:20px">1. Join</div><p style="font-size:16px">Come to the live VR session at the scheduled time.</p></div><div class="card"><div class="word" style="font-size:20px">2. Join in and share</div><p style="font-size:16px">Answer questions, play the music games, and tell one thing you reviewed.</p></div><div class="card"><div class="word" style="font-size:20px">3. Show you were there</div><p style="font-size:16px">Upload a photo or type a check-in, with one sentence using a music word.</p></div></div><h3>Practice one sentence about your project. Use a music word, like rhythm, melody or harmony.</h3><textarea id="ans-vrsent" data-save="vrsent" data-label="My practice sentence for the VR session" placeholder="In my project I ..."></textarea></div>
+<div class="next"><button class="btn">Continue to My Project Plan →</button></div>
+</section>
+<section class="tab" data-title="My Project Plan">
+<h2>📝 My project plan</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>You have a plan! Your lesson PDF shows your plan. Your real project is turned in to your teacher, so build it next.</div></div><div class="act g"><span class="num">14</span><h3>How I will turn it in</h3><p>When your project is ready, upload your video, audio file, slideshow, or photos of your VR walking review. You can also use the Record Media button. Your teacher will send feedback.</p><h3>What are you most proud of learning in music this year?</h3><textarea id="ans-proud" data-save="proud" data-label="What I am proud of" placeholder="I am proud that ..."></textarea></div><div class="act"><span class="num">15</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I picked a way to build my project.</label><label><input type="checkbox"> I planned three topics with music words.</label><label><input type="checkbox"> I planned a performance and practiced it.</label><label><input type="checkbox"> I know which level I am aiming for.</label><label><input type="checkbox"> I am ready to build my project and proud of my work.</label></div><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="No problem! Pick the Canvas Studio production or the slideshow instead. All three ways are fine.">What if I cannot use VR?</button><button data-a="Short and clear is best. Give each stop a little time so people can follow your project. Plan about 40 minutes to make it.">How long should my project be?</button><button data-a="Yes! Use the name or title of the song. Do not write out the words.">Can I name a favorite song or artist?</button><button data-a="Sing a melody, play a rhythm or tune, clap a beat, or show note names. You can use your voice, a keyboard, a drum pad or a classroom instrument.">What counts as a performance?</button></div><div class="ans"></div></details>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Pictures are in the public domain. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function tone(f,d=.7,v=.22,type='sine'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+function mallet(f){tone(f,1.0,.3);tone(f*3.9,.18,.08);}
+function keytone(f){tone(f,1.1,.25,'triangle');tone(f*2,.5,.06);}
+function nz(d,o={}){const c=ac(),t=c.currentTime,n=Math.round(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),h=c.createBiquadFilter(),g=c.createGain();s.buffer=b;h.type='highpass';h.frequency.value=o.hp||800;g.gain.setValueAtTime(o.v||.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(h);h.connect(g);g.connect(c.destination);s.start(t);}
+const DR={
+ snare:()=>{nz(.2,{hp:1500,v:.45});tone(190,.12,.35,'triangle');},
+ bass:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.5);},
+ cymbal:()=>nz(1.4,{hp:5000,v:.28}),
+ triangle:()=>{tone(2900,1.6,.12);tone(5100,1.2,.06);},
+ tamb:()=>{nz(.18,{hp:6000,v:.3});setTimeout(()=>nz(.12,{hp:7000,v:.2}),50);},
+ timpani:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(98,t+.5);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.2);},
+ guiro:()=>{for(let i=0;i<7;i++)setTimeout(()=>nz(.04,{hp:2500,v:.35}),i*45);},
+ xylophone:()=>{[60,62,64].forEach((m,i)=>setTimeout(()=>mallet(mf(m+12)),i*260));}
+};
+function clipOr(name,fb,max){let done=false;const go=()=>{if(!done){done=true;try{fb();}catch(e){}}};try{const a=new Audio('audio/'+name+'.mp3');a.onerror=go;const p=a.play();if(p&&p.catch)p.catch(go);if(max)setTimeout(()=>{try{a.pause();}catch(e){}},max*1000);}catch(e){go();}}
+function hear(k){clipOr('percussion-'+k,()=>DR[k]());}
+function seq(list,gap,fn){list.forEach((x,i)=>setTimeout(()=>fn(x,i),i*gap));}
+function woodwind(f,d=.8){tone(f,d,.2,'triangle');tone(f*2,d*.6,.05);}
+function brassn(f,d=.8){const c=ac(),t=c.currentTime,o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.setValueAtTime(f*2,t);fl.frequency.linearRampToValueAtTime(f*6,t+.15);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.06);g.gain.setValueAtTime(.2,t+d-.15);g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);fl.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const FAMS={
+ strings:()=>clipOr('violin-arco',()=>seq([67,71,74],600,(m)=>bow(mf(m-12),.9)),3),
+ woodwinds:()=>clipOr('flute-melody',()=>seq([79,83,86,83],380,(m)=>woodwind(mf(m),.5)),3),
+ brass:()=>clipOr('trumpet-melody',()=>seq([60,64,67,64],420,(m)=>brassn(mf(m),.5)),3),
+ percussion:()=>clipOr('percussion-snare-roll',()=>{DR.snare();setTimeout(DR.snare,200);setTimeout(DR.timpani,400);setTimeout(DR.cymbal,700);},3)
+};
+/* staff drawing: p = steps above the bottom line (E4): 0 E4, 1 F4, ... -2 = middle C */
+const LET=['E','F','G','A','B','C','D'];
+const nameOf=p=>LET[((p%7)+7)%7];
+const BASEM=[64,65,67,69,71,72,74];
+const midiOf=(p,acc)=>BASEM[((p%7)+7)%7]+12*Math.floor(p/7)+(acc==='#'?1:acc==='b'?-1:0);
+function drawStaff(el,notes,o={}){
+ const W=o.click?520:Math.max(300,100+62*notes.length);let h='<div class="stf" style="width:'+W+'px">';
+ for(let i=0;i<5;i++)h+='<i class="ln" style="top:'+(36+i*16)+'px"></i>';
+ h+='<span class="clef" aria-hidden="true">𝄞</span>';
+ notes.forEach((n,i)=>{const x=100+i*62,y=100-n.p*8;
+  if(n.p<=-2)for(let q=-2;q>=n.p;q-=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.p>=10)for(let q=10;q<=n.p;q+=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.acc)h+='<span class="ac" style="left:'+(x-24)+'px;top:'+(y-17)+'px">'+({'#':'♯','b':'♭','n':'♮'}[n.acc])+'</span>';
+  h+='<i class="nt'+(n.hl?' hl':'')+'" style="left:'+x+'px;top:'+(y-8)+'px"></i>';
+  h+=n.p<4?'<i class="stem" style="left:'+(x+22)+'px;top:'+(y-42)+'px"></i>':'<i class="stem" style="left:'+(x+1)+'px;top:'+(y)+'px"></i>';});
+ if(o.click){for(let p=-2;p<=9;p++)h+='<i class="row" data-p="'+p+'" style="top:'+(100-p*8-8)+'px"></i>';}
+ h+='</div>';el.innerHTML=h;
+ if(o.click)el.querySelectorAll('.row').forEach(r=>r.onclick=()=>{el.querySelectorAll('.row').forEach(x=>x.classList.remove('pick'));r.classList.add('pick');o.click(+r.dataset.p);});
+}
+function piano(el,o={}){
+ const W=[60,62,64,65,67,69,71,72],NM=['C','D','E','F','G','A','B','C'],SY=['Do','Re','Mi','Fa','Sol','La','Ti','Do'];
+ let h='';W.forEach((m,i)=>h+='<div class="wk" data-m="'+m+'">'+(o.labels==='syl'?SY[i]:o.labels==='let'?NM[i]:'')+'</div>');
+ [[0,61],[1,63],[3,66],[4,68],[5,70]].forEach(([i,m])=>h+='<button type="button" class="bk" aria-label="black key" data-m="'+m+'" style="left:'+((i+1)*62-19)+'px"></button>');
+ el.classList.add('piano');el.innerHTML=h;
+ el.querySelectorAll('[data-m]').forEach(k=>k.onclick=()=>{const m=+k.dataset.m;keytone(mf(m));k.classList.add('on');setTimeout(()=>k.classList.remove('on'),250);if(o.onkey)o.onkey(m,k);});
+}
+function sorter(id,items,onpick){
+ const box=document.getElementById(id),pool=box.querySelector('.pool'),fb=box.querySelector('.fb');let sel=null,left=items.length;
+ items.forEach(([n,b])=>{const c=document.createElement('button');c.type='button';c.className='it';c.textContent=n;c.dataset.b=b;c.onclick=()=>{if(c.classList.contains('done'))return;box.querySelectorAll('.it.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;if(onpick)onpick(n);};pool.appendChild(c);});
+ box.querySelectorAll('.bin').forEach(bin=>bin.onclick=()=>{if(!sel){fb.className='fb no';fb.textContent='Tap an instrument first.';return;}
+  if(sel.dataset.b===bin.dataset.b){sel.classList.remove('sel');sel.classList.add('done');bin.querySelector('.drop').appendChild(sel);sel.onclick=null;sel=null;left--;fb.className='fb ok';fb.textContent=left?'Yes! Keep going.':'All sorted! Great work.';chime();}
+  else{fb.className='fb no';fb.textContent='Not in that group. Think again, then try the other group.';}});
+}
+
+
+function hold(f,d,v=.22){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+d-.05);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+
+
+
+let way=localStorage.getItem('mi2s-w37-l2:way')||'';const wp=document.getElementById('wayPick');
+function wpaint(){document.querySelectorAll('#ways .card').forEach(c=>c.style.outline=c.dataset.w===way?'4px solid var(--gold)':'');wp.textContent=way?'You picked: '+way:'You have not picked yet. Tap a card.';}
+document.querySelectorAll('#ways .card').forEach(c=>c.onclick=()=>{way=c.dataset.w;localStorage.setItem('mi2s-w37-l2:way',way);wpaint();});wpaint();
+const pkP=document.getElementById('pkP');piano(pkP,{labels:'syl'});
+document.getElementById('lSyl').onclick=()=>piano(pkP,{labels:'syl'});document.getElementById('lLet').onclick=()=>piano(pkP,{labels:'let'});
+let bpm=90,bt=null;document.querySelectorAll('#tempoPick button').forEach(b=>b.onclick=()=>{bpm=+b.dataset.b;document.querySelectorAll('#tempoPick button').forEach(x=>x.style.outline='');b.style.outline='4px solid var(--gold)';});
+document.getElementById('mStart').onclick=()=>{clearInterval(bt);let n=0;click(1);bt=setInterval(()=>{n++;click(n%4===0);},60000/bpm);};
+document.getElementById('mStop').onclick=()=>clearInterval(bt);
+window.pdfExtra=()=>'<h3>The way I will build my project</h3><p>'+(way||'(not picked)')+'</p>';
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w37-l2-my-final-music-project", "title": "Lesson 2 · My Final Music Project", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.115(b)(3)(A)","role":"practice"},{"fw":"al","code":"13","role":"practice"},{"fw":"mo","code":"MU:Pr5A.4b","role":"practice"}],"blocks":{"keyboard-and-drums":{"hash":"f5907b8ad50b","tags":[{"fw":"al","code":"13","role":"practice"},{"fw":"mo","code":"MU:Pr5A.4b","role":"practice"}]},"write-down-the-melody-or-rhythm-you-will":{"hash":"74bf16253bed","tags":[{"fw":"tx","code":"117.115(b)(3)(A)","role":"practice"}]}}}</script>
+</body></html>

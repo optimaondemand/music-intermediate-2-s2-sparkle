@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Treble Clef Reading at Different Speeds</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.nt{display:inline-block;position:relative;width:36px;height:60px;vertical-align:middle}
+.nt::before{content:"";position:absolute;left:2px;bottom:4px;width:22px;height:16px;border-radius:50%;border:3px solid var(--navy);background:#fff;transform:rotate(-20deg)}
+.nt.q::before,.nt.e::before{background:var(--navy)}
+.nt.h::after,.nt.q::after,.nt.e::after{content:"";position:absolute;left:22px;bottom:14px;width:3px;height:42px;background:var(--navy)}
+.nt s{position:absolute;left:25px;top:2px;width:13px;height:20px;border-right:4px solid var(--navy);border-top-right-radius:100%;text-decoration:none}
+.nvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.nvs .card{padding:10px}
+.ladder{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.ladder button{width:92px;border:3px solid var(--line);border-radius:14px;background:#fff;padding:8px 4px;font:inherit;cursor:pointer;text-align:center}
+.ladder button b{display:block;font-size:24px;color:var(--purple)}
+.ladder button span{font-size:19px;font-weight:800;color:var(--navy)}
+.ladder button.on{border-color:var(--green);background:var(--green-l)}
+.staff{height:170px}
+.staff .note.ok{background:var(--green)}
+.staff .note.bad{background:#c0504d}
+.big{font-size:40px;font-weight:900;text-align:center;color:var(--purple);letter-spacing:6px}
+.cmp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.rub{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 18px;margin:10px 0}
+.rub li{margin:4px 0}
+.sortrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.sortrow .t{flex:1 1 240px;font-weight:700}
+.sortrow button{border:3px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;cursor:pointer}
+.sortrow button.right{border-color:var(--green);background:var(--green-l)}
+.sortrow button.wrong{border-color:#c0392b;background:#fdecea}
+.sortrow.done{border-color:var(--green)}
+.timer{font-size:34px;font-weight:900;text-align:center;color:var(--purple)}
+.lb{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:560px;margin:8px auto}
+.lb button{font-size:20px;font-weight:800;padding:10px 4px}.bubble{min-width:0;overflow-wrap:anywhere}
+</style></head>
+<body data-lesson="mi2s2-w26-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 2 · Treble Clef Reading at Different Speeds</a></h1><div class="meta">Week 26 · The String Journey · Lesson 2 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<section class="tab" data-title="Warm Up">
+  <h2>⚡ Warm up: the reading sprint</h2>
+  <div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to read line notes and space notes of the treble clef quickly.</li><li>I will be able to read the same notes at slow and quick note values.</li><li>I will be able to sing the solfege ladder from do up to la.</li></ul></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>A string player reads the treble clef all the time, sometimes slowly and sometimes very fast. Warm up with a reading sprint. Read as many notes as you can in 45 seconds.</div></div>
+  <p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p>
+  <div class="act"><span class="num">3</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div>
+<div class="act"><span class="num">1</span><h3>45-second reading sprint</h3><p>A note appears on the staff. Tap its letter name. Line notes are E G B D F. Space notes are F A C E.</p><div class="timer" id="tm">45</div><div class="staff" id="st1"><div class="clef">𝄞</div></div><div class="lb" id="lb"></div><div class="fb" id="f1"></div><div class="cmp"><button class="btn green" id="go">▶ Start the sprint</button></div><p><b>Notes read right:</b> <span id="sc">0</span> · <b>Best:</b> <span id="best">0</span></p></div>
+<div class="act g"><span class="num">2</span><p><b>The line notes of the treble clef, from bottom to top, are...</b></p><div class="choice" data-q="lines" data-label="Line notes" data-ans="E G B D F" data-ok="Yes! The lines from bottom to top are E G B D F." data-no="Lines and spaces are different. Spaces spell FACE."><button>F A C E</button><button>E G B D F</button><button>C D E F G</button></div><p><b>In solfege, the syllable la matches which note?</b></p><div class="choice" data-q="la" data-label="La is the note" data-ans="A" data-ok="Yes! do re mi fa sol la matches C D E F G A." data-no="Step up the ladder: C, D, E, F, G, and then the sixth note."><button>C</button><button>F</button><button>A</button><button>G</button></div></div>
+  <div class="next"><button class="btn">Continue to Speeds and Values →</button></div>
+</section>
+<section class="tab" data-title="Speeds and Values">
+  <h2>🐢🐇 Slow to quick</h2>
+<div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Now read the same notes at different speeds. A <b>whole note</b> is the slowest (4 beats). A <b>half note</b> gets 2 beats. A <b>quarter note</b> gets 1 beat. An <b>eighth note</b> is quick, two per beat. Pick a line, pick a speed, and read along.</div></div>
+<div class="act"><span class="num">4</span><h3>Read the line at your chosen speed</h3><div class="cmp" id="tunes"><button class="btn ghost" data-t="0">Spaces: F A C E</button><button class="btn ghost" data-t="1">Lines: E G B D F</button><button class="btn ghost" data-t="2">A tune: E F G A G F E</button></div><div class="cmp" id="vals"><button class="btn ghost" data-d="4">Whole</button><button class="btn ghost" data-d="2">Half</button><button class="btn ghost" data-d="1">Quarter</button><button class="btn ghost" data-d=".5">Eighth</button></div><div class="staff" id="st2"><div class="clef">𝄞</div></div><div class="cmp"><button class="btn green" id="pl">▶ Play and read along</button></div><div class="fb" id="f2"></div></div>
+<div class="act g"><span class="num">5</span><p><b>How many beats does a whole note last?</b></p><div class="choice" data-q="whole" data-label="Beats in a whole note" data-ans="4 beats" data-ok="Right! A whole note is held for four beats." data-no="The whole note is the longest of the four."><button>1 beat</button><button>2 beats</button><button>4 beats</button></div><p><b>Which note is the quickest?</b></p><div class="choice" data-q="eighth" data-label="Quickest note" data-ans="Eighth note" data-ok="Yes! Two eighth notes fit in one beat." data-no="Which note value lasts the shortest time?"><button>Whole note</button><button>Half note</button><button>Quarter note</button><button>Eighth note</button></div></div>
+<details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="A real piece of music has slow notes and fast notes together. Reading both helps your eyes and your hands keep up.">Why read at different speeds?</button><button data-a="Yes. You can use your voice, a recorder, a keyboard, a xylophone, or rhythm sticks for the beat.">Can I read the tune on my classroom instrument?</button><button data-a="No. The note names stay the same. Only how long you hold each one changes.">Do the notes change when the speed changes?</button></div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Sing in Solfege →</button></div>
+</section>
+<section class="tab" data-title="Sing in Solfege">
+  <h2>🎤 Solfege: do up to la</h2>
+<div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Singers name notes with syllables. Last year you sang do up to sol. This year you reach one note higher, up to <b>la</b>. Tap the boxes to hear each one. Then sing.</div></div>
+<div class="ladder" id="lad"><button data-i="0"><b>do</b><span>C</span></button><button data-i="1"><b>re</b><span>D</span></button><button data-i="2"><b>mi</b><span>E</span></button><button data-i="3"><b>fa</b><span>F</span></button><button data-i="4"><b>sol</b><span>G</span></button><button data-i="5"><b>la</b><span>A</span></button></div>
+<div class="cmp"><button class="btn green" id="up">▶ Up</button><button class="btn green" id="dn">▶ Down</button></div>
+<div class="act"><span class="num">6</span><h3>Sing it in solfege</h3><p>Sing the ladder up slowly, then back down. Try it once with the syllables (do, re, mi, fa, sol, la), then once with the note names C, D, E, F, G, A.</p><div class="cmp"><button class="btn" id="s1">I sang it with syllables</button><button class="btn" id="s2">I sang it with note names</button></div><div class="fb ok" id="sfb"></div></div>
+<div class="act g4"><span class="num">7</span><h3>⭐ Grade 4 Challenge</h3><p>Sing the ladder with two note values. Hold <b>do</b> for a slow whole note (count 1-2-3-4). Then sing <b>re mi fa sol la</b> quickly as eighth notes. Can you keep your pitches matching the ladder while the speed changes?</p><div class="cmp"><button class="btn" id="chal">▶ Hear the challenge</button></div><textarea id="ans-g4" data-save="g4" data-label="Grade 4 Challenge: slow do, quick re to la" placeholder="What was hard when the speed changed? What helped?"></textarea></div>
+<div class="card" style="text-align:left"><div class="word">🎓 Bonus: a song from long ago</div><p>"Gaudeamus Igitur" is an old Latin song that universities have sung for hundreds of years, often at graduations. The title means "So let us rejoice." It is in the public domain, so it is free for everyone to sing. If you want the weekly bonus, search for "Gaudeamus Igitur melody," listen, learn the tune, and record yourself singing or playing it. A recording of it may replace one assignment this week. Your teacher will tell you how to turn it in.</p><textarea id="ans-gaud" data-save="gaud" data-label="Bonus: how I will learn Gaudeamus Igitur (optional)" placeholder="I will learn it by singing, or with ..."></textarea></div>
+  <div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+  <h2>📝 My reading practice plan</h2>
+<div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Time to plan your recording. You will read treble-clef notes and record for at least 20 seconds. Fill in each step first.</div></div>
+<div class="act"><span class="num">8</span><h3>Step 1: Choose your sound</h3><p>Use your voice or a classroom instrument you have.</p><div class="chips" data-ci="snd"><button class="btn ghost" data-m="Your voice, singing solfege.">Voice: solfege</button><button class="btn ghost" data-m="Your voice, saying note names.">Voice: note names</button><button class="btn ghost" data-m="Recorder.">Recorder</button><button class="btn ghost" data-m="Keyboard or piano.">Keyboard or piano</button><button class="btn ghost" data-m="Xylophone or another barred instrument.">Xylophone</button><button class="btn ghost" data-m="Rhythm sticks or percussion. You can clap or tap the note values.">Rhythm sticks</button></div></div>
+<div class="act"><span class="num">9</span><h3>Step 2: Choose your notes and speeds</h3><p>Practice the lines (E G B D F) and spaces (F A C E), slowly first, then a little faster. Use at least two speeds or note values, from whole to eighth.</p><textarea id="ans-plan" data-save="plan" data-label="My notes and speeds" placeholder="I will read ... first as ... notes, and then as ... notes."></textarea></div>
+<div class="act"><span class="num">10</span><h3>Step 3: Record, then add a comment</h3><p>Record at least 20 seconds with Record Media, or upload a file. Add a short comment saying which notes you read and how. Turn it in to your teacher the way your assignment says.</p><textarea id="ans-comment" data-save="comment" data-label="My comment for my teacher" placeholder="I read the notes ... I used my ... I tried two speeds: ..."></textarea><ul class="rub"><li><b>Musical accuracy</b> (8): notes and rhythms match.</li><li><b>Effort and attempt</b> (6): audible, and you did not stop.</li><li><b>Task completion</b> (4): recording and comment.</li><li><b>Audio and video quality</b> (2): clear sound.</li></ul></div>
+  <div class="act"><span class="num">11</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I read the treble-clef notes and tried two speeds or note values.</label><label><input type="checkbox"> My recording is 20 seconds or more and clear.</label><label><input type="checkbox"> I added a short comment.</label><label><input type="checkbox"> I sang the solfege ladder.</label></div><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>You can read the treble clef at many speeds now. Keep practicing and your reading gets faster every week.</div></div>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser or come from short instrument recordings. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+
+const KP='mi2s-w26-l2:';
+const $=id=>document.getElementById(id);
+const sv=(k,v)=>localStorage.setItem(KP+k,JSON.stringify(v)), ld=(k,d)=>{try{const v=localStorage.getItem(KP+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+function tn(f,d=.4,v=.18,type='triangle'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+/* no-wrong-answer buttons: <div class="chips" data-ci="id">...<button data-m="reply"> */
+document.querySelectorAll('[data-ci]').forEach(b=>{const out=document.createElement('div');out.className='fb ok';b.after(out);b.querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>{out.textContent=x.dataset.m;sv('ci-'+b.dataset.ci,x.textContent.trim());}));});
+
+const SN=['E4','F4','G4','A4','B4','C5','D5','E5','F5'],SL=['E','F','G','A','B','C','D','E','F'];
+const sy=i=>130-i*12.5;
+function mkStaff(el,clickable,onpick){[30,55,80,105,130].forEach(y=>{const l=document.createElement('div');l.className='ln';l.style.top=(y+10)+'px';el.appendChild(l);});
+ if(clickable)for(let i=0;i<9;i++){const h=document.createElement('div');h.className='hit';h.style.top=(sy(i)+10-6.25)+'px';h.style.height='12.5px';h.dataset.i=i;h.onclick=()=>onpick(i);el.appendChild(h);}}
+function putNote(el,i,left,cls){const n=document.createElement('div');n.className='note'+(cls?' '+cls:'');n.style.top=(sy(i)-1)+'px';n.style.left='calc(70px + (100% - 120px) * '+((left-70)/580).toFixed(3)+')';el.appendChild(n);return n;}
+function playIdx(i,d=.8){bow(NOTE[SN[i]],d,.2);}
+const kind=i=>i%2===0?'line':'space', num=i=>i%2===0?i/2+1:(i-1)/2+1;
+
+const LAD=['C4','D4','E4','F4','G4','A4'],LS=['do','re','mi','fa','sol','la'];
+const ladB=[...document.querySelectorAll('#lad button')];
+function ladOn(i,d=500){ladB[i].classList.add('on');setTimeout(()=>ladB[i].classList.remove('on'),d);}
+ladB.forEach((b,i)=>b.onclick=()=>{bow(NOTE[LAD[i]],.8,.2);ladOn(i,600);});
+function ladSeq(order,gap=650,dur=.6){order.forEach((i,j)=>setTimeout(()=>{bow(NOTE[LAD[i]],dur,.2);ladOn(i,gap-80);},j*gap));}
+
+const s1=$('st1');mkStaff(s1,false);let cur=-1,run=false,sc=0,tl=45,tid=null,best=ld('best',0);$('best').textContent=best;
+['A','B','C','D','E','F','G'].forEach(l=>{const b=document.createElement('button');b.className='btn ghost';b.textContent=l;b.onclick=()=>{if(!run){$('f1').className='fb no';$('f1').textContent='Press Start first.';return;}
+ if(l===SL[cur]){sc++;$('sc').textContent=sc;$('f1').className='fb ok';$('f1').textContent='Yes! '+l+'.';nx();}else{$('f1').className='fb no';$('f1').textContent='Not '+l+'. Lines: E G B D F. Spaces: F A C E.';}};$('lb').appendChild(b);});
+function nx(){let i;do{i=Math.floor(Math.random()*9)}while(i===cur);cur=i;s1.querySelectorAll('.note').forEach(n=>n.remove());putNote(s1,i,230+Math.random()*220);}
+$('go').onclick=()=>{if(run)return;run=true;sc=0;tl=45;$('sc').textContent=0;$('tm').textContent=tl;nx();tid=setInterval(()=>{tl--;$('tm').textContent=tl;if(tl<=0){clearInterval(tid);run=false;s1.querySelectorAll('.note').forEach(n=>n.remove());if(sc>best){best=sc;sv('best',best);$('best').textContent=best;}$('f1').className='fb ok';$('f1').textContent='Time! You read '+sc+' notes. 🎉';chime();}},1000);};
+const TUNES=[[1,3,5,7],[0,2,4,6,8],[0,1,2,3,2,1,0]];let tu=0,dur=1;const s2=$('st2');mkStaff(s2,false);let nn=[];
+function drawT(){s2.querySelectorAll('.note').forEach(n=>n.remove());nn=TUNES[tu].map((x,j)=>putNote(s2,x,110+j*90));}
+document.querySelectorAll('#tunes button').forEach(b=>b.onclick=()=>{tu=+b.dataset.t;document.querySelectorAll('#tunes button').forEach(x=>x.classList.toggle('green',x===b));drawT();});
+document.querySelectorAll('#vals button').forEach(b=>b.onclick=()=>{dur=parseFloat(b.dataset.d);document.querySelectorAll('#vals button').forEach(x=>x.classList.toggle('green',x===b));$('f2').className='fb ok';$('f2').textContent='Each note lasts '+dur+(dur===1?' beat.':' beats.');});
+drawT();
+$('pl').onclick=()=>{const bt=.55,T=TUNES[tu];T.forEach((x,j)=>setTimeout(()=>{nn.forEach(n=>n.classList.remove('ok'));nn[j].classList.add('ok');(dur*bt>=.8?bow(NOTE[SN[x]],dur*bt-.05,.2):tn(NOTE[SN[x]],Math.max(.25,dur*bt-.05),.2));},j*dur*bt*1000));setTimeout(()=>nn.forEach(n=>n.classList.remove('ok')),T.length*dur*bt*1000);};
+$('up').onclick=()=>ladSeq([0,1,2,3,4,5]);$('dn').onclick=()=>ladSeq([5,4,3,2,1,0]);
+$('s1').onclick=()=>{sv('s1',1);$('sfb').textContent='Great! Now try it with the note names.';};$('s2').onclick=()=>{sv('s2',1);$('sfb').textContent='Well done! 🎉';};
+$('chal').onclick=()=>{bow(NOTE.C4,2.3,.2);ladOn(0,2300);for(let i=1;i<6;i++)setTimeout(()=>{tn(NOTE[LAD[i]],.3,.2);ladOn(i,280);},2500+(i-1)*300);};
+
+window.pdfExtra=()=>'<h3>Best reading sprint</h3><p>'+ld('best',0)+' notes in 45 seconds</p><h3>My sound</h3><p>'+ld('ci-snd','(not chosen)')+'</p>';
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w26-l2-treble-clef-reading-practice", "title": "Lesson 2 · Treble Clef Reading at Different Speeds", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"mo","code":"MU:Pr4B.4b","role":"assess"},{"fw":"tx","code":"117.115(b)(2)(A)","role":"teach"},{"fw":"tx","code":"117.115(b)(3)(A)","role":"assess"},{"fw":"mo","code":"MU:Pr6A.4a","role":"assess"}],"blocks":{"your-name":{"hash":"59d18b8e54f6","tags":[{"fw":"mo","code":"MU:Pr4B.4b","role":"practice"}]},"slow-to-quick":{"hash":"6e3ace23b56e","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"teach"}]},"step-1-choose-your-sound":{"hash":"7e0968bfc952","tags":[{"fw":"tx","code":"117.115(b)(3)(A)","role":"assess"},{"fw":"mo","code":"MU:Pr4B.4b","role":"assess"}]},"step-3-record-then-add-a-comment":{"hash":"d6d94e6eb123","tags":[{"fw":"mo","code":"MU:Pr6A.4a","role":"assess"}]}}}</script>
+</body></html>

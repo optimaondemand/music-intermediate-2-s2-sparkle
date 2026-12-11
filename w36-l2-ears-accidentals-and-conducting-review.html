@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Ears, Accidentals and Conducting Review</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stf{position:relative;height:150px;background:#fff;border:2px solid var(--line);border-radius:16px;margin:10px auto;max-width:100%;overflow:hidden}
+.stf .ln{position:absolute;left:12px;right:12px;height:2px;background:var(--navy)}
+.stf .clef{position:absolute;left:14px;top:20px;font-size:84px;line-height:1;color:var(--navy);font-family:"Segoe UI Symbol","Noto Music","Apple Symbols",serif}
+.stf .nt{position:absolute;width:24px;height:16px;border-radius:50%;background:var(--navy);transform:rotate(-15deg)}
+.stf .nt.hl{background:var(--purple)}
+.stf .stem{position:absolute;width:2px;height:44px;background:var(--navy)}
+.stf .lg{position:absolute;height:2px;width:40px;background:var(--navy)}
+.stf .ac{position:absolute;font-size:28px;line-height:1;color:var(--navy);font-weight:700}
+.stf .row{position:absolute;left:80px;right:0;height:16px;cursor:pointer}
+.stf .row:hover{background:rgba(107,78,158,.18)}
+.stf .row.pick{background:rgba(201,162,39,.35)}
+.piano{position:relative;display:flex;width:max-content;margin:12px auto;max-width:100%}
+.piano .wk{width:62px;height:190px;border:2px solid var(--navy);border-radius:0 0 10px 10px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:800;color:var(--navy);cursor:pointer;font-size:16px}
+.piano .wk.on{background:var(--purple-l);border-color:var(--purple)}
+.piano .wk.glow{background:#f6e7b0}
+.piano .bk{position:absolute;top:0;width:38px;height:116px;background:var(--navy);border-radius:0 0 8px 8px;cursor:pointer;border:0}
+.piano .bk.on{background:var(--purple)}
+@media (max-width:600px){.piano{zoom:.6}.stf{zoom:.52;max-width:none}}
+.sorter .pool{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;min-height:48px}
+.sorter .it{border:3px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.sorter .it.sel{border-color:var(--gold);box-shadow:0 0 0 4px #f6e7b0}
+.sorter .it.done{border-color:var(--green);background:var(--green-l);cursor:default}
+.sorter .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sorter .bin{border:3px dashed var(--line);border-radius:16px;padding:10px;min-height:120px;background:#fff;cursor:pointer}
+.sorter .bin h4{margin:0 0 6px;color:var(--navy);font-size:19px}
+.sorter .bin .drop{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bin:hover{border-color:var(--purple)}
+.stepgrid{display:grid;gap:6px;margin:8px 0}
+.stepgrid .r{display:flex;gap:6px;align-items:center}
+.stepgrid .lab{width:110px;font-weight:800;color:var(--navy);font-size:16px}
+.stepgrid .st{width:44px;height:44px;border:3px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:16px}
+.stepgrid .st.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.stepgrid .st.now{box-shadow:0 0 0 4px var(--green)}
+.stepgrid .st.q{margin-left:10px}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.blk{border:3px solid var(--purple);background:var(--purple-l);border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;font-weight:800;color:var(--navy);cursor:pointer}
+.bar4{display:flex;gap:4px;height:64px;border:3px solid var(--navy);border-radius:12px;padding:4px;background:#fff;margin:8px 0}
+.bar4 .seg{height:100%;border-radius:8px;background:var(--gold);color:#2a1d05;font-weight:800;display:grid;place-items:center;font-size:15px;text-align:center;overflow:hidden}
+.bar4 .seg.rest{background:#d9d3e6;color:var(--navy)}
+.beatrow{display:flex;gap:6px;margin:6px 0}
+.beatrow i{flex:1;text-align:center;font-style:normal;font-weight:800;color:var(--navy);font-size:16px;border-bottom:3px solid var(--line)}
+.room{position:relative;border-radius:22px;padding:18px;background:radial-gradient(ellipse at 50% 120%,#5a3a1a 0 28%,#1a1410 62%,#0c0a14);margin:12px 0;color:#fff}
+.room h3{color:#e8cf7a;margin:0 0 8px;text-align:center}
+.room .stn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.room .s{border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:16px;padding:10px;text-align:center;cursor:pointer;color:#fff;font:inherit;font-weight:800;font-size:17px}
+.room .s img{display:block;margin:0 auto 6px;height:110px;max-width:100%;object-fit:contain;background:#e9e2d0;border-radius:8px}
+.room .s.on{border-color:var(--gold);background:rgba(201,162,39,.3);box-shadow:0 0 28px 6px rgba(201,162,39,.45)}
+.room .s.seen::after{content:" ✓";color:#9fe3b8}
+.room .info{margin-top:12px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:14px;padding:12px 16px;min-height:70px;font-size:18px}
+.sym{font-size:40px;line-height:1.1}
+.tri{width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-bottom:76px solid #cfd6dd;margin:14px auto 20px}
+.bigbtn{font-size:20px;padding:12px 22px}
+</style></head>
+<body data-lesson="mi2s2-w36-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 2 · Ears, Accidentals and Conducting Review</a></h1><div class="meta">Week 36 · The Grand Finale · Lesson 2 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Ear Training">
+<h2>👂 Ear training</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to tell if a melody goes up or down and which of two notes is higher.</li><li>I will be able to explain what a sharp, a flat and a natural do.</li><li>I will be able to read the conducting patterns for 2/4, 3/4 and 4/4 and name the composers I met.</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Ear training means listening carefully and naming what you hear. Is the melody going up or down? Is a sound high or low? Great musicians use their ears all the time. Let us warm up yours.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="act g"><span class="num">2</span><h3>Check in</h3><p>Looking back over the whole year, which part of music do you enjoy most: the instruments, reading and singing music, or the composers? Tell why.</p><textarea id="ans-enjoy" data-save="enjoy" data-label="What I enjoy most" placeholder="I enjoy ... most because ..."></textarea></div><div class="act"><span class="num">3</span><h3>Up or down?</h3><p>Listen to the notes. Is the melody going up, going down, or staying on the same note?</p><button class="btn green" data-u="0">▶ Play melody 1</button><div class="choice" data-q="up1" data-label="Melody 1 direction" data-ans="Going up" data-ok="Yes! Each note was higher than the last." data-no="Listen to where the last note is compared to the first."><button>Going down</button><button>Staying the same</button><button>Going up</button></div><button class="btn green" data-u="1">▶ Play melody 2</button><div class="choice" data-q="up2" data-label="Melody 2 direction" data-ans="Going down" data-ok="Yes! Each note stepped lower." data-no="Is the last note higher or lower than the first?"><button>Going down</button><button>Going up</button><button>Staying the same</button></div><button class="btn green" data-u="2">▶ Play melody 3</button><div class="choice" data-q="up3" data-label="Melody 3 direction" data-ans="Up, then down" data-ok="Yes! It climbed and then came back down, like a hill." data-no="Listen to the whole tune. Does it keep going one way?"><button>Going up</button><button>Going down</button><button>Up, then down</button><button>Staying the same</button></div></div><div class="act g"><span class="num">4</span><h3>High or low?</h3><p>You will hear two notes. Which one is higher?</p><button class="btn green" data-h="0">▶ Play both notes</button><div class="choice" data-q="hi1" data-label="Which note is higher" data-ans="The second note" data-ok="Yes! The second note was higher." data-no="Listen again. The notes play one after the other."><button>The first note</button><button>The second note</button><button>They are the same</button></div><button class="btn green" data-h="1">▶ Play both notes again</button><div class="choice" data-q="hi2" data-label="Which note is higher, round 2" data-ans="The first note" data-ok="Yes! This time the first note was higher." data-no="Listen again and compare. Is the second note lower than the first?"><button>The second note</button><button>They are the same</button><button>The first note</button></div></div>
+<div class="next"><button class="btn">Continue to Accidentals →</button></div>
+</section>
+<section class="tab" data-title="Accidentals">
+<h2>♯ Accidentals</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Accidentals change a note for a moment. A sharp raises a note. A flat lowers a note. A natural cancels a sharp or a flat. Listen, look, and then answer.</div></div><div class="act"><span class="num">5</span><h3>See and hear the signs</h3><p>Each staff shows the note F. Tap a button to hear it.</p><div class="grid g4" style="grid-template-columns:repeat(auto-fit,minmax(330px,1fr))"><div><div class="ax" data-acc="" data-p="1"></div><p><b>Plain F</b></p><button class="btn green" data-a="65">▶ Hear F</button></div><div><div class="ax" data-acc="#" data-p="1"></div><p><b>F sharp ♯</b></p><button class="btn green" data-a="66">▶ Hear F♯</button></div><div><div class="ax" data-acc="b" data-p="1"></div><p><b>F flat ♭</b></p><button class="btn green" data-a="64">▶ Hear F♭</button></div></div></div><div class="act g"><span class="num">6</span><h3>What do they do?</h3><p>What does a sharp do to a note?</p><div class="choice" data-q="sharp" data-label="What a sharp does" data-ans="Raises it" data-ok="Yes! A sharp raises a note a little." data-no="Sharp is the one that goes up. Listen again to F and F sharp."><button>Raises it</button><button>Lowers it</button><button>Makes it silent</button><button>Makes it louder</button></div><p>What does a flat do to a note?</p><div class="choice" data-q="flat" data-label="What a flat does" data-ans="Lowers it" data-ok="Yes! A flat lowers a note, so it sounds a little lower." data-no="Not quite. A flat lowers a note. A sharp is the one that raises it."><button>Raises it</button><button>Makes it louder</button><button>Lowers it</button><button>Makes it silent</button></div><p>Which sign cancels a sharp or a flat?</p><div class="choice" data-q="nat" data-label="Sign that cancels" data-ans="♮ (natural)" data-ok="Yes! A natural cancels a sharp or flat." data-no="Look for the sign that is neither sharp nor flat."><button>♯ (sharp)</button><button>♭ (flat)</button><button>♮ (natural)</button><button>𝄞 (treble clef)</button></div></div><div class="act"><span class="num">7</span><h3>Which one sounds higher?</h3><p>Press play. You will hear F and then F sharp, in a random order.</p><button class="btn green" id="fsPlay">▶ Play two notes</button><p>One note was plain F and one was F sharp. Which one was the F sharp?</p><div class="choice" data-q="fsh" data-label="Which was the sharp" data-ans="The higher one" data-ok="Yes! A sharp is higher than the plain note." data-no="A sharp raises the note, so it sounds a little higher."><button>The lower one</button><button>The higher one</button></div></div>
+<div class="next"><button class="btn">Continue to Sing the Ladder →</button></div>
+</section>
+<section class="tab" data-title="Sing the Ladder">
+<h2>🎤 Sing the ladder</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>When you sing, you can use solfege. This year your range grew up to la. Here is the ladder mapped to the notes. This is the singing skill you have built all year.</div></div><div class="act g"><span class="num">8</span><h3>The ladder</h3><div id="pk"></div><p>Sing slowly up the ladder: do, re, mi, fa, sol, la. Then sing back down: la, sol, fa, mi, re, do. Go higher each time you feel ready.</p><button class="btn green" id="upDown">▶ Hear the ladder up and down</button><p>In solfege, which syllable matches the note A?</p><div class="choice" data-q="la" data-label="Syllable for A" data-ans="la" data-ok="Right! do, re, mi, fa, sol, la map to C, D, E, F, G, A, so A is la." data-no="Step up the ladder from do (C). A is la."><button>do</button><button>mi</button><button>sol</button><button>la</button></div></div><div class="act g4"><h3>⭐ Grade 4 Challenge</h3><p>Make up a five-note pattern of your own using do, re, mi, fa, sol and la. Tap a box to change its syllable, then press play. Sing it three times until it feels steady. Then write your pattern in the box.</p><div class="blocks" id="comp"></div><button class="btn green" id="cPlay">▶ Play my pattern</button><textarea id="ans-g4pat" data-save="g4pat" data-label="Grade 4 Challenge: my five-note solfege pattern" placeholder="My pattern is: do, ..."></textarea></div>
+<div class="next"><button class="btn">Continue to The Baton →</button></div>
+</section>
+<section class="tab" data-title="The Baton">
+<h2>🎼 The baton and the composers</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>A conductor keeps the beat with a pattern in the air. Each time signature has its own pattern. Press a button, watch the beats light up, and move your own hand along.</div></div><div class="act"><span class="num">9</span><h3>Conduct along</h3><div class="grid g4"><div class="card"><div class="word">2/4 time</div><p>down → up</p><button class="btn green" data-cd="2">▶ Conduct 2/4</button></div><div class="card"><div class="word">3/4 time</div><p>down → out → up</p><button class="btn green" data-cd="3">▶ Conduct 3/4</button></div><div class="card"><div class="word">4/4 time</div><p>down → in → out → up</p><button class="btn green" data-cd="4">▶ Conduct 4/4</button></div></div><div class="beatrow" id="cdrow" style="font-size:22px"><i>1</i><i>2</i><i>3</i><i>4</i></div><p><b id="cdword">Press a button to start.</b></p></div><div class="act g"><span class="num">10</span><h3>Which pattern?</h3><p>In 3/4 time, the hand goes...</p><div class="choice" data-q="p3" data-label="Pattern for 3/4" data-ans="Down, out, up" data-ok="Yes! Three beats: down, out, up." data-no="Three beats means three moves. Press the 3/4 button again."><button>Down, up</button><button>Down, in, out, up</button><button>Down, out, up</button><button>Left, right, left</button></div><p>In 4/4 time, the hand goes...</p><div class="choice" data-q="p4" data-label="Pattern for 4/4" data-ans="Down, in, out, up" data-ok="Yes! Four beats: down, in, out, up." data-no="Four beats means four moves."><button>Down, in, out, up</button><button>Down, out, up</button><button>Down, up</button><button>Out, out, up, up</button></div><p>In 2/4 time, how many moves does the hand make?</p><div class="choice" data-q="p2" data-label="Moves in 2/4" data-ans="2" data-ok="Yes! Two beats, two moves: down and up." data-no="The top number tells how many beats, and so how many moves."><button>2</button><button>3</button><button>4</button><button>1</button></div></div><div class="act"><span class="num">11</span><h3>Composers</h3><p>Which composer kept writing music even after he became deaf?</p><div class="choice" data-q="comp1" data-label="Composer who became deaf" data-ans="Beethoven" data-ok="Right! Beethoven kept composing even after he lost his hearing. That took real perseverance." data-no="Try again. It was Beethoven who composed even after he became deaf."><button>Vivaldi</button><button>Louis Armstrong</button><button>Beethoven</button><button>Dave Brubeck</button></div><p>Which two musicians from this year played and wrote jazz?</p><div class="choice" data-q="comp2" data-label="Jazz musicians" data-ans="Louis Armstrong and Dave Brubeck" data-ok="Yes! Louis Armstrong and Dave Brubeck are the jazz musicians." data-no="Remember the jazz trumpet player and the jazz writer with unusual time signatures."><button>Mozart and Beethoven</button><button>Vivaldi and Mozart</button><button>Louis Armstrong and Dave Brubeck</button><button>Beethoven and Vivaldi</button></div></div><h3>Watch: Music review, more practice</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/vcBn04IyELc" title="Music review, more practice" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=vcBn04IyELc" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+<div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 My review notes</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>You are almost at the finish line of the year. Write it down and save your PDF.</div></div><div class="act g"><span class="num">12</span><h3>Write it down</h3><p>Write the three accidentals and what each one does.</p><textarea id="ans-acc" data-save="acc" data-label="The three accidentals" placeholder="Sharp = ..."></textarea><h3>Pick one topic: ear training, accidentals, solfege, or conducting patterns. Tell what you learned and why it is interesting.</h3><textarea id="ans-topic" data-save="topic" data-label="Topic I will remember" placeholder="I will remember ... because ..."></textarea><h3>Good listeners show courtesy: they listen quietly and clap when someone shares music. Tell about a time you did this.</h3><textarea id="ans-courtesy" data-save="courtesy" data-label="A time I showed courtesy as a listener" placeholder="One time I ..."></textarea></div><div class="act"><span class="num">13</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I told up from down and high from low by ear.</label><label><input type="checkbox"> I saw and heard sharp and flat.</label><label><input type="checkbox"> I sang do to la and made a pattern.</label><label><input type="checkbox"> I conducted in 2/4, 3/4 and 4/4.</label></div><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="An accidental is a sign that changes a note for a moment. The three signs are sharp, flat and natural.">What is an accidental?</button><button data-a="A sharp raises the note. A flat lowers the note. Remember: sharp goes up, flat goes down, natural goes back to plain.">How can I remember sharp and flat?</button><button data-a="The patterns show every player where the beats are, so the whole group stays together.">Why do conductors use patterns?</button><button data-a="Solfege gives each note a singing name, which helps you hear and sing pitches.">What is solfege for?</button></div><div class="ans"></div></details>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Pictures are in the public domain. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function tone(f,d=.7,v=.22,type='sine'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+function mallet(f){tone(f,1.0,.3);tone(f*3.9,.18,.08);}
+function keytone(f){tone(f,1.1,.25,'triangle');tone(f*2,.5,.06);}
+function nz(d,o={}){const c=ac(),t=c.currentTime,n=Math.round(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),h=c.createBiquadFilter(),g=c.createGain();s.buffer=b;h.type='highpass';h.frequency.value=o.hp||800;g.gain.setValueAtTime(o.v||.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(h);h.connect(g);g.connect(c.destination);s.start(t);}
+const DR={
+ snare:()=>{nz(.2,{hp:1500,v:.45});tone(190,.12,.35,'triangle');},
+ bass:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.5);},
+ cymbal:()=>nz(1.4,{hp:5000,v:.28}),
+ triangle:()=>{tone(2900,1.6,.12);tone(5100,1.2,.06);},
+ tamb:()=>{nz(.18,{hp:6000,v:.3});setTimeout(()=>nz(.12,{hp:7000,v:.2}),50);},
+ timpani:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(98,t+.5);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.2);},
+ guiro:()=>{for(let i=0;i<7;i++)setTimeout(()=>nz(.04,{hp:2500,v:.35}),i*45);},
+ xylophone:()=>{[60,62,64].forEach((m,i)=>setTimeout(()=>mallet(mf(m+12)),i*260));}
+};
+function clipOr(name,fb,max){let done=false;const go=()=>{if(!done){done=true;try{fb();}catch(e){}}};try{const a=new Audio('audio/'+name+'.mp3');a.onerror=go;const p=a.play();if(p&&p.catch)p.catch(go);if(max)setTimeout(()=>{try{a.pause();}catch(e){}},max*1000);}catch(e){go();}}
+function hear(k){clipOr('percussion-'+k,()=>DR[k]());}
+function seq(list,gap,fn){list.forEach((x,i)=>setTimeout(()=>fn(x,i),i*gap));}
+function woodwind(f,d=.8){tone(f,d,.2,'triangle');tone(f*2,d*.6,.05);}
+function brassn(f,d=.8){const c=ac(),t=c.currentTime,o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.setValueAtTime(f*2,t);fl.frequency.linearRampToValueAtTime(f*6,t+.15);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.06);g.gain.setValueAtTime(.2,t+d-.15);g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);fl.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const FAMS={
+ strings:()=>clipOr('violin-arco',()=>seq([67,71,74],600,(m)=>bow(mf(m-12),.9)),3),
+ woodwinds:()=>clipOr('flute-melody',()=>seq([79,83,86,83],380,(m)=>woodwind(mf(m),.5)),3),
+ brass:()=>clipOr('trumpet-melody',()=>seq([60,64,67,64],420,(m)=>brassn(mf(m),.5)),3),
+ percussion:()=>clipOr('percussion-snare-roll',()=>{DR.snare();setTimeout(DR.snare,200);setTimeout(DR.timpani,400);setTimeout(DR.cymbal,700);},3)
+};
+/* staff drawing: p = steps above the bottom line (E4): 0 E4, 1 F4, ... -2 = middle C */
+const LET=['E','F','G','A','B','C','D'];
+const nameOf=p=>LET[((p%7)+7)%7];
+const BASEM=[64,65,67,69,71,72,74];
+const midiOf=(p,acc)=>BASEM[((p%7)+7)%7]+12*Math.floor(p/7)+(acc==='#'?1:acc==='b'?-1:0);
+function drawStaff(el,notes,o={}){
+ const W=o.click?520:Math.max(300,100+62*notes.length);let h='<div class="stf" style="width:'+W+'px">';
+ for(let i=0;i<5;i++)h+='<i class="ln" style="top:'+(36+i*16)+'px"></i>';
+ h+='<span class="clef" aria-hidden="true">𝄞</span>';
+ notes.forEach((n,i)=>{const x=100+i*62,y=100-n.p*8;
+  if(n.p<=-2)for(let q=-2;q>=n.p;q-=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.p>=10)for(let q=10;q<=n.p;q+=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.acc)h+='<span class="ac" style="left:'+(x-24)+'px;top:'+(y-17)+'px">'+({'#':'♯','b':'♭','n':'♮'}[n.acc])+'</span>';
+  h+='<i class="nt'+(n.hl?' hl':'')+'" style="left:'+x+'px;top:'+(y-8)+'px"></i>';
+  h+=n.p<4?'<i class="stem" style="left:'+(x+22)+'px;top:'+(y-42)+'px"></i>':'<i class="stem" style="left:'+(x+1)+'px;top:'+(y)+'px"></i>';});
+ if(o.click){for(let p=-2;p<=9;p++)h+='<i class="row" data-p="'+p+'" style="top:'+(100-p*8-8)+'px"></i>';}
+ h+='</div>';el.innerHTML=h;
+ if(o.click)el.querySelectorAll('.row').forEach(r=>r.onclick=()=>{el.querySelectorAll('.row').forEach(x=>x.classList.remove('pick'));r.classList.add('pick');o.click(+r.dataset.p);});
+}
+function piano(el,o={}){
+ const W=[60,62,64,65,67,69,71,72],NM=['C','D','E','F','G','A','B','C'],SY=['Do','Re','Mi','Fa','Sol','La','Ti','Do'];
+ let h='';W.forEach((m,i)=>h+='<div class="wk" data-m="'+m+'">'+(o.labels==='syl'?SY[i]:o.labels==='let'?NM[i]:'')+'</div>');
+ [[0,61],[1,63],[3,66],[4,68],[5,70]].forEach(([i,m])=>h+='<button type="button" class="bk" aria-label="black key" data-m="'+m+'" style="left:'+((i+1)*62-19)+'px"></button>');
+ el.classList.add('piano');el.innerHTML=h;
+ el.querySelectorAll('[data-m]').forEach(k=>k.onclick=()=>{const m=+k.dataset.m;keytone(mf(m));k.classList.add('on');setTimeout(()=>k.classList.remove('on'),250);if(o.onkey)o.onkey(m,k);});
+}
+function sorter(id,items,onpick){
+ const box=document.getElementById(id),pool=box.querySelector('.pool'),fb=box.querySelector('.fb');let sel=null,left=items.length;
+ items.forEach(([n,b])=>{const c=document.createElement('button');c.type='button';c.className='it';c.textContent=n;c.dataset.b=b;c.onclick=()=>{if(c.classList.contains('done'))return;box.querySelectorAll('.it.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;if(onpick)onpick(n);};pool.appendChild(c);});
+ box.querySelectorAll('.bin').forEach(bin=>bin.onclick=()=>{if(!sel){fb.className='fb no';fb.textContent='Tap an instrument first.';return;}
+  if(sel.dataset.b===bin.dataset.b){sel.classList.remove('sel');sel.classList.add('done');bin.querySelector('.drop').appendChild(sel);sel.onclick=null;sel=null;left--;fb.className='fb ok';fb.textContent=left?'Yes! Keep going.':'All sorted! Great work.';chime();}
+  else{fb.className='fb no';fb.textContent='Not in that group. Think again, then try the other group.';}});
+}
+
+
+function hold(f,d,v=.22){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+d-.05);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+
+
+
+const UP=[[60,62,64,67],[72,69,67,64],[60,64,67,64,60]];
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>seq(UP[+b.dataset.u],450,m=>keytone(mf(m))));
+const HI=[[64,69],[72,67]];
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>seq(HI[+b.dataset.h],900,m=>keytone(mf(m))));
+document.querySelectorAll('.ax').forEach(el=>drawStaff(el,[{p:+el.dataset.p,acc:el.dataset.acc||undefined}]));
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>keytone(mf(+b.dataset.a)));
+document.getElementById('fsPlay').onclick=()=>{const o=Math.random()<.5?[65,66]:[66,65];seq(o,900,m=>keytone(mf(m)));};
+piano(document.getElementById('pk'),{labels:'syl'});
+document.getElementById('upDown').onclick=()=>{const m=[60,62,64,65,67,69,69,67,65,64,62,60];seq(m,420,x=>keytone(mf(x)));};
+const SYL=['do','re','mi','fa','sol','la'],SM=[60,62,64,65,67,69];
+let pat=JSON.parse(localStorage.getItem('mi2s-w36-l2:pat')||'[0,2,4,5,4]');const comp=document.getElementById('comp');
+function cpaint(){comp.innerHTML='';pat.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='blk';b.textContent=SYL[x];b.onclick=()=>{pat[i]=(pat[i]+1)%6;localStorage.setItem('mi2s-w36-l2:pat',JSON.stringify(pat));cpaint();keytone(mf(SM[pat[i]]));};comp.appendChild(b);});}
+cpaint();document.getElementById('cPlay').onclick=()=>seq(pat,500,x=>keytone(mf(SM[x])));
+const PAT={2:['down','up'],3:['down','out','up'],4:['down','in','out','up']};let cdT=[];
+document.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{cdT.forEach(clearTimeout);cdT=[];const n=+b.dataset.cd,row=document.getElementById('cdrow');row.innerHTML=PAT[n].map((w,i)=>'<i>'+(i+1)+'<br>'+w+'</i>').join('');
+ for(let r=0;r<2*n;r++)cdT.push(setTimeout(()=>{const c=r%n;[...row.children].forEach((x,j)=>{x.style.background=j===c?'#e8cf7a':'';});document.getElementById('cdword').textContent=PAT[n][c].toUpperCase();click(c===0);},r*650));
+ cdT.push(setTimeout(()=>{[...row.children].forEach(x=>x.style.background='');document.getElementById('cdword').textContent='Nice! Try another time signature.';},2*n*650));});
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w36-l2-ears-accidentals-and-conducting-review", "title": "Lesson 2 · Ears, Accidentals and Conducting Review", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.115(b)(6)(B)","role":"assess"},{"fw":"tx","code":"117.115(b)(4)(B)","role":"assess"},{"fw":"al","code":"2","role":"assess"},{"fw":"mo","code":"MU:Cr1A.4b","role":"assess"},{"fw":"tx","code":"117.115(b)(3)(A)","role":"practice"},{"fw":"tx","code":"117.115(b)(6)(A)","role":"teach"},{"fw":"al","code":"21","role":"teach"},{"fw":"mo","code":"MU:Pr6A.4b","role":"teach"}],"blocks":{"up-or-down":{"hash":"6946d169cccb","tags":[{"fw":"tx","code":"117.115(b)(6)(B)","role":"assess"}]},"the-ladder":{"hash":"2644dca4b2c5","tags":[{"fw":"tx","code":"117.115(b)(3)(A)","role":"practice"}]},"grade-4-challenge":{"hash":"0596c7007db3","tags":[{"fw":"tx","code":"117.115(b)(4)(B)","role":"assess"},{"fw":"al","code":"2","role":"assess"},{"fw":"mo","code":"MU:Cr1A.4b","role":"assess"}]},"pick-one-topic-ear-training-accidentals-":{"hash":"be19cc213d09","tags":[{"fw":"tx","code":"117.115(b)(6)(A)","role":"teach"},{"fw":"al","code":"21","role":"teach"},{"fw":"mo","code":"MU:Pr6A.4b","role":"teach"}]}}}</script>
+</body></html>

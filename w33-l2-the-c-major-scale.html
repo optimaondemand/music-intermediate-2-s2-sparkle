@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · The C Major Scale</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stf{position:relative;height:150px;background:#fff;border:2px solid var(--line);border-radius:16px;margin:10px auto;max-width:100%;overflow:hidden}
+.stf .ln{position:absolute;left:12px;right:12px;height:2px;background:var(--navy)}
+.stf .clef{position:absolute;left:14px;top:20px;font-size:84px;line-height:1;color:var(--navy);font-family:"Segoe UI Symbol","Noto Music","Apple Symbols",serif}
+.stf .nt{position:absolute;width:24px;height:16px;border-radius:50%;background:var(--navy);transform:rotate(-15deg)}
+.stf .nt.hl{background:var(--purple)}
+.stf .stem{position:absolute;width:2px;height:44px;background:var(--navy)}
+.stf .lg{position:absolute;height:2px;width:40px;background:var(--navy)}
+.stf .ac{position:absolute;font-size:28px;line-height:1;color:var(--navy);font-weight:700}
+.stf .row{position:absolute;left:80px;right:0;height:16px;cursor:pointer}
+.stf .row:hover{background:rgba(107,78,158,.18)}
+.stf .row.pick{background:rgba(201,162,39,.35)}
+.piano{position:relative;display:flex;width:max-content;margin:12px auto;max-width:100%}
+.piano .wk{width:62px;height:190px;border:2px solid var(--navy);border-radius:0 0 10px 10px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:800;color:var(--navy);cursor:pointer;font-size:16px}
+.piano .wk.on{background:var(--purple-l);border-color:var(--purple)}
+.piano .wk.glow{background:#f6e7b0}
+.piano .bk{position:absolute;top:0;width:38px;height:116px;background:var(--navy);border-radius:0 0 8px 8px;cursor:pointer;border:0}
+.piano .bk.on{background:var(--purple)}
+@media (max-width:600px){.piano{zoom:.6}.stf{zoom:.52;max-width:none}}
+.sorter .pool{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;min-height:48px}
+.sorter .it{border:3px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.sorter .it.sel{border-color:var(--gold);box-shadow:0 0 0 4px #f6e7b0}
+.sorter .it.done{border-color:var(--green);background:var(--green-l);cursor:default}
+.sorter .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sorter .bin{border:3px dashed var(--line);border-radius:16px;padding:10px;min-height:120px;background:#fff;cursor:pointer}
+.sorter .bin h4{margin:0 0 6px;color:var(--navy);font-size:19px}
+.sorter .bin .drop{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bin:hover{border-color:var(--purple)}
+.stepgrid{display:grid;gap:6px;margin:8px 0}
+.stepgrid .r{display:flex;gap:6px;align-items:center}
+.stepgrid .lab{width:110px;font-weight:800;color:var(--navy);font-size:16px}
+.stepgrid .st{width:44px;height:44px;border:3px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:16px}
+.stepgrid .st.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.stepgrid .st.now{box-shadow:0 0 0 4px var(--green)}
+.stepgrid .st.q{margin-left:10px}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.blk{border:3px solid var(--purple);background:var(--purple-l);border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;font-weight:800;color:var(--navy);cursor:pointer}
+.bar4{display:flex;gap:4px;height:64px;border:3px solid var(--navy);border-radius:12px;padding:4px;background:#fff;margin:8px 0}
+.bar4 .seg{height:100%;border-radius:8px;background:var(--gold);color:#2a1d05;font-weight:800;display:grid;place-items:center;font-size:15px;text-align:center;overflow:hidden}
+.bar4 .seg.rest{background:#d9d3e6;color:var(--navy)}
+.beatrow{display:flex;gap:6px;margin:6px 0}
+.beatrow i{flex:1;text-align:center;font-style:normal;font-weight:800;color:var(--navy);font-size:16px;border-bottom:3px solid var(--line)}
+.room{position:relative;border-radius:22px;padding:18px;background:radial-gradient(ellipse at 50% 120%,#5a3a1a 0 28%,#1a1410 62%,#0c0a14);margin:12px 0;color:#fff}
+.room h3{color:#e8cf7a;margin:0 0 8px;text-align:center}
+.room .stn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.room .s{border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:16px;padding:10px;text-align:center;cursor:pointer;color:#fff;font:inherit;font-weight:800;font-size:17px}
+.room .s img{display:block;margin:0 auto 6px;height:110px;max-width:100%;object-fit:contain;background:#e9e2d0;border-radius:8px}
+.room .s.on{border-color:var(--gold);background:rgba(201,162,39,.3);box-shadow:0 0 28px 6px rgba(201,162,39,.45)}
+.room .s.seen::after{content:" ✓";color:#9fe3b8}
+.room .info{margin-top:12px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:14px;padding:12px 16px;min-height:70px;font-size:18px}
+.sym{font-size:40px;line-height:1.1}
+.tri{width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-bottom:76px solid #cfd6dd;margin:14px auto 20px}
+.bigbtn{font-size:20px;padding:12px 22px}
+</style></head>
+<body data-lesson="mi2s2-w33-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 2 · The C Major Scale</a></h1><div class="meta">Week 33 · The Percussion Workshop · Lesson 2 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<section class="tab" data-title="Staircase of Sound">
+<h2>🎹 A staircase of sound</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to explain that a major scale is a bright, happy row of eight notes.</li><li>I will be able to find the C major scale on the white keys of a piano.</li><li>I will be able to sing the scale going up with note names or Do-Re-Mi.</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Today we climb a staircase made of sound! A <b>major scale</b> is a row of eight notes that goes up, step by step, and sounds bright and happy. You already know it: Do, Re, Mi, Fa, Sol, La, Ti, Do.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="act g"><span class="num">2</span><h3>Climb the staircase</h3><p>Tap the white keys from left to right. Listen to the notes climb.</p><div id="pk1"></div><button class="btn green" id="playScale">▶ Play the whole scale</button><div class="choice" data-q="maj" data-label="A major scale sounds" data-ans="bright and happy" data-ok="Yes! Bright and happy, like Do-Re-Mi." data-no="Play the scale again. Does it sound sad or happy?"><button>scary and dark</button><button>very quiet</button><button>like one long note</button><button>bright and happy</button></div></div><h3>Watch: Major Scales</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/v44NY4fyxHA" title="Major Scales" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=v44NY4fyxHA" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+<div class="next"><button class="btn">Continue to Build the Scale →</button></div>
+</section>
+
+<section class="tab" data-title="Build the Scale">
+<h2>🔨 Build the C major scale</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>The most famous scale is <b>C major</b>. On a piano it uses all the <b>white keys</b> and no black keys at all. It starts on C. Let us build it!</div></div><div class="act"><span class="num">3</span><h3>Tap C, D, E, F, G, A, B, C in order</h3><div id="pk2"></div><div class="fb" id="bfb">Start with the first C on the left.</div><button class="btn ghost" id="bReset">↺ Start over</button></div><div class="act g"><span class="num">4</span><h3>See it on the staff</h3><p>Here is the C major scale written in music. Each note sits one step higher than the one before.</p><div id="stf2"></div><p>Which keys does the C major scale use?</p><div class="choice" data-q="white" data-label="C major uses these keys" data-ans="The white keys" data-ok="Yes! All white keys, no black keys." data-no="Look at the keyboard. Which keys did you tap?"><button>The black keys</button><button>The pedals</button><button>The drums</button><button>The white keys</button></div><p>How many notes are in the major scale, counting the high Do?</p><div class="choice" data-q="eight" data-label="Notes in a major scale" data-ans="8" data-ok="Yes! Eight notes, from low Do to high Do." data-no="Count Do, Re, Mi, Fa, Sol, La, Ti, and Do again."><button>5</button><button>7</button><button>8</button><button>12</button></div></div>
+<div class="next"><button class="btn">Continue to Small Steps →</button></div>
+</section>
+
+<section class="tab" data-title="Small Steps">
+<h2>👣 Big steps and small steps</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Here is a secret about how scales are built. Most steps skip over a black key. But two steps are <b>smaller</b>, because there is no black key in between. Let us find them.</div></div><div class="act"><span class="num">5</span><h3>Find the small steps</h3><div id="pk3"></div><button class="btn" id="showSmall">💡 Show me the small steps</button> <button class="btn green" id="hearBig">▶ Big step: Do to Re</button> <button class="btn green" id="hearSmall">▶ Small step: Mi to Fa</button><p>Which step is a small one?</p><div class="choice" data-q="small1" data-label="A small step" data-ans="Mi to Fa" data-ok="Yes! Mi to Fa has no black key between." data-no="Look for two white keys that touch with no black key between them."><button>Do to Re</button><button>Re to Mi</button><button>Mi to Fa</button><button>Fa to Sol</button></div><p>Which is the other small step?</p><div class="choice" data-q="small2" data-label="The other small step" data-ans="Ti to Do" data-ok="Yes! Ti to the high Do is the second small step." data-no="It is near the top of the staircase."><button>La to Ti</button><button>Sol to La</button><button>Ti to Do</button><button>Do to Re</button></div></div><div class="act g"><span class="num">6</span><h3>The major-scale pattern</h3><p>Every major scale uses the same pattern of steps. W means a whole step, the larger jump. H means a half step, the smallest jump.</p><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;font-weight:900;font-size:24px;margin:12px 0"><span style="border:3px solid var(--line);border-radius:10px;background:#fff;padding:4px 12px">C</span><span style="font-size:18px;color:#6a5a40;padding:4px 6px">W</span><span style="border:3px solid var(--line);border-radius:10px;background:#fff;padding:4px 12px">D</span><span style="font-size:18px;color:#6a5a40;padding:4px 6px">W</span><span style="border:3px solid var(--line);border-radius:10px;background:#fff;padding:4px 12px">E</span><span style="background:#f6e7b0;border:3px solid #c9a227;border-radius:10px;padding:4px 10px;font-size:18px">H</span><span style="border:3px solid var(--line);border-radius:10px;background:#fff;padding:4px 12px">F</span><span style="font-size:18px;color:#6a5a40;padding:4px 6px">W</span><span style="border:3px solid var(--line);border-radius:10px;background:#fff;padding:4px 12px">G</span><span style="font-size:18px;color:#6a5a40;padding:4px 6px">W</span><span style="border:3px solid var(--line);border-radius:10px;background:#fff;padding:4px 12px">A</span><span style="font-size:18px;color:#6a5a40;padding:4px 6px">W</span><span style="border:3px solid var(--line);border-radius:10px;background:#fff;padding:4px 12px">B</span><span style="background:#f6e7b0;border:3px solid #c9a227;border-radius:10px;padding:4px 10px;font-size:18px">H</span><span style="border:3px solid var(--line);border-radius:10px;background:#fff;padding:4px 12px">C</span></div><p><b>whole, whole, half, whole, whole, whole, half</b></p><p>What is the pattern of steps in a major scale?</p><div class="choice" data-q="pat" data-label="Major-scale pattern" data-ans="Whole, whole, half, whole, whole, whole, half" data-ok="Yes! That pattern builds every major scale." data-no="Look at the W and H boxes above. Read them from left to right."><button>Half, half, whole, half, half, half, whole</button><button>Whole, whole, half, whole, whole, whole, half</button><button>Whole, whole, whole, whole, whole, whole, whole</button><button>Half, whole, half, whole, half, whole, half</button></div><p>In the C major scale, the half steps fall between...</p><div class="choice" data-q="halfpos" data-label="Where the half steps fall" data-ans="E and F, and B and C" data-ok="Right! Those pairs have no black key between them." data-no="Use the Find the small steps lab. Which white keys touch with no black key between them?"><button>C and D</button><button>F and G</button><button>E and F, and B and C</button><button>A and B</button></div></div><h3>Watch: How Scales Are Formed</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/edScGrfl50M" title="How Scales Are Formed" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=edScGrfl50M" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+<div class="next"><button class="btn">Continue to Sing and Play →</button></div>
+</section>
+
+<section class="tab" data-title="Sing and Play">
+<h2>🎤 Sing it and play it</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Stand up and sing! Sing the scale going up on the sound "LA", or use the note names. Then use the mallet keys to play a tune you know.</div></div><div class="act g"><span class="num">7</span><h3>Sing the scale</h3><p>Press play and sing along. Each note lights up when it is its turn. Feel each note climb a little higher.</p><div class="chips" id="syl" style="justify-content:center"></div><button class="btn green" id="singSlow">▶ Play slowly, and sing</button> <button class="btn green" id="singFast">▶ Play faster</button><p>As you go up the scale, the notes get...</p><div class="choice" data-q="up" data-label="Notes going up the scale" data-ans="higher" data-ok="Yes! The notes climb higher, like stairs." data-no="Sing it again. Does your voice go up or down?"><button>lower</button><button>quieter</button><button>higher</button><button>the same</button></div><p style="font-size:16px">Use your voice, or a classroom instrument you have (recorder, keyboard, barred instrument, or rhythm sticks). If your teacher asks for a recording, record at least 15 seconds with the Record Media button on the assignment page.</p></div><div class="act"><span class="num">8</span><h3>Play a tune on the scale</h3><p>This tune uses only notes from the C major scale: <b>Do Do Sol Sol La La Sol</b>. Tap those keys in order.</p><div id="pk4"></div><div class="fb" id="tfb2">Start with Do (C).</div><button class="btn ghost" id="tReset2">↺ Try again</button></div>
+<div class="act"><h3>Try it with a tool</h3><p>Open the free Chrome Music Lab Song Maker. Click the white squares from left to right and step them up like a staircase. Press play and listen to the notes climb. <a href="https://musiclab.chromeexperiments.com/Song-Maker/" target="_blank" rel="noopener">▶ Open Chrome Music Lab Song Maker</a></p></div><div class="act g4"><h3>⭐ Grade 4 Challenge</h3><p>Sing the C major scale up to la and back down. Then sing just the notes around the two half steps: mi, fa (E, F) and ti, do (B, C). Listen to how small those jumps are compared with a whole step. Can you hear the difference?</p><p>In solfege, which letter name matches do?</p><div class="choice" data-q="doC" data-label="Do is which note" data-ans="C" data-ok="Yes! In the C major scale, do is C." data-no="Look at the solfege ladder. Which letter sits under do?"><button>G</button><button>C</button><button>A</button><button>F</button></div><p>Write what you heard.</p><textarea id="ans-g4" data-save="g4" data-label="Grade 4 Challenge: hear the half steps" placeholder="The half step sounded ... compared with a whole step ..."></textarea></div><div class="next"><button class="btn">Continue to My Scale Card →</button></div>
+</section>
+
+<section class="tab" data-title="My Scale Card">
+<h2>📝 My scale card</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Now put it in your own words. Short, clear sentences are best.</div></div><div class="act g"><span class="num">9</span><h3>Write 3 to 5 sentences about the most interesting percussion instrument you discovered, such as a marimba, timpani, or tambourine. Name it, tell whether it is pitched or unpitched, and share one fact.</h3><textarea id="ans-fact2" data-save="fact2" data-label="Percussion instrument fact" placeholder="My favorite percussion instrument is ... One fact: ..."></textarea><h3>Write the eight note names of the C major scale in order, and the pattern of whole and half steps.</h3><textarea id="ans-scale" data-save="scale" data-label="The C major scale written out" placeholder="C ..."></textarea><h3>Singing a whole scale takes perseverance. Tell about a time you kept trying until you got it.</h3><textarea id="ans-keep" data-save="keep" data-label="A time I kept trying" placeholder="I kept trying when ..."></textarea></div><div class="act"><span class="num">10</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I built the C major scale in order.</label><label><input type="checkbox"> I found the two small steps.</label><label><input type="checkbox"> I sang the scale going up, all eight notes.</label><label><input type="checkbox"> I wrote my answers.</label></div><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>You climbed the whole staircase! Bravo, scholar.</div></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="Major is the name for the bright, happy kind of scale. There is also a minor scale, which sounds a little sadder.">Why is it called major?</button><button data-a="No! A scale can start on any note. C major is the easiest to find because it uses only white keys.">Do all scales start on C?</button><button data-a="They are singing names for the notes. Do, Re, Mi, Fa, Sol, La, Ti and back to Do match the notes C, D, E, F, G, A, B, C.">What does Do-Re-Mi stand for?</button><button data-a="The second Do is eight notes up from the first one. It sounds like the same note, only higher. Musicians call that distance an octave.">Why is the second Do higher?</button></div><div class="ans"></div></details>
+
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Pictures are in the public domain. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function tone(f,d=.7,v=.22,type='sine'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+function mallet(f){tone(f,1.0,.3);tone(f*3.9,.18,.08);}
+function keytone(f){tone(f,1.1,.25,'triangle');tone(f*2,.5,.06);}
+function nz(d,o={}){const c=ac(),t=c.currentTime,n=Math.round(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),h=c.createBiquadFilter(),g=c.createGain();s.buffer=b;h.type='highpass';h.frequency.value=o.hp||800;g.gain.setValueAtTime(o.v||.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(h);h.connect(g);g.connect(c.destination);s.start(t);}
+const DR={
+ snare:()=>{nz(.2,{hp:1500,v:.45});tone(190,.12,.35,'triangle');},
+ bass:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.5);},
+ cymbal:()=>nz(1.4,{hp:5000,v:.28}),
+ triangle:()=>{tone(2900,1.6,.12);tone(5100,1.2,.06);},
+ tamb:()=>{nz(.18,{hp:6000,v:.3});setTimeout(()=>nz(.12,{hp:7000,v:.2}),50);},
+ timpani:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(98,t+.5);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.2);},
+ guiro:()=>{for(let i=0;i<7;i++)setTimeout(()=>nz(.04,{hp:2500,v:.35}),i*45);},
+ xylophone:()=>{[60,62,64].forEach((m,i)=>setTimeout(()=>mallet(mf(m+12)),i*260));}
+};
+function clipOr(name,fb,max){let done=false;const go=()=>{if(!done){done=true;try{fb();}catch(e){}}};try{const a=new Audio('audio/'+name+'.mp3');a.onerror=go;const p=a.play();if(p&&p.catch)p.catch(go);if(max)setTimeout(()=>{try{a.pause();}catch(e){}},max*1000);}catch(e){go();}}
+function hear(k){clipOr('percussion-'+k,()=>DR[k]());}
+function seq(list,gap,fn){list.forEach((x,i)=>setTimeout(()=>fn(x,i),i*gap));}
+function woodwind(f,d=.8){tone(f,d,.2,'triangle');tone(f*2,d*.6,.05);}
+function brassn(f,d=.8){const c=ac(),t=c.currentTime,o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.setValueAtTime(f*2,t);fl.frequency.linearRampToValueAtTime(f*6,t+.15);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.06);g.gain.setValueAtTime(.2,t+d-.15);g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);fl.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const FAMS={
+ strings:()=>clipOr('violin-arco',()=>seq([67,71,74],600,(m)=>bow(mf(m-12),.9)),3),
+ woodwinds:()=>clipOr('flute-melody',()=>seq([79,83,86,83],380,(m)=>woodwind(mf(m),.5)),3),
+ brass:()=>clipOr('trumpet-melody',()=>seq([60,64,67,64],420,(m)=>brassn(mf(m),.5)),3),
+ percussion:()=>clipOr('percussion-snare-roll',()=>{DR.snare();setTimeout(DR.snare,200);setTimeout(DR.timpani,400);setTimeout(DR.cymbal,700);},3)
+};
+/* staff drawing: p = steps above the bottom line (E4): 0 E4, 1 F4, ... -2 = middle C */
+const LET=['E','F','G','A','B','C','D'];
+const nameOf=p=>LET[((p%7)+7)%7];
+const BASEM=[64,65,67,69,71,72,74];
+const midiOf=(p,acc)=>BASEM[((p%7)+7)%7]+12*Math.floor(p/7)+(acc==='#'?1:acc==='b'?-1:0);
+function drawStaff(el,notes,o={}){
+ const W=o.click?520:Math.max(300,100+62*notes.length);let h='<div class="stf" style="width:'+W+'px">';
+ for(let i=0;i<5;i++)h+='<i class="ln" style="top:'+(36+i*16)+'px"></i>';
+ h+='<span class="clef" aria-hidden="true">𝄞</span>';
+ notes.forEach((n,i)=>{const x=100+i*62,y=100-n.p*8;
+  if(n.p<=-2)for(let q=-2;q>=n.p;q-=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.p>=10)for(let q=10;q<=n.p;q+=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.acc)h+='<span class="ac" style="left:'+(x-24)+'px;top:'+(y-17)+'px">'+({'#':'♯','b':'♭','n':'♮'}[n.acc])+'</span>';
+  h+='<i class="nt'+(n.hl?' hl':'')+'" style="left:'+x+'px;top:'+(y-8)+'px"></i>';
+  h+=n.p<4?'<i class="stem" style="left:'+(x+22)+'px;top:'+(y-42)+'px"></i>':'<i class="stem" style="left:'+(x+1)+'px;top:'+(y)+'px"></i>';});
+ if(o.click){for(let p=-2;p<=9;p++)h+='<i class="row" data-p="'+p+'" style="top:'+(100-p*8-8)+'px"></i>';}
+ h+='</div>';el.innerHTML=h;
+ if(o.click)el.querySelectorAll('.row').forEach(r=>r.onclick=()=>{el.querySelectorAll('.row').forEach(x=>x.classList.remove('pick'));r.classList.add('pick');o.click(+r.dataset.p);});
+}
+function piano(el,o={}){
+ const W=[60,62,64,65,67,69,71,72],NM=['C','D','E','F','G','A','B','C'],SY=['Do','Re','Mi','Fa','Sol','La','Ti','Do'];
+ let h='';W.forEach((m,i)=>h+='<div class="wk" data-m="'+m+'">'+(o.labels==='syl'?SY[i]:o.labels==='let'?NM[i]:'')+'</div>');
+ [[0,61],[1,63],[3,66],[4,68],[5,70]].forEach(([i,m])=>h+='<button type="button" class="bk" aria-label="black key" data-m="'+m+'" style="left:'+((i+1)*62-19)+'px"></button>');
+ el.classList.add('piano');el.innerHTML=h;
+ el.querySelectorAll('[data-m]').forEach(k=>k.onclick=()=>{const m=+k.dataset.m;keytone(mf(m));k.classList.add('on');setTimeout(()=>k.classList.remove('on'),250);if(o.onkey)o.onkey(m,k);});
+}
+function sorter(id,items,onpick){
+ const box=document.getElementById(id),pool=box.querySelector('.pool'),fb=box.querySelector('.fb');let sel=null,left=items.length;
+ items.forEach(([n,b])=>{const c=document.createElement('button');c.type='button';c.className='it';c.textContent=n;c.dataset.b=b;c.onclick=()=>{if(c.classList.contains('done'))return;box.querySelectorAll('.it.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;if(onpick)onpick(n);};pool.appendChild(c);});
+ box.querySelectorAll('.bin').forEach(bin=>bin.onclick=()=>{if(!sel){fb.className='fb no';fb.textContent='Tap an instrument first.';return;}
+  if(sel.dataset.b===bin.dataset.b){sel.classList.remove('sel');sel.classList.add('done');bin.querySelector('.drop').appendChild(sel);sel.onclick=null;sel=null;left--;fb.className='fb ok';fb.textContent=left?'Yes! Keep going.':'All sorted! Great work.';chime();}
+  else{fb.className='fb no';fb.textContent='Not in that group. Think again, then try the other group.';}});
+}
+
+
+const SCALE=[60,62,64,65,67,69,71,72],SYL=['Do','Re','Mi','Fa','Sol','La','Ti','Do'];
+piano(document.getElementById('pk1'),{labels:'syl'});
+document.getElementById('playScale').onclick=()=>{const ks=document.querySelectorAll('#pk1 .wk');seq(SCALE,450,(m,i)=>{keytone(mf(m));ks.forEach((k,j)=>k.classList.toggle('glow',j===i));if(i===7)setTimeout(()=>ks.forEach(k=>k.classList.remove('glow')),500);});};
+let bi=0;const bfb=document.getElementById('bfb');
+piano(document.getElementById('pk2'),{labels:'let',onkey:(m)=>{if(bi>=8)return;if(m===SCALE[bi]){bi++;bfb.className='fb ok';bfb.textContent=bi<8?'Yes! Now find '+['','D','E','F','G','A','B','the high C'][bi]+'.':'You built the C major scale! 🏆';if(bi===8)chime();}else{bfb.className='fb no';bfb.textContent='Not that one. The next white key to the right of the last one you tapped.';}}});
+document.getElementById('bReset').onclick=()=>{bi=0;bfb.className='fb';bfb.textContent='Start with the first C on the left.';};
+drawStaff(document.getElementById('stf2'),SCALE.map((m,i)=>({p:i-2})));
+piano(document.getElementById('pk3'),{labels:'syl'});
+document.getElementById('showSmall').onclick=()=>{const ks=[...document.querySelectorAll('#pk3 .wk')];[2,3,6,7].forEach(i=>ks[i].classList.toggle('glow'));};
+document.getElementById('hearBig').onclick=()=>{keytone(mf(60));setTimeout(()=>keytone(mf(62)),600);};
+document.getElementById('hearSmall').onclick=()=>{keytone(mf(64));setTimeout(()=>keytone(mf(65)),600);};
+const syl=document.getElementById('syl');SYL.forEach(s=>{const c=document.createElement('span');c.className='chip';c.style.fontSize='22px';c.style.fontWeight='800';c.textContent=s;syl.appendChild(c);});
+function sing(gap){const cs=syl.children;seq(SCALE,gap,(m,i)=>{keytone(mf(m));[...cs].forEach((c,j)=>{c.style.background=j===i?'#f6e7b0':'#fff';c.style.borderColor=j===i?'#c9a227':'';});if(i===7)setTimeout(()=>[...cs].forEach(c=>{c.style.background='#fff';c.style.borderColor='';}),gap);});}
+document.getElementById('singSlow').onclick=()=>sing(900);document.getElementById('singFast').onclick=()=>sing(450);
+const TUNE=[60,60,67,67,69,69,67];let ti=0;const tfb=document.getElementById('tfb2');
+piano(document.getElementById('pk4'),{labels:'syl',onkey:(m)=>{if(ti>=TUNE.length)return;if(m===TUNE[ti]){ti++;tfb.className='fb ok';tfb.textContent=ti<TUNE.length?'Good! '+ti+' of 7.':'You played the tune! It is the start of a song you know. 🏆';if(ti===TUNE.length)chime();}else{tfb.className='fb no';tfb.textContent='Not that key. The tune goes Do Do Sol Sol La La Sol. Press Try again to start over.';ti=0;}}});
+document.getElementById('tReset2').onclick=()=>{ti=0;tfb.className='fb';tfb.textContent='Start with Do (C).';};
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w33-l2-the-c-major-scale", "title": "Lesson 2 · The C Major Scale", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.115(b)(3)(A)","role":"practice"},{"fw":"fl","code":"MU.4.F.3.1","role":"assess"}],"blocks":{"sing-the-scale":{"hash":"24289e5d416a","tags":[{"fw":"tx","code":"117.115(b)(3)(A)","role":"practice"}]},"my-scale-card":{"hash":"eef513625912","tags":[{"fw":"tx","code":"117.115(b)(1)(B)","role":"assess"}]},"write-the-eight-note-names-of-the-c-majo":{"hash":"7aebd0832e6f","tags":[{"fw":"fl","code":"MU.4.F.3.1","role":"assess"}]}}}</script>
+</body></html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · The Clarinet</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.nt{display:inline-block;position:relative;width:36px;height:60px;vertical-align:middle}
+.nt::before{content:"";position:absolute;left:2px;bottom:4px;width:22px;height:16px;border-radius:50%;border:3px solid var(--navy);background:#fff;transform:rotate(-20deg)}
+.nt.q::before,.nt.e::before{background:var(--navy)}
+.nt.h::after,.nt.q::after,.nt.e::after{content:"";position:absolute;left:22px;bottom:14px;width:3px;height:42px;background:var(--navy)}
+.nt s{position:absolute;left:25px;top:2px;width:13px;height:20px;border-right:4px solid var(--navy);border-top-right-radius:100%;text-decoration:none}
+.nvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.nvs .card{padding:10px}
+.ladder{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.ladder button{width:92px;border:3px solid var(--line);border-radius:14px;background:#fff;padding:8px 4px;font:inherit;cursor:pointer;text-align:center}
+.ladder button b{display:block;font-size:24px;color:var(--purple)}
+.ladder button span{font-size:19px;font-weight:800;color:var(--navy)}
+.ladder button.on{border-color:var(--green);background:var(--green-l)}
+.staff{height:170px}
+.staff .note.ok{background:var(--green)}
+.staff .note.bad{background:#c0504d}
+.big{font-size:40px;font-weight:900;text-align:center;color:var(--purple);letter-spacing:6px}
+.cmp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.rub{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 18px;margin:10px 0}
+.rub li{margin:4px 0}
+.sortrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.sortrow .t{flex:1 1 240px;font-weight:700}
+.sortrow button{border:3px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;cursor:pointer}
+.sortrow button.right{border-color:var(--green);background:var(--green-l)}
+.sortrow button.wrong{border-color:#c0392b;background:#fdecea}
+.sortrow.done{border-color:var(--green)}
+.reeds{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin:12px 0}.reeds .r{text-align:center;font-weight:800;color:var(--navy)}.reeds .r div{width:120px;height:56px;margin:0 auto 6px;display:flex;flex-direction:column;justify-content:center;gap:6px}.reeds .r i{display:block;height:14px;border-radius:7px;background:#d9b66a;border:2px solid #8a6b3c}.bubble{min-width:0;overflow-wrap:anywhere}
+</style></head>
+<body data-lesson="mi2s2-w28-l1">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 1 · The Clarinet</a></h1><div class="meta">Week 28 · The Woodwind Forest · Lesson 1 of 3 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<section class="tab" data-title="Meet the Clarinet">
+  <h2>🎷 Meet the clarinet</h2>
+  <div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to describe the clarinet and its nickname.</li><li>I will be able to tell a single reed from a double reed.</li><li>I will be able to name which woodwinds have no reed, a single reed or a double reed.</li></ul></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Back in the Woodwind Forest! Some woodwinds use a thin piece of cane called a <b>reed</b>. Today you meet the clarinet, and you will find out what kind of reed it uses.</div></div>
+  <p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p>
+  <div class="act"><span class="num">3</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div>
+<div class="act g"><span class="num">1</span><h3>Quick review</h3><p>Which family do the flute and the oboe belong to?</p><div class="choice" data-q="fam" data-label="Family of the flute and oboe" data-ans="The woodwinds" data-ok="Yes! They are woodwinds. The clarinet is one too." data-no="The flute and oboe are blown. Which family is that?"><button>The strings</button><button>The woodwinds</button><button>The brass</button><button>The percussion</button></div></div>
+<div class="card"><div class="word">The Clarinet</div><p>The clarinet uses a <b>single reed</b>: just one piece of cane on the mouthpiece. It can play very low, warm notes and bright, high notes, so it has a <b>wide range</b>. Because it is long, black and smooth, people sometimes call it the <b>"licorice stick."</b></p><button class="btn" onclick="clip('clarinet-melody',7)">▶ Hear the clarinet</button> <button class="btn ghost" id="wr">▶ Hear a wide range</button></div>
+<figure class="museum"><img data-zoom="2.6" src="img/clarinet-met.jpg" alt="A real clarinet made of a creamy white material with gold keys, lying slanted" style="max-height:340px"><figcaption>This clarinet is from a museum. Look at its color.<span class="cr">A clarinet in B-flat (Belgian). The Metropolitan Museum of Art, public domain (CC0), via Wikimedia Commons.  <a href="https://commons.wikimedia.org/wiki/File:Clarinet_in_B-flat_MET_DP302568.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+<div class="act g"><span class="num">2</span><h3>Look closely</h3><p>Many clarinets are black. What do you notice about this one?</p><div class="choice" data-q="col" data-label="Color of this clarinet" data-ans="It is creamy white with gold keys" data-ok="Yes! Many clarinets are black, which is why people say licorice stick. This old one is different." data-no="Move the magnifying glass over the whole clarinet. Look at the color of the tube and of the keys."><button>It is black like licorice</button><button>It is creamy white with gold keys</button><button>It has no keys</button></div></div>
+<h3>Watch: the smooth clarinet</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/RvQZM7Z4PPw" title="The clarinet" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=RvQZM7Z4PPw" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+<p>More to hear: <a href="https://www.youtube.com/watch?v=90bY6Hvqfv0" target="_blank" rel="noopener">▶ More on the clarinet</a> (video belongs to its creator).</p>
+  <div class="next"><button class="btn">Continue to Single or Double? →</button></div>
+</section>
+<section class="tab" data-title="Single or Double?">
+  <h2>🌿 One reed or two?</h2>
+<div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>A reed is a thin piece of cane. When air passes it, it shakes and makes sound. A <b>single reed</b> is one piece. A <b>double reed</b> is two pieces tied together that buzz against each other.</div></div>
+<div class="reeds"><div class="r"><div><i></i></div>Single reed</div><div class="r"><div><i></i><i></i></div>Double reed</div></div>
+<div class="act"><span class="num">4</span><h3>What kind of reed?</h3><div class="sortrow" data-a="No reed"><span class="t">The flute</span><button>No reed</button><button>Single reed</button><button>Double reed</button></div><div class="sortrow" data-a="Double reed"><span class="t">The oboe</span><button>No reed</button><button>Single reed</button><button>Double reed</button></div><div class="sortrow" data-a="Single reed"><span class="t">The clarinet</span><button>No reed</button><button>Single reed</button><button>Double reed</button></div><div class="sortrow" data-a="Double reed"><span class="t">The bassoon</span><button>No reed</button><button>Single reed</button><button>Double reed</button></div><p><b>Sorted right:</b> <span id="srt">0</span> / 4</p></div>
+<div class="act g"><span class="num">5</span><p><b>What kind of reed does the clarinet use?</b></p><div class="choice" data-q="reed" data-label="Clarinet reed" data-ans="A single reed" data-ok="Yes! Just one piece of cane." data-no="The clarinet uses just one piece of cane."><button>No reed at all</button><button>A double reed</button><button>A single reed</button><button>A metal reed</button></div><p><b>The clarinet is sometimes nicknamed the...</b></p><div class="choice" data-q="nick" data-label="Clarinet nickname" data-ans="The licorice stick" data-ok="Yes! Long, black and smooth." data-no="The nickname is about a long black candy."><button>The thunder horn</button><button>The licorice stick</button><button>The singing string</button><button>The drum stick</button></div></div>
+<details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="It can play very low, warm notes and also bright, high notes. That wide span of notes is called its range.">Why does the clarinet have a wide range?</button><button data-a="The mouthpiece is the part the player puts in their mouth. On the clarinet, one reed is fastened to it.">What is a mouthpiece?</button><button data-a="Both! It is a woodwind, so it plays in orchestras and in bands.">Is the clarinet in a band or an orchestra?</button><button data-a="The bassoon uses a double reed, like the oboe. You will sort it in the next step.">Is the bassoon a single or a double reed?</button></div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Use Your Ears →</button></div>
+</section>
+<section class="tab" data-title="Use Your Ears">
+  <h2>👂 Which woodwind?</h2>
+<div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Use your ears. Three woodwinds are hiding. Listen for bright, thin or smooth.</div></div>
+<div class="act g"><span class="num">6</span><h3>Mystery woodwind</h3><p>Get four right.</p><div class="cmp"><button class="btn" id="myPlay">▶ Play a mystery sound</button></div><div class="cmp" id="myBtns"><button class="btn ghost">Flute</button><button class="btn ghost">Oboe</button><button class="btn ghost">Clarinet</button></div><div class="fb" id="myFb"></div><p><b>Correct answers:</b> <span id="myK">0</span> / 4</p></div>
+<div class="act"><span class="num">7</span><h3>Compare</h3><p>Write two or three sentences. How is the clarinet different from the flute? Tell how each makes its sound and how each sounds.</p><textarea id="ans-cmp" data-save="cmp" data-label="Clarinet and flute compared" placeholder="The clarinet ... The flute ..."></textarea></div>
+<div class="act g4"><span class="num">8</span><h3>⭐ Grade 4 Challenge</h3><p>The clarinet has a wide range. Use the button to hear a low note and a high note. Write what you notice about how the sound changes from low to high. Use the words <b>low</b>, <b>high</b>, <b>warm</b> and <b>bright</b>.</p><div class="cmp"><button class="btn" id="lo">▶ Low note</button><button class="btn" id="hi">▶ High note</button></div><textarea id="ans-g4" data-save="g4" data-label="Grade 4 Challenge: low and high clarinet" placeholder="The low note sounds ... The high note sounds ..."></textarea></div>
+  <div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+  <h2>📝 My clarinet notes</h2>
+<div class="act g"><span class="num">9</span><h3>My journal</h3><p>Words to add: clarinet, single reed, wide range, licorice stick. In one sentence, tell what kind of reed the clarinet uses.</p><textarea id="ans-jr" data-save="jr" data-label="Clarinet reed sentence" placeholder="The clarinet uses a ..."></textarea><p>Explain the difference between a single reed and a double reed.</p><textarea id="ans-diff" data-save="diff" data-label="Single reed and double reed" placeholder="A single reed is ... A double reed is ..."></textarea></div>
+  <div class="act"><span class="num">10</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I looked closely at the clarinet.</label><label><input type="checkbox"> I sorted the reeds.</label><label><input type="checkbox"> I named the mystery woodwinds.</label><label><input type="checkbox"> I wrote my answers.</label></div><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Now you know the smooth clarinet and its single reed. Next you will meet the lowest woodwind of all.</div></div>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser or come from short instrument recordings. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+
+const KP='mi2s-w28-l1:';
+const $=id=>document.getElementById(id);
+const sv=(k,v)=>localStorage.setItem(KP+k,JSON.stringify(v)), ld=(k,d)=>{try{const v=localStorage.getItem(KP+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+function tn(f,d=.4,v=.18,type='triangle'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+/* no-wrong-answer buttons: <div class="chips" data-ci="id">...<button data-m="reply"> */
+document.querySelectorAll('[data-ci]').forEach(b=>{const out=document.createElement('div');out.className='fb ok';b.after(out);b.querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>{out.textContent=x.dataset.m;sv('ci-'+b.dataset.ci,x.textContent.trim());}));});
+
+let ok=0;$('srt').textContent=0;
+document.querySelectorAll('.sortrow').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(r.classList.contains('done'))return;
+ if(b.textContent===r.dataset.a){b.classList.add('right');r.classList.add('done');ok++;sv('srt',Math.min(ok,4));$('srt').textContent=Math.min(ok,4);chime();}else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),900);}}));
+$('wr').onclick=()=>[NOTE.D3,NOTE.G3,NOTE.C4,NOTE.G4,NOTE.C5,NOTE.G4*2].forEach((f,i)=>setTimeout(()=>tn(f,.45,.14,'square'),i*420));
+$('lo').onclick=()=>tn(NOTE.D3,1.2,.16,'square');$('hi').onclick=()=>tn(NOTE.C5*1.5,1.2,.1,'square');
+(function(){const C=[["flute-melody", "Flute"], ["oboe-tuning-a", "Oboe"], ["clarinet-melody", "Clarinet"]],T=4;let cur=null,k=ld('mys',0);$('myK').textContent=k;const nxt=()=>{let i;do{i=Math.floor(Math.random()*C.length)}while(i===cur&&C.length>1);cur=i;};$('myPlay').onclick=()=>{if(cur===null)nxt();clip(C[cur][0],6);};document.querySelectorAll('#myBtns button').forEach(b=>b.onclick=()=>{if(cur===null){$('myFb').className='fb no';$('myFb').textContent='Press play first.';return;}if(b.textContent.trim()===C[cur][1]){k=Math.min(T,k+1);sv('mys',k);$('myK').textContent=k;$('myFb').className='fb ok';$('myFb').textContent='Yes! That was the '+C[cur][1].toLowerCase()+'.'+(k>=T?' You got '+T+'! 🎉':'');if(k>=T)chime();nxt();}else{$('myFb').className='fb no';$('myFb').textContent='Not that one. '+"Listen again. Bright and high is the flute, thin and reedy is the oboe, smooth is the clarinet.";}});})();
+
+window.pdfExtra=()=>'<h3>Reeds sorted right</h3><p>'+ld('srt',0)+' of 4</p><h3>Mystery woodwinds right</h3><p>'+ld('mys',0)+' of 4</p>';
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w28-l1-the-clarinet", "title": "Lesson 1 · The Clarinet", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.4.C.1.3","role":"assess"},{"fw":"tx","code":"117.115(b)(1)(B)","role":"assess"},{"fw":"fl","code":"MU.4.C.1.2","role":"practice"}],"blocks":{"your-name":{"hash":"f52f8b1bf9d9","tags":[{"fw":"fl","code":"MU.4.C.1.3","role":"assess"}]},"what-kind-of-reed":{"hash":"6fd45109fcd2","tags":[{"fw":"tx","code":"117.115(b)(1)(B)","role":"assess"}]},"ask-ms-melody":{"hash":"b49fa1a3a3bb","tags":[{"fw":"tx","code":"117.115(b)(1)(B)","role":"practice"}]},"compare":{"hash":"953c70788c0e","tags":[{"fw":"fl","code":"MU.4.C.1.2","role":"practice"}]},"grade-4-challenge":{"hash":"a2ecefbca8e5","tags":[{"fw":"fl","code":"MU.4.C.1.2","role":"practice"}]}}}</script>
+</body></html>

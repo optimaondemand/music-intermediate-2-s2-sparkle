@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Rhythm Review</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stf{position:relative;height:150px;background:#fff;border:2px solid var(--line);border-radius:16px;margin:10px auto;max-width:100%;overflow:hidden}
+.stf .ln{position:absolute;left:12px;right:12px;height:2px;background:var(--navy)}
+.stf .clef{position:absolute;left:14px;top:20px;font-size:84px;line-height:1;color:var(--navy);font-family:"Segoe UI Symbol","Noto Music","Apple Symbols",serif}
+.stf .nt{position:absolute;width:24px;height:16px;border-radius:50%;background:var(--navy);transform:rotate(-15deg)}
+.stf .nt.hl{background:var(--purple)}
+.stf .stem{position:absolute;width:2px;height:44px;background:var(--navy)}
+.stf .lg{position:absolute;height:2px;width:40px;background:var(--navy)}
+.stf .ac{position:absolute;font-size:28px;line-height:1;color:var(--navy);font-weight:700}
+.stf .row{position:absolute;left:80px;right:0;height:16px;cursor:pointer}
+.stf .row:hover{background:rgba(107,78,158,.18)}
+.stf .row.pick{background:rgba(201,162,39,.35)}
+.piano{position:relative;display:flex;width:max-content;margin:12px auto;max-width:100%}
+.piano .wk{width:62px;height:190px;border:2px solid var(--navy);border-radius:0 0 10px 10px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:800;color:var(--navy);cursor:pointer;font-size:16px}
+.piano .wk.on{background:var(--purple-l);border-color:var(--purple)}
+.piano .wk.glow{background:#f6e7b0}
+.piano .bk{position:absolute;top:0;width:38px;height:116px;background:var(--navy);border-radius:0 0 8px 8px;cursor:pointer;border:0}
+.piano .bk.on{background:var(--purple)}
+.sorter .pool{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;min-height:48px}
+.sorter .it{border:3px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.sorter .it.sel{border-color:var(--gold);box-shadow:0 0 0 4px #f6e7b0}
+.sorter .it.done{border-color:var(--green);background:var(--green-l);cursor:default}
+.sorter .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sorter .bin{border:3px dashed var(--line);border-radius:16px;padding:10px;min-height:120px;background:#fff;cursor:pointer}
+.sorter .bin h4{margin:0 0 6px;color:var(--navy);font-size:19px}
+.sorter .bin .drop{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bin:hover{border-color:var(--purple)}
+.stepgrid{display:grid;gap:6px;margin:8px 0}
+.stepgrid .r{display:flex;gap:6px;align-items:center}
+.stepgrid .lab{width:110px;font-weight:800;color:var(--navy);font-size:16px}
+.stepgrid .st{width:44px;height:44px;border:3px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:16px}
+.stepgrid .st.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.stepgrid .st.now{box-shadow:0 0 0 4px var(--green)}
+.stepgrid .st.q{margin-left:10px}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.blk{border:3px solid var(--purple);background:var(--purple-l);border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;font-weight:800;color:var(--navy);cursor:pointer}
+.bar4{display:flex;gap:4px;height:64px;border:3px solid var(--navy);border-radius:12px;padding:4px;background:#fff;margin:8px 0}
+.bar4 .seg{height:100%;border-radius:8px;background:var(--gold);color:#2a1d05;font-weight:800;display:grid;place-items:center;font-size:15px;text-align:center;overflow:hidden}
+.bar4 .seg.rest{background:#d9d3e6;color:var(--navy)}
+.beatrow{display:flex;gap:6px;margin:6px 0}
+.beatrow i{flex:1;text-align:center;font-style:normal;font-weight:800;color:var(--navy);font-size:16px;border-bottom:3px solid var(--line)}
+.room{position:relative;border-radius:22px;padding:18px;background:radial-gradient(ellipse at 50% 120%,#5a3a1a 0 28%,#1a1410 62%,#0c0a14);margin:12px 0;color:#fff}
+.room h3{color:#e8cf7a;margin:0 0 8px;text-align:center}
+.room .stn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.room .s{border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:16px;padding:10px;text-align:center;cursor:pointer;color:#fff;font:inherit;font-weight:800;font-size:17px}
+.room .s img{display:block;margin:0 auto 6px;height:110px;max-width:100%;object-fit:contain;background:#e9e2d0;border-radius:8px}
+.room .s.on{border-color:var(--gold);background:rgba(201,162,39,.3);box-shadow:0 0 28px 6px rgba(201,162,39,.45)}
+.room .s.seen::after{content:" ✓";color:#9fe3b8}
+.room .info{margin-top:12px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:14px;padding:12px 16px;min-height:70px;font-size:18px}
+.sym{font-size:40px;line-height:1.1}
+.tri{width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-bottom:76px solid #cfd6dd;margin:14px auto 20px}
+.bigbtn{font-size:20px;padding:12px 22px}
+</style></head>
+<body data-lesson="mi2s2-w34-l1">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 1 · Rhythm Review</a></h1><div class="meta">Week 34 · The Grand Finale · Lesson 1 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Beat Bank">
+<h2>🏦 The Beat Bank</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to name the note values and rests and tell how many beats each one lasts.</li><li>I will be able to explain what a time signature tells me and build a measure that adds up.</li><li>I will be able to keep a steady beat and tell a note from a rest.</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Welcome to review week! You have learned so much this year. Today we look back at rhythm. Nothing is brand new, so this is your chance to feel sure. Think of beats like coins in a bank. A measure of 4/4 holds exactly four.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="act g"><span class="num">2</span><h3>Check in</h3><p>It is review week. Which part of reading music do you feel most ready to show off: counting note values and rests, naming notes on the treble clef, or singing in solfege? Tell why.</p><textarea id="ans-ready" data-save="ready" data-label="The part I feel most ready to show off" placeholder="I feel most ready to show off ... because ..."></textarea></div><div class="act"><span class="num">3</span><h3>How long is each note?</h3><p>The longer the bar, the longer the note. Tap a bar to hear how long it lasts.</p><div class="r" style="display:flex;gap:10px;align-items:center;margin:6px 0"><span style="width:190px;font-weight:800;color:var(--navy)">Whole note</span><button class="seg btn" style="width:360px;border-radius:10px;padding:10px 0" data-b="4" title="Tap to hear it">4 beats</button></div><div class="r" style="display:flex;gap:10px;align-items:center;margin:6px 0"><span style="width:190px;font-weight:800;color:var(--navy)">Dotted half note</span><button class="seg btn" style="width:270px;border-radius:10px;padding:10px 0" data-b="3" title="Tap to hear it">3 beats</button></div><div class="r" style="display:flex;gap:10px;align-items:center;margin:6px 0"><span style="width:190px;font-weight:800;color:var(--navy)">Half note</span><button class="seg btn" style="width:180px;border-radius:10px;padding:10px 0" data-b="2" title="Tap to hear it">2 beats</button></div><div class="r" style="display:flex;gap:10px;align-items:center;margin:6px 0"><span style="width:190px;font-weight:800;color:var(--navy)">Quarter note ♩</span><button class="seg btn" style="width:90px;border-radius:10px;padding:10px 0" data-b="1" title="Tap to hear it">1 beat</button></div><div class="r" style="display:flex;gap:10px;align-items:center;margin:6px 0"><span style="width:190px;font-weight:800;color:var(--navy)">Two eighth notes ♫</span><button class="seg btn" style="width:90px;border-radius:10px;padding:10px 0" data-b="1" title="Tap to hear it">1 beat together</button></div><p>A dot after a note adds half of its value. A dotted half note lasts 3 beats, which is 2 plus 1. Every note value has a rest of the same length. A <b>rest</b> is a silence.</p><div class="choice" data-q="whole" data-label="How many beats a whole note lasts" data-ans="4 beats" data-ok="Yes! A whole note fills a whole 4/4 measure. It lasts 4 beats." data-no="Not quite. A whole note is the longest basic note. Look at the longest bar."><button>1 beat</button><button>2 beats</button><button>3 beats</button><button>4 beats</button></div><p>In music, a rest tells you to...</p><div class="choice" data-q="rest" data-label="What a rest tells you" data-ans="be silent for a number of beats" data-ok="Right! A rest is a silence for that many beats." data-no="A rest is the opposite of a note. It means be silent."><button>play as loud as you can</button><button>speed up the song</button><button>be silent for a number of beats</button><button>repeat the measure</button></div></div><h3>Watch: Rhythm and Notation</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/YfT0irsgB3Q" title="Rhythm and Notation" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=YfT0irsgB3Q" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+<div class="next"><button class="btn">Continue to Fill the Measure →</button></div>
+</section>
+<section class="tab" data-title="Fill the Measure">
+<h2>🧩 Fill the measure</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>A time signature is the two numbers stacked at the start of the music. The top number tells how many beats are in each measure. Pick a time signature, then build a measure that adds up exactly. Tap the blocks to add them. A gray block is a rest.</div></div><div class="act g"><span class="num">4</span><h3>What does the top number tell you?</h3><p>You see 3/4 at the start of a song. What does the 3 tell you?</p><div class="choice" data-q="topnum" data-label="Top number of a time signature" data-ans="How many beats are in each measure" data-ok="Yes! The top number tells how many beats are in each measure. In 3/4 there are 3." data-no="Not quite. The top number counts the beats in each measure."><button>How loud to play</button><button>The name of the song</button><button>How fast to play</button><button>How many beats are in each measure</button></div></div><div class="act"><span class="num">5</span><h3>Build a measure</h3><p>Pick a time signature. Then build a measure that adds up to the top number.</p><div class="choice" id="meter" style="justify-content:center"><button type="button" data-m="4" class="blk">4/4 (4 beats)</button><button type="button" data-m="3" class="blk">3/4 (3 beats)</button><button type="button" data-m="2" class="blk">2/4 (2 beats)</button></div><div class="blocks" id="blks"></div><div class="bar4" id="bar4"></div><p><b id="tot">0 of 4 beats</b></p><button class="btn green" id="mPlay">▶ Play it</button> <button class="btn ghost" id="mUndo">↶ Undo</button> <button class="btn ghost" id="mClear">↺ Clear</button> <button class="btn" id="mCheck">✓ Check</button><div class="fb" id="mfb"></div></div><div class="act g"><span class="num">6</span><h3>Which one fills the measure?</h3><p>Pick the one that adds up to exactly 3 beats, for 3/4 time.</p><div class="choice" data-q="fill34" data-label="Which fills a 3/4 measure" data-ans="Half note + quarter note" data-ok="Yes! 2 + 1 = 3 beats." data-no="Add the beats. Half = 2, quarter = 1, whole = 4. You need exactly 3."><button>Half note + half note</button><button>Quarter + quarter + quarter + quarter</button><button>Half note + quarter note</button><button>Whole note</button></div><p>A dotted half note gets 3 beats. How many beats are left in a 4/4 measure?</p><div class="choice" data-q="dot" data-label="Beats left after a dotted half" data-ans="1 beat" data-ok="Yes! 3 + 1 = 4." data-no="A 4/4 measure holds 4 beats. Take away 3."><button>1 beat</button><button>2 beats</button><button>3 beats</button><button>None</button></div></div>
+<div class="next"><button class="btn">Continue to Echo the Rhythm →</button></div>
+</section>
+<section class="tab" data-title="Echo the Rhythm">
+<h2>👂 Echo the rhythm</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Rhythm is the pattern of long and short sounds. Listen carefully, then pick the pattern you heard. Press play as many times as you like. In Grade 4 you will hear eighth notes too. Two eighths sound quick, like "ti-ti".</div></div><div class="act"><span class="num">7</span><h3>Round 1</h3><button class="btn green" data-r="0">▶ Play rhythm 1</button><div class="choice" data-q="e1" data-label="Echo round 1" data-ans="quarter, quarter, half" data-ok="Yes! Two short sounds, then one long one." data-no="Is the long sound at the start or the end?"><button>half, quarter, quarter</button><button>quarter, quarter, half</button><button>quarter, quarter, quarter, quarter</button><button>whole</button></div></div><div class="act g"><span class="num">8</span><h3>Round 2</h3><button class="btn green" data-r="1">▶ Play rhythm 2</button><div class="choice" data-q="e2" data-label="Echo round 2" data-ans="two eighths, quarter, half" data-ok="Yes! Two quick sounds first, then a quarter, then a long half note." data-no="Listen for the two quick sounds at the start."><button>quarter, quarter, half</button><button>two eighths, quarter, half</button><button>half, half</button><button>four eighths, half</button></div></div><div class="act"><span class="num">9</span><h3>Round 3: listen for the silence</h3><button class="btn green" data-r="2">▶ Play rhythm 3</button><div class="choice" data-q="e3" data-label="Echo round 3" data-ans="quarter, quarter, rest, quarter" data-ok="Yes! The rest is on beat 3." data-no="Count 1, 2, 3, 4 along. On which beat is there no sound?"><button>quarter, quarter, quarter, rest</button><button>quarter, rest, quarter, quarter</button><button>quarter, quarter, rest, quarter</button><button>quarter, quarter, quarter, quarter</button></div></div><div class="act g"><span class="num">10</span><h3>Round 4: the dotted half</h3><button class="btn green" data-r="3">▶ Play rhythm 4</button><div class="choice" data-q="e4" data-label="Echo round 4" data-ans="dotted half, quarter" data-ok="Yes! One long sound for 3 beats, then a short one." data-no="Count the beats of the long sound. Does it last 3 beats?"><button>half, half</button><button>dotted half, quarter</button><button>whole</button><button>quarter, dotted half</button></div></div><div class="act g4"><h3>⭐ Grade 4 Challenge</h3><p>Now find a rhythm in your head. Tap a steady beat with your finger. Clap this pattern in 4/4 time: quarter, quarter, two eighths, quarter. Say it as "ta, ta, ti-ti, ta". Clap it four times. Then write the pattern as a row of beats, such as 1 + 1 + 0.5 + 0.5 + 1, and check that it adds up to 4.</p><textarea id="ans-g4rhythm" data-save="g4rhythm" data-label="Grade 4 Challenge: my clapped rhythm and its beats" placeholder="My rhythm adds up to ... beats because ..."></textarea></div>
+<div class="next"><button class="btn">Continue to On the Stage →</button></div>
+</section>
+<section class="tab" data-title="On the Stage">
+<h2>🎭 On the stage</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>The band needs a steady beat, and that is your job! Four lights show beats 1, 2, 3 and 4. Tap along with the beat. You can also press the space bar.</div></div><figure class="museum"><img data-zoom="2.6" src="img/degas-orchestra.jpg" alt="Painting of orchestra musicians playing in front of a stage" style="max-height:420px"><figcaption>An orchestra keeping the beat together, painted by Edgar Degas around 1870.<span class="cr">Edgar Degas, The Orchestra at the Opera, about 1870. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_The_Orchestra_at_the_Opera_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><div class="act"><span class="num">11</span><h3>Keep the beat for four measures</h3><div class="room" id="stage" data-obl-immersive="stage: tap the beat with the band"><h3>🎭 The Grand Stage</h3><div style="display:flex;gap:12px;justify-content:center;margin:12px 0" id="spots"></div><div style="text-align:center"><button class="btn green bigbtn" id="goBand">▶ Start the band</button> <button class="btn bigbtn" id="tapBtn" disabled>👏 TAP THE BEAT</button></div><div class="info" id="stageInfo">Press start. The band counts in with clicks. Tap on every beat. In the last two measures the clicks stop, but the band keeps going, so you must keep the beat yourself.</div></div><p><b id="score">Score: not played yet</b></p></div><div class="act g"><span class="num">12</span><h3>Count it out</h3><p>In 4/4 time, how many beats are in each measure?</p><div class="choice" data-q="b44" data-label="Beats in a 4/4 measure" data-ans="4" data-ok="Yes! Four beats in every measure." data-no="Look at the top number of 4/4."><button>2</button><button>3</button><button>4</button><button>8</button></div><p>Why do we call it a quarter note?</p><div class="choice" data-q="qwhy" data-label="Why quarter note" data-ans="Four of them fit in a whole note" data-ok="Yes! Four quarter notes fill the time of one whole note." data-no="Think about how many quarter notes it takes to add up to 4 beats."><button>It is played quietly</button><button>It has four dots</button><button>Four of them fit in a whole note</button><button>It lasts four beats</button></div></div>
+<div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 My rhythm notes</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Time to collect your thoughts. Look back at your rhythm skills, then add to your Music Journal.</div></div><div class="act"><span class="num">13</span><h3>Write the note values</h3><p>Write the note values from longest to shortest and how many beats each one gets.</p><textarea id="ans-values" data-save="values" data-label="Note values and beats" placeholder="Whole note = 4 beats ..."></textarea><h3>What part of rhythm do you understand best now? Pick note values, rests, or time signatures. Tell what you learned and why it helps.</h3><textarea id="ans-topic1" data-save="topic1" data-label="Review topic I understand best" placeholder="The topic I understand best is ... because ..."></textarea></div><div class="act g"><span class="num">14</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I built measures that add up in 4/4, 3/4 and 2/4.</label><label><input type="checkbox"> I matched four rhythms by ear.</label><label><input type="checkbox"> I kept the beat on the stage.</label><label><input type="checkbox"> I wrote my answers.</label></div><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="A measure is one small box of music. In 4/4 time, each measure holds four beats.">What is a measure?</button><button data-a="It is one quarter of a whole note. Four quarter notes fit in the time of one whole note.">Why is it called a quarter note?</button><button data-a="A dot makes a note half as long again. A dotted half note gets 3 beats, which is 2 plus 1.">What does the dot do?</button><button data-a="The top 4 says there are four beats in every measure. The bottom 4 says a quarter note gets one beat.">What does 4/4 mean?</button></div><div class="ans"></div></details>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Pictures are in the public domain. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function tone(f,d=.7,v=.22,type='sine'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+function mallet(f){tone(f,1.0,.3);tone(f*3.9,.18,.08);}
+function keytone(f){tone(f,1.1,.25,'triangle');tone(f*2,.5,.06);}
+function nz(d,o={}){const c=ac(),t=c.currentTime,n=Math.round(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),h=c.createBiquadFilter(),g=c.createGain();s.buffer=b;h.type='highpass';h.frequency.value=o.hp||800;g.gain.setValueAtTime(o.v||.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(h);h.connect(g);g.connect(c.destination);s.start(t);}
+const DR={
+ snare:()=>{nz(.2,{hp:1500,v:.45});tone(190,.12,.35,'triangle');},
+ bass:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.5);},
+ cymbal:()=>nz(1.4,{hp:5000,v:.28}),
+ triangle:()=>{tone(2900,1.6,.12);tone(5100,1.2,.06);},
+ tamb:()=>{nz(.18,{hp:6000,v:.3});setTimeout(()=>nz(.12,{hp:7000,v:.2}),50);},
+ timpani:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(98,t+.5);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.2);},
+ guiro:()=>{for(let i=0;i<7;i++)setTimeout(()=>nz(.04,{hp:2500,v:.35}),i*45);},
+ xylophone:()=>{[60,62,64].forEach((m,i)=>setTimeout(()=>mallet(mf(m+12)),i*260));}
+};
+function clipOr(name,fb,max){let done=false;const go=()=>{if(!done){done=true;try{fb();}catch(e){}}};try{const a=new Audio('audio/'+name+'.mp3');a.onerror=go;const p=a.play();if(p&&p.catch)p.catch(go);if(max)setTimeout(()=>{try{a.pause();}catch(e){}},max*1000);}catch(e){go();}}
+function hear(k){clipOr('percussion-'+k,()=>DR[k]());}
+function seq(list,gap,fn){list.forEach((x,i)=>setTimeout(()=>fn(x,i),i*gap));}
+function woodwind(f,d=.8){tone(f,d,.2,'triangle');tone(f*2,d*.6,.05);}
+function brassn(f,d=.8){const c=ac(),t=c.currentTime,o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.setValueAtTime(f*2,t);fl.frequency.linearRampToValueAtTime(f*6,t+.15);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.06);g.gain.setValueAtTime(.2,t+d-.15);g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);fl.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const FAMS={
+ strings:()=>clipOr('violin-arco',()=>seq([67,71,74],600,(m)=>bow(mf(m-12),.9)),3),
+ woodwinds:()=>clipOr('flute-melody',()=>seq([79,83,86,83],380,(m)=>woodwind(mf(m),.5)),3),
+ brass:()=>clipOr('trumpet-melody',()=>seq([60,64,67,64],420,(m)=>brassn(mf(m),.5)),3),
+ percussion:()=>clipOr('percussion-snare-roll',()=>{DR.snare();setTimeout(DR.snare,200);setTimeout(DR.timpani,400);setTimeout(DR.cymbal,700);},3)
+};
+/* staff drawing: p = steps above the bottom line (E4): 0 E4, 1 F4, ... -2 = middle C */
+const LET=['E','F','G','A','B','C','D'];
+const nameOf=p=>LET[((p%7)+7)%7];
+const BASEM=[64,65,67,69,71,72,74];
+const midiOf=(p,acc)=>BASEM[((p%7)+7)%7]+12*Math.floor(p/7)+(acc==='#'?1:acc==='b'?-1:0);
+function drawStaff(el,notes,o={}){
+ const W=o.click?520:Math.max(300,100+62*notes.length);let h='<div class="stf" style="width:'+W+'px">';
+ for(let i=0;i<5;i++)h+='<i class="ln" style="top:'+(36+i*16)+'px"></i>';
+ h+='<span class="clef" aria-hidden="true">𝄞</span>';
+ notes.forEach((n,i)=>{const x=100+i*62,y=100-n.p*8;
+  if(n.p<=-2)for(let q=-2;q>=n.p;q-=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.p>=10)for(let q=10;q<=n.p;q+=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.acc)h+='<span class="ac" style="left:'+(x-24)+'px;top:'+(y-17)+'px">'+({'#':'♯','b':'♭','n':'♮'}[n.acc])+'</span>';
+  h+='<i class="nt'+(n.hl?' hl':'')+'" style="left:'+x+'px;top:'+(y-8)+'px"></i>';
+  h+=n.p<4?'<i class="stem" style="left:'+(x+22)+'px;top:'+(y-42)+'px"></i>':'<i class="stem" style="left:'+(x+1)+'px;top:'+(y)+'px"></i>';});
+ if(o.click){for(let p=-2;p<=9;p++)h+='<i class="row" data-p="'+p+'" style="top:'+(100-p*8-8)+'px"></i>';}
+ h+='</div>';el.innerHTML=h;
+ if(o.click)el.querySelectorAll('.row').forEach(r=>r.onclick=()=>{el.querySelectorAll('.row').forEach(x=>x.classList.remove('pick'));r.classList.add('pick');o.click(+r.dataset.p);});
+}
+function piano(el,o={}){
+ const W=[60,62,64,65,67,69,71,72],NM=['C','D','E','F','G','A','B','C'],SY=['Do','Re','Mi','Fa','Sol','La','Ti','Do'];
+ let h='';W.forEach((m,i)=>h+='<div class="wk" data-m="'+m+'">'+(o.labels==='syl'?SY[i]:o.labels==='let'?NM[i]:'')+'</div>');
+ [[0,61],[1,63],[3,66],[4,68],[5,70]].forEach(([i,m])=>h+='<button type="button" class="bk" aria-label="black key" data-m="'+m+'" style="left:'+((i+1)*62-19)+'px"></button>');
+ el.classList.add('piano');el.innerHTML=h;
+ el.querySelectorAll('[data-m]').forEach(k=>k.onclick=()=>{const m=+k.dataset.m;keytone(mf(m));k.classList.add('on');setTimeout(()=>k.classList.remove('on'),250);if(o.onkey)o.onkey(m,k);});
+}
+function sorter(id,items,onpick){
+ const box=document.getElementById(id),pool=box.querySelector('.pool'),fb=box.querySelector('.fb');let sel=null,left=items.length;
+ items.forEach(([n,b])=>{const c=document.createElement('button');c.type='button';c.className='it';c.textContent=n;c.dataset.b=b;c.onclick=()=>{if(c.classList.contains('done'))return;box.querySelectorAll('.it.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;if(onpick)onpick(n);};pool.appendChild(c);});
+ box.querySelectorAll('.bin').forEach(bin=>bin.onclick=()=>{if(!sel){fb.className='fb no';fb.textContent='Tap an instrument first.';return;}
+  if(sel.dataset.b===bin.dataset.b){sel.classList.remove('sel');sel.classList.add('done');bin.querySelector('.drop').appendChild(sel);sel.onclick=null;sel=null;left--;fb.className='fb ok';fb.textContent=left?'Yes! Keep going.':'All sorted! Great work.';chime();}
+  else{fb.className='fb no';fb.textContent='Not in that group. Think again, then try the other group.';}});
+}
+
+
+function hold(f,d,v=.22){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+d-.05);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+
+
+
+const BL=[['Whole',4,0],['Dotted half',3,0],['Half',2,0],['Quarter',1,0],['Eighth',.5,0],['Quarter rest',1,1],['Half rest',2,1]];
+let meter=+(localStorage.getItem('mi2s-w34-l1:meter')||4);
+let ms=JSON.parse(localStorage.getItem('mi2s-w34-l1:m')||'[]');const blks=document.getElementById('blks'),bar4=document.getElementById('bar4'),tot=document.getElementById('tot'),mfb=document.getElementById('mfb');
+const sum=()=>ms.reduce((a,x)=>a+BL[x][1],0);
+BL.forEach((b,i)=>{const e=document.createElement('button');e.type='button';e.className='blk';e.textContent=b[0]+' ('+b[1]+')';if(b[2])e.style.background='#e6e1ee';e.onclick=()=>{ms.push(i);save();paintM();if(!b[2])mallet(mf(72));};blks.appendChild(e);});
+function save(){localStorage.setItem('mi2s-w34-l1:m',JSON.stringify(ms));localStorage.setItem('mi2s-w34-l1:meter',meter);}
+function paintM(){bar4.innerHTML='';ms.forEach(i=>{const s=document.createElement('div');s.className='seg'+(BL[i][2]?' rest':'');s.style.flex='0 0 calc('+(BL[i][1]/meter*100)+'% - 4px)';s.textContent=BL[i][0];bar4.appendChild(s);});tot.textContent=sum()+' of '+meter+' beats';document.querySelectorAll('#meter button').forEach(b=>b.style.outline=(+b.dataset.m===meter)?'4px solid var(--gold)':'');}
+document.querySelectorAll('#meter button').forEach(b=>b.onclick=()=>{meter=+b.dataset.m;ms=[];save();paintM();mfb.textContent='';});
+paintM();
+document.getElementById('mUndo').onclick=()=>{ms.pop();save();paintM();mfb.textContent='';};
+document.getElementById('mClear').onclick=()=>{ms=[];save();paintM();mfb.textContent='';};
+document.getElementById('mPlay').onclick=()=>{let t=0;ms.forEach(i=>{const b=BL[i];if(!b[2])setTimeout(()=>hold(mf(72),b[1]*.5-.04),t);t+=b[1]*500;});};
+document.getElementById('mCheck').onclick=()=>{const s=sum();mfb.className='fb '+(s===meter?'ok':'no');mfb.textContent=s===meter?'Perfect! Exactly '+meter+' beats fill the measure.':s<meter?'Not full yet. You have '+s+' beats. Add '+(meter-s)+' more.':'Too many! You have '+s+' beats. Undo a block.';if(s===meter)chime();};
+document.querySelectorAll('.seg[data-b]').forEach(b=>b.onclick=()=>{hold(mf(72),(+b.dataset.b)*.5-.04,.25);});
+const RH=[[1,1,2],[.5,.5,1,2],[1,1,-1,1],[3,1]];
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{let t=0;RH[+b.dataset.r].forEach(x=>{const d=Math.abs(x);if(x>0)setTimeout(()=>hold(mf(76),d*.5-.05,.25),t);t+=d*500;});});
+const spots=document.getElementById('spots');for(let i=1;i<=4;i++){const d=document.createElement('div');d.className='sp';d.style.cssText='width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;border:3px solid rgba(255,255,255,.3)';d.textContent=i;spots.appendChild(d);}
+const go=document.getElementById('goBand'),tapB=document.getElementById('tapBtn'),scoreEl=document.getElementById('score');let T0=0,taps=[],running=false;const BEAT=600;
+function tapNow(){if(running)taps.push(performance.now());tapB.style.transform='scale(.94)';setTimeout(()=>tapB.style.transform='',90);}
+tapB.onclick=tapNow;document.addEventListener('keydown',e=>{if(e.code==='Space'&&running&&document.getElementById('stage').offsetParent){e.preventDefault();tapNow();}});
+go.onclick=()=>{if(running)return;running=true;taps=[];tapB.disabled=false;go.disabled=true;T0=performance.now()+800;
+ for(let i=0;i<16;i++)setTimeout(()=>{const c=i%4;spots.querySelectorAll('.sp').forEach((s,j)=>{s.style.background=j===c?'#e8cf7a':'rgba(255,255,255,.12)';s.style.color=j===c?'#14284b':'#fff';});if(i<8)click(c===0);},800+i*BEAT);
+ setTimeout(()=>{running=false;tapB.disabled=true;go.disabled=false;spots.querySelectorAll('.sp').forEach(s=>{s.style.background='rgba(255,255,255,.12)';s.style.color='#fff';});
+  let hit=0;for(let i=0;i<16;i++){const bt=T0+i*BEAT;if(taps.some(t=>Math.abs(t-bt)<260))hit++;}
+  scoreEl.textContent='Score: you matched '+hit+' of 16 beats. '+(hit>=12?'Rock steady!':hit>=6?'Getting steady. Try once more and watch the lights.':'Try again. Tap when a light turns gold.');
+  if(hit>=12)chime();},800+16*BEAT+400);};
+window.pdfExtra=()=>'<h3>My measure</h3><p>'+(ms.map(i=>BL[i][0]).join(' + ')||'(not built)')+' = '+sum()+' of '+meter+' beats</p>';
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w34-l1-rhythm-review", "title": "Lesson 1 · Rhythm Review", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"assess"},{"fw":"fl","code":"MU.4.S.3.5","role":"practice"},{"fw":"tx","code":"117.115(b)(6)(B)","role":"practice"}],"blocks":{"how-long-is-each-note":{"hash":"98e1fe3dc9f7","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"assess"}]},"watch-rhythm-and-notation":{"hash":"6befcf0017c1","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"practice"},{"fw":"fl","code":"MU.4.S.3.5","role":"practice"}]},"what-does-the-top-number-tell-you":{"hash":"c359db06b361","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"assess"}]},"which-one-fills-the-measure":{"hash":"5afe884d0b7b","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"assess"}]},"round-1":{"hash":"e90e5f86c2e7","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"practice"}]},"count-it-out":{"hash":"b8f1f91155bd","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"assess"}]},"write-the-note-values":{"hash":"eb96fb018801","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"assess"}]}}}</script>
+</body></html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Notation Review</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stf{position:relative;height:150px;background:#fff;border:2px solid var(--line);border-radius:16px;margin:10px auto;max-width:100%;overflow:hidden}
+.stf .ln{position:absolute;left:12px;right:12px;height:2px;background:var(--navy)}
+.stf .clef{position:absolute;left:14px;top:20px;font-size:84px;line-height:1;color:var(--navy);font-family:"Segoe UI Symbol","Noto Music","Apple Symbols",serif}
+.stf .nt{position:absolute;width:24px;height:16px;border-radius:50%;background:var(--navy);transform:rotate(-15deg)}
+.stf .nt.hl{background:var(--purple)}
+.stf .stem{position:absolute;width:2px;height:44px;background:var(--navy)}
+.stf .lg{position:absolute;height:2px;width:40px;background:var(--navy)}
+.stf .ac{position:absolute;font-size:28px;line-height:1;color:var(--navy);font-weight:700}
+.stf .row{position:absolute;left:80px;right:0;height:16px;cursor:pointer}
+.stf .row:hover{background:rgba(107,78,158,.18)}
+.stf .row.pick{background:rgba(201,162,39,.35)}
+.piano{position:relative;display:flex;width:max-content;margin:12px auto;max-width:100%}
+.piano .wk{width:62px;height:190px;border:2px solid var(--navy);border-radius:0 0 10px 10px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:800;color:var(--navy);cursor:pointer;font-size:16px}
+.piano .wk.on{background:var(--purple-l);border-color:var(--purple)}
+.piano .wk.glow{background:#f6e7b0}
+.piano .bk{position:absolute;top:0;width:38px;height:116px;background:var(--navy);border-radius:0 0 8px 8px;cursor:pointer;border:0}
+.piano .bk.on{background:var(--purple)}
+@media (max-width:600px){.piano{zoom:.6}.stf{zoom:.52;max-width:none}#ledgerPick{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important}}
+.sorter .pool{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;min-height:48px}
+.sorter .it{border:3px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.sorter .it.sel{border-color:var(--gold);box-shadow:0 0 0 4px #f6e7b0}
+.sorter .it.done{border-color:var(--green);background:var(--green-l);cursor:default}
+.sorter .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sorter .bin{border:3px dashed var(--line);border-radius:16px;padding:10px;min-height:120px;background:#fff;cursor:pointer}
+.sorter .bin h4{margin:0 0 6px;color:var(--navy);font-size:19px}
+.sorter .bin .drop{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bin:hover{border-color:var(--purple)}
+.stepgrid{display:grid;gap:6px;margin:8px 0}
+.stepgrid .r{display:flex;gap:6px;align-items:center}
+.stepgrid .lab{width:110px;font-weight:800;color:var(--navy);font-size:16px}
+.stepgrid .st{width:44px;height:44px;border:3px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:16px}
+.stepgrid .st.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.stepgrid .st.now{box-shadow:0 0 0 4px var(--green)}
+.stepgrid .st.q{margin-left:10px}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.blk{border:3px solid var(--purple);background:var(--purple-l);border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;font-weight:800;color:var(--navy);cursor:pointer}
+.bar4{display:flex;gap:4px;height:64px;border:3px solid var(--navy);border-radius:12px;padding:4px;background:#fff;margin:8px 0}
+.bar4 .seg{height:100%;border-radius:8px;background:var(--gold);color:#2a1d05;font-weight:800;display:grid;place-items:center;font-size:15px;text-align:center;overflow:hidden}
+.bar4 .seg.rest{background:#d9d3e6;color:var(--navy)}
+.beatrow{display:flex;gap:6px;margin:6px 0}
+.beatrow i{flex:1;text-align:center;font-style:normal;font-weight:800;color:var(--navy);font-size:16px;border-bottom:3px solid var(--line)}
+.room{position:relative;border-radius:22px;padding:18px;background:radial-gradient(ellipse at 50% 120%,#5a3a1a 0 28%,#1a1410 62%,#0c0a14);margin:12px 0;color:#fff}
+.room h3{color:#e8cf7a;margin:0 0 8px;text-align:center}
+.room .stn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.room .s{border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:16px;padding:10px;text-align:center;cursor:pointer;color:#fff;font:inherit;font-weight:800;font-size:17px}
+.room .s img{display:block;margin:0 auto 6px;height:110px;max-width:100%;object-fit:contain;background:#e9e2d0;border-radius:8px}
+.room .s.on{border-color:var(--gold);background:rgba(201,162,39,.3);box-shadow:0 0 28px 6px rgba(201,162,39,.45)}
+.room .s.seen::after{content:" ✓";color:#9fe3b8}
+.room .info{margin-top:12px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:14px;padding:12px 16px;min-height:70px;font-size:18px}
+.sym{font-size:40px;line-height:1.1}
+.tri{width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-bottom:76px solid #cfd6dd;margin:14px auto 20px}
+.bigbtn{font-size:20px;padding:12px 22px}
+</style></head>
+<body data-lesson="mi2s2-w34-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 2 · Notation Review</a></h1><div class="meta">Week 34 · The Grand Finale · Lesson 2 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Lines and Spaces">
+<h2>📏 Lines and spaces</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to name the lines and spaces of the treble clef staff.</li><li>I will be able to read a note by where it sits on the staff, even with a ledger line.</li><li>I will be able to sing the notes C to A in solfege.</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Music is written on a staff: five lines and four spaces. The treble clef sign at the start tells us the note names. Let us remember them one more time, and then read some real notes.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="act g"><span class="num">2</span><h3>The five lines</h3><p>From bottom to top the lines are <b>E, G, B, D, F</b>. Say it: <b>Every Good Boy Does Fine</b>.</p><div id="sLines"></div><button class="btn green" id="hLines">▶ Hear the lines</button><div class="choice" data-q="saying" data-label="Saying for the lines" data-ans="Every Good Boy Does Fine" data-ok="Yes! E, G, B, D, F." data-no="The first letters must spell E, G, B, D, F."><button>All Cows Eat Grass</button><button>Face the Music</button><button>Every Good Boy Does Fine</button><button>Good Boys Do Fine Always</button></div></div><div class="act"><span class="num">3</span><h3>The four spaces</h3><p>From bottom to top the spaces are <b>F, A, C, E</b>. They spell a word you can say.</p><div id="sSpaces"></div><button class="btn green" id="hSpaces">▶ Hear the spaces</button><p>The space notes of the treble clef, from bottom to top, spell what word?</p><div class="choice" data-q="face" data-label="Word the spaces spell" data-ans="FACE" data-ok="Right! The four spaces spell FACE." data-no="Say the space notes from the bottom: F, A, C, E. They spell a friendly word."><button>EGBDF</button><button>FACE</button><button>DOG</button><button>CAT</button></div></div><h3>Watch: Reading notes on the treble clef</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/9Z1ib231yd0" title="Reading notes on the treble clef" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=9Z1ib231yd0" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+<div class="next"><button class="btn">Continue to Name That Note →</button></div>
+</section>
+<section class="tab" data-title="Name That Note">
+<h2>🔤 Name that note</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Now read real notes. Look at where each note sits, say its letter, and press the sound to check your ear too. Take your time.</div></div><div class="act g"><span class="num">4</span><h3>Read the notes</h3><p>What is the name of this note? It sits on the middle line.</p><div class="sq" data-notes="4"></div><button class="btn green" data-hear="4">▶ Hear it</button><div class="choice" data-q="n1" data-label="Note on the middle line" data-ans="B" data-ok="Yes! The middle line is B." data-no="Count the lines from the bottom: E, G, B. The middle line is the third."><button>D</button><button>G</button><button>B</button><button>F</button></div><p>What is the name of this note? It sits in the first space.</p><div class="sq" data-notes="1"></div><button class="btn green" data-hear="1">▶ Hear it</button><div class="choice" data-q="n2" data-label="Note in the first space" data-ans="F" data-ok="Yes! The first space is F." data-no="The spaces from the bottom are F, A, C, E."><button>E</button><button>A</button><button>F</button><button>C</button></div></div><div class="act"><span class="num">5</span><h3>Read a word</h3><p>These notes spell a word. Read the letters from left to right.</p><div class="sq" data-notes="4,3,2"></div><div class="choice" data-q="w1" data-label="Word spelled by the notes" data-ans="BAG" data-ok="Yes! B, A, G spells BAG." data-no="Say each letter in order: line B, space A, line G."><button>BAG</button><button>BEG</button><button>BAD</button><button>DAB</button></div><p>Try a longer word.</p><div class="sq" data-notes="4,3,6,2,7"></div><div class="choice" data-q="w2" data-label="Five-note word" data-ans="BADGE" data-ok="Yes! B, A, D, G, E spells BADGE." data-no="Read all five notes: B, A, D, G, E."><button>BADGE</button><button>BAKED</button><button>CABBAGE</button><button>BEGAD</button></div></div><div class="act g"><span class="num">6</span><h3>Place the note</h3><p>Tap the staff where the note belongs. Find <b>G</b>.</p><button class="btn green" data-hear="2">▶ Hear G</button><div id="place"></div><div class="fb" id="placeFb"></div><p>Now find <b>middle C</b>. It sits on a short ledger line below the staff.</p><button class="btn green" data-hear="-2">▶ Hear middle C</button><div id="place2"></div><div class="fb" id="placeFb2"></div></div>
+<div class="next"><button class="btn">Continue to Look and Ledger →</button></div>
+</section>
+<section class="tab" data-title="Look and Ledger">
+<h2>🔎 Look closely and ledger lines</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Real composers wrote their music by hand. Use the magnifying glass and look closely at two pages of handwritten music. Notice what is the same and what is different from the staff you know.</div></div><div class="act"><span class="num">7</span><h3>A page by a famous composer</h3><figure class="museum"><img data-zoom="2.8" src="img/bach-violin-autograph.jpg" alt="Handwritten page of music with many staves, each with five lines, and many notes joined by beams" style="max-height:420px"><figcaption>A page of music written by J. S. Bach in 1720, in his own hand.<span class="cr">J. S. Bach, handwritten page, 1720. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:BWV1001_adagio_autograph_manuscript_1720.jpeg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><p>Look at one staff. How many lines does it have?</p><div class="choice" data-q="bachlines" data-label="Lines in each staff on the Bach page" data-ans="Five" data-ok="Yes! Five lines, the same staff you read today." data-no="Zoom in on one staff and count the lines from bottom to top."><button>Three</button><button>Four</button><button>Five</button><button>Eight</button></div></div><div class="act g"><span class="num">8</span><h3>A page from about 600 years ago</h3><figure class="museum"><img data-zoom="2.6" src="img/antiphonary-leaf.jpg" alt="Old manuscript page with red lines, square black notes and large decorated letters" style="max-height:420px"><figcaption>A singing book page made in Germany in the 1400s.<span class="cr">Manuscript Leaf, from an Antiphonary, German, 15th century. The Metropolitan Museum of Art, Open Access, public domain.</span></figcaption></figure><p>What shape are the notes on this old page?</p><div class="choice" data-q="oldnotes" data-label="Shape of the notes on the old page" data-ans="Square" data-ok="Yes! The notes are small black squares. Music writing has changed over time." data-no="Zoom in on the black marks that sit on the lines."><button>Round and open like a whole note</button><button>Square</button><button>Shaped like little stars</button><button>There are no notes</button></div><h3>Write what is the same and what is different between this old page and a page of music today.</h3><textarea id="ans-oldnew" data-save="oldnew" data-label="Old page and today&#x27;s music" placeholder="The same: ... Different: ..."></textarea></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Some notes are too high or too low to fit on the five lines. For them we add a short extra line. It is called a ledger line, and it is a very useful little helper.</div></div><div class="act"><span class="num">9</span><h3>The ledger line</h3><p>Middle C sits on a short ledger line just below the treble clef staff.</p><div class="sq" data-notes="-2"></div><button class="btn green" data-hear="-2">▶ Hear middle C</button><p>A short extra line used for a note that is too high or too low to fit on the five staff lines is called a...</p><div class="choice" data-q="ledger" data-label="What the short extra line is called" data-ans="Ledger line" data-ok="Yes! A ledger line is a short extra line for notes above or below the staff." data-no="Not quite. The short extra line is a ledger line."><button>Time signature</button><button>Rest</button><button>Ledger line</button><button>Clef</button></div></div><div class="act g"><span class="num">10</span><h3>High, low, or in the middle?</h3><p>Tap the picture that shows a note on a ledger line.</p><div class="grid g4" id="ledgerPick" style="grid-template-columns:repeat(auto-fit,minmax(330px,1fr))"><div class="card tap" data-ok="0"><div class="sq" data-notes="3"></div><p>A note in a space</p><button class="btn ghost" type="button">Pick this one</button></div><div class="card tap" data-ok="1"><div class="sq" data-notes="-2"></div><p>A note below the staff</p><button class="btn ghost" type="button">Pick this one</button></div><div class="card tap" data-ok="0"><div class="sq" data-notes="6"></div><p>A note on a line</p><button class="btn ghost" type="button">Pick this one</button></div></div><div class="fb" id="ledFb"></div></div>
+<div class="next"><button class="btn">Continue to Sing in Solfege →</button></div>
+</section>
+<section class="tab" data-title="Sing in Solfege">
+<h2>🎤 Sing in solfege</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Solfege gives every note a singing name. This year you can go all the way up to la. Use the keyboard below. Tap a key to hear it and see its syllable.</div></div><div class="act"><span class="num">11</span><h3>The solfege keyboard</h3><div id="pk"></div><p>The notes are C, D, E, F, G, A. In solfege they are do, re, mi, fa, sol, la.</p><button class="btn green" id="upDown">▶ Hear the ladder up and down</button></div><div class="act g"><span class="num">12</span><h3>Play and name</h3><p>Press play. You will hear one note. Pick its solfege name. The note C is do, the bottom of the ladder.</p><button class="btn green" data-pn="0">▶ Play mystery note 1</button><div class="choice" data-q="pn1" data-label="Mystery note 1" data-ans="sol" data-ok="Yes! That was sol, the note G." data-no="Listen for how high it is. Do is lowest, la is highest of these."><button>do</button><button>mi</button><button>sol</button><button>la</button></div><button class="btn green" data-pn="1">▶ Play mystery note 2</button><div class="choice" data-q="pn2" data-label="Mystery note 2" data-ans="do" data-ok="Yes! Do is the home note, C." data-no="Is the note low or high? The lowest one on the ladder is do."><button>sol</button><button>la</button><button>mi</button><button>do</button></div><p>On the solfege ladder, which syllable do you sing for the note C?</p><div class="choice" data-q="doC" data-label="Syllable for C" data-ans="do" data-ok="Right! C is do, the bottom of the ladder." data-no="C is the bottom of the ladder, sung as do."><button>la</button><button>sol</button><button>do</button><button>mi</button></div></div><div class="act g4"><h3>⭐ Grade 4 Challenge</h3><p>Sing the solfege ladder up to la. Then sing just these five notes in order: <b>do, mi, sol, la, sol</b>. Hold the last "sol" for a slow count of 3, like a dotted half note. You are now reading pitch and rhythm at the same time. Press the button to hear it, then sing along.</p><button class="btn green" id="g4play">▶ Hear do, mi, sol, la, sol</button><textarea id="ans-g4sing" data-save="g4sing" data-label="Grade 4 Challenge: how my singing went" placeholder="I sang it ... The hardest part was ..."></textarea></div>
+<div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 My reading notes</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Add to your Music Journal and get your PDF ready.</div></div><div class="act"><span class="num">13</span><h3>Write it down</h3><p>Write the treble clef line notes (E, G, B, D, F) and space notes (FACE). Then write the solfege syllables next to C, D, E, F, G, A.</p><textarea id="ans-names" data-save="names" data-label="Lines, spaces and solfege" placeholder="Lines: ... Spaces: ... C = do ..."></textarea><h3>What part of reading music do you understand best now? Tell what you learned and why it helps.</h3><textarea id="ans-topic2" data-save="topic2" data-label="Reading topic I understand best" placeholder="I understand ... best because ..."></textarea></div><div class="act g"><span class="num">14</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I named the lines and spaces.</label><label><input type="checkbox"> I read notes and a word on the staff.</label><label><input type="checkbox"> I looked closely at two old pages of music.</label><label><input type="checkbox"> I sang do to la.</label></div><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="A staff is five lines and four spaces where notes live. The higher a note sits, the higher it sounds.">What is a staff?</button><button data-a="A staff only has five lines. A ledger line is a short extra line that lets a note sit higher or lower than the staff.">Why do we need ledger lines?</button><button data-a="Solfege gives each note a singing syllable: do, re, mi, fa, sol, la. It helps you hear and sing pitches.">What is solfege?</button><button data-a="For the lines, say Every Good Boy Does Fine. For the spaces, say the word FACE.">How do I remember the lines and spaces?</button></div><div class="ans"></div></details>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Pictures are in the public domain. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function tone(f,d=.7,v=.22,type='sine'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+function mallet(f){tone(f,1.0,.3);tone(f*3.9,.18,.08);}
+function keytone(f){tone(f,1.1,.25,'triangle');tone(f*2,.5,.06);}
+function nz(d,o={}){const c=ac(),t=c.currentTime,n=Math.round(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),h=c.createBiquadFilter(),g=c.createGain();s.buffer=b;h.type='highpass';h.frequency.value=o.hp||800;g.gain.setValueAtTime(o.v||.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(h);h.connect(g);g.connect(c.destination);s.start(t);}
+const DR={
+ snare:()=>{nz(.2,{hp:1500,v:.45});tone(190,.12,.35,'triangle');},
+ bass:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.5);},
+ cymbal:()=>nz(1.4,{hp:5000,v:.28}),
+ triangle:()=>{tone(2900,1.6,.12);tone(5100,1.2,.06);},
+ tamb:()=>{nz(.18,{hp:6000,v:.3});setTimeout(()=>nz(.12,{hp:7000,v:.2}),50);},
+ timpani:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(98,t+.5);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.2);},
+ guiro:()=>{for(let i=0;i<7;i++)setTimeout(()=>nz(.04,{hp:2500,v:.35}),i*45);},
+ xylophone:()=>{[60,62,64].forEach((m,i)=>setTimeout(()=>mallet(mf(m+12)),i*260));}
+};
+function clipOr(name,fb,max){let done=false;const go=()=>{if(!done){done=true;try{fb();}catch(e){}}};try{const a=new Audio('audio/'+name+'.mp3');a.onerror=go;const p=a.play();if(p&&p.catch)p.catch(go);if(max)setTimeout(()=>{try{a.pause();}catch(e){}},max*1000);}catch(e){go();}}
+function hear(k){clipOr('percussion-'+k,()=>DR[k]());}
+function seq(list,gap,fn){list.forEach((x,i)=>setTimeout(()=>fn(x,i),i*gap));}
+function woodwind(f,d=.8){tone(f,d,.2,'triangle');tone(f*2,d*.6,.05);}
+function brassn(f,d=.8){const c=ac(),t=c.currentTime,o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.setValueAtTime(f*2,t);fl.frequency.linearRampToValueAtTime(f*6,t+.15);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.06);g.gain.setValueAtTime(.2,t+d-.15);g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);fl.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const FAMS={
+ strings:()=>clipOr('violin-arco',()=>seq([67,71,74],600,(m)=>bow(mf(m-12),.9)),3),
+ woodwinds:()=>clipOr('flute-melody',()=>seq([79,83,86,83],380,(m)=>woodwind(mf(m),.5)),3),
+ brass:()=>clipOr('trumpet-melody',()=>seq([60,64,67,64],420,(m)=>brassn(mf(m),.5)),3),
+ percussion:()=>clipOr('percussion-snare-roll',()=>{DR.snare();setTimeout(DR.snare,200);setTimeout(DR.timpani,400);setTimeout(DR.cymbal,700);},3)
+};
+/* staff drawing: p = steps above the bottom line (E4): 0 E4, 1 F4, ... -2 = middle C */
+const LET=['E','F','G','A','B','C','D'];
+const nameOf=p=>LET[((p%7)+7)%7];
+const BASEM=[64,65,67,69,71,72,74];
+const midiOf=(p,acc)=>BASEM[((p%7)+7)%7]+12*Math.floor(p/7)+(acc==='#'?1:acc==='b'?-1:0);
+function drawStaff(el,notes,o={}){
+ const W=o.click?520:Math.max(300,100+62*notes.length);let h='<div class="stf" style="width:'+W+'px">';
+ for(let i=0;i<5;i++)h+='<i class="ln" style="top:'+(36+i*16)+'px"></i>';
+ h+='<span class="clef" aria-hidden="true">𝄞</span>';
+ notes.forEach((n,i)=>{const x=100+i*62,y=100-n.p*8;
+  if(n.p<=-2)for(let q=-2;q>=n.p;q-=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.p>=10)for(let q=10;q<=n.p;q+=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.acc)h+='<span class="ac" style="left:'+(x-24)+'px;top:'+(y-17)+'px">'+({'#':'♯','b':'♭','n':'♮'}[n.acc])+'</span>';
+  h+='<i class="nt'+(n.hl?' hl':'')+'" style="left:'+x+'px;top:'+(y-8)+'px"></i>';
+  h+=n.p<4?'<i class="stem" style="left:'+(x+22)+'px;top:'+(y-42)+'px"></i>':'<i class="stem" style="left:'+(x+1)+'px;top:'+(y)+'px"></i>';});
+ if(o.click){for(let p=-2;p<=9;p++)h+='<i class="row" data-p="'+p+'" style="top:'+(100-p*8-8)+'px"></i>';}
+ h+='</div>';el.innerHTML=h;
+ if(o.click)el.querySelectorAll('.row').forEach(r=>r.onclick=()=>{el.querySelectorAll('.row').forEach(x=>x.classList.remove('pick'));r.classList.add('pick');o.click(+r.dataset.p);});
+}
+function piano(el,o={}){
+ const W=[60,62,64,65,67,69,71,72],NM=['C','D','E','F','G','A','B','C'],SY=['Do','Re','Mi','Fa','Sol','La','Ti','Do'];
+ let h='';W.forEach((m,i)=>h+='<div class="wk" data-m="'+m+'">'+(o.labels==='syl'?SY[i]:o.labels==='let'?NM[i]:'')+'</div>');
+ [[0,61],[1,63],[3,66],[4,68],[5,70]].forEach(([i,m])=>h+='<button type="button" class="bk" aria-label="black key" data-m="'+m+'" style="left:'+((i+1)*62-19)+'px"></button>');
+ el.classList.add('piano');el.innerHTML=h;
+ el.querySelectorAll('[data-m]').forEach(k=>k.onclick=()=>{const m=+k.dataset.m;keytone(mf(m));k.classList.add('on');setTimeout(()=>k.classList.remove('on'),250);if(o.onkey)o.onkey(m,k);});
+}
+function sorter(id,items,onpick){
+ const box=document.getElementById(id),pool=box.querySelector('.pool'),fb=box.querySelector('.fb');let sel=null,left=items.length;
+ items.forEach(([n,b])=>{const c=document.createElement('button');c.type='button';c.className='it';c.textContent=n;c.dataset.b=b;c.onclick=()=>{if(c.classList.contains('done'))return;box.querySelectorAll('.it.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;if(onpick)onpick(n);};pool.appendChild(c);});
+ box.querySelectorAll('.bin').forEach(bin=>bin.onclick=()=>{if(!sel){fb.className='fb no';fb.textContent='Tap an instrument first.';return;}
+  if(sel.dataset.b===bin.dataset.b){sel.classList.remove('sel');sel.classList.add('done');bin.querySelector('.drop').appendChild(sel);sel.onclick=null;sel=null;left--;fb.className='fb ok';fb.textContent=left?'Yes! Keep going.':'All sorted! Great work.';chime();}
+  else{fb.className='fb no';fb.textContent='Not in that group. Think again, then try the other group.';}});
+}
+
+
+function hold(f,d,v=.22){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+d-.05);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+
+
+
+const SY=['do','re','mi','fa','sol','la'];
+function staffEl(el,notes,o){drawStaff(el,notes.map(p=>({p})),o||{});}
+document.querySelectorAll('.sq[data-notes]').forEach(el=>staffEl(el,el.dataset.notes.split(',').map(Number)));
+document.querySelectorAll('[data-hear]').forEach(b=>b.onclick=()=>keytone(mf(midiOf(+b.dataset.hear))));
+staffEl(document.getElementById('sLines'),[0,2,4,6,8]);staffEl(document.getElementById('sSpaces'),[1,3,5,7]);
+document.getElementById('hLines').onclick=()=>seq([0,2,4,6,8],450,p=>keytone(mf(midiOf(p))));
+document.getElementById('hSpaces').onclick=()=>seq([1,3,5,7],450,p=>keytone(mf(midiOf(p))));
+function placer(id,fbid,target,label){const el=document.getElementById(id),fb=document.getElementById(fbid);drawStaff(el,[],{click:p=>{keytone(mf(midiOf(p)));if(p===target){fb.className='fb ok';fb.textContent='Yes! That is '+label+'.';chime();}else{fb.className='fb no';fb.textContent='That is '+nameOf(p)+'. Look again for '+label+'.';}}});}
+placer('place','placeFb',2,'G');placer('place2','placeFb2',-2,'middle C');
+document.querySelectorAll('#ledgerPick .card').forEach(c=>c.onclick=()=>{const f=document.getElementById('ledFb');if(c.dataset.ok==='1'){f.className='fb ok';f.textContent='Yes! The note below the staff sits on a ledger line.';chime();}else{f.className='fb no';f.textContent='That note sits inside the five lines. Look for a note outside the staff.';}});
+const pk=document.getElementById('pk');
+piano(pk,{labels:'syl'});
+const SYL_MIDI=[60,62,64,65,67,69];
+document.getElementById('upDown').onclick=()=>{const m=[60,62,64,65,67,69,69,67,65,64,62,60];seq(m,420,x=>keytone(mf(x)));};
+const PN=[67,60];document.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>keytone(mf(PN[+b.dataset.pn])));
+document.getElementById('g4play').onclick=()=>{const c=ac();[[60,.55],[64,.55],[67,.55],[69,.55],[67,1.65]].reduce((t,[m,d])=>{setTimeout(()=>hold(mf(m),d-.05,.25),t*1000);return t+d;},0);};
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w34-l2-notation-review", "title": "Lesson 2 · Notation Review", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.115(b)(2)(B)","role":"assess"},{"fw":"tx","code":"117.115(b)(3)(A)","role":"practice"},{"fw":"fl","code":"MU.4.S.3.3","role":"practice"}],"blocks":{"lines-and-spaces":{"hash":"f3e70de6354c","tags":[{"fw":"tx","code":"117.115(b)(2)(B)","role":"teach"}]},"read-the-notes":{"hash":"de97ede94912","tags":[{"fw":"tx","code":"117.115(b)(2)(B)","role":"assess"}]},"read-a-word":{"hash":"66dd40224a23","tags":[{"fw":"tx","code":"117.115(b)(2)(B)","role":"practice"}]},"grade-4-challenge":{"hash":"8fd405e5c3ef","tags":[{"fw":"tx","code":"117.115(b)(3)(A)","role":"practice"},{"fw":"fl","code":"MU.4.S.3.3","role":"practice"}]},"my-reading-notes":{"hash":"d2d6dd5b1922","tags":[{"fw":"tx","code":"117.115(b)(2)(B)","role":"assess"}]}}}</script>
+</body></html>

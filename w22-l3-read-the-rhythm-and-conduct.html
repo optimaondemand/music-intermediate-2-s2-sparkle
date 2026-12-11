@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Read the Rhythm and Conduct</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.mg{display:grid;gap:6px;margin:8px auto 14px;max-width:640px}
+.mg .nc{border:3px solid var(--line);border-radius:14px;background:#fff;text-align:center;padding:6px 2px;min-height:84px;display:grid;place-items:center;align-content:center}
+.mg .nc .w{font-size:24px;font-weight:900}
+.mg .nc small{font-size:13px;color:#667;font-weight:700}
+.mg .nc.now{border-color:var(--green);box-shadow:0 0 0 5px var(--green-l)}
+.mg .bn{text-align:center;font-weight:900;color:var(--purple);font-size:18px}
+.mg .bn.now{color:var(--green)}
+.mname{text-align:center;font-weight:900;color:var(--purple);margin:4px 0}
+canvas{display:block;margin:0 auto;background:#fff;border:2px solid var(--line);border-radius:16px;max-width:100%}
+.cmp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bank button{margin:5px;font-size:17px}
+.sum{font-size:26px;font-weight:900;text-align:center;color:var(--purple)}
+.stage{position:relative;min-height:380px;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#3b2a1a 0 30%,#1a1410 31%,#0c0a14 72%);margin:12px 0;padding:14px;text-align:center;color:#fff}
+.stage .band{font-size:38px;letter-spacing:6px;margin:26px 0 8px}
+.stage .band span{display:inline-block;transition:transform .1s}
+.stage .band.hit span{transform:translateY(-12px) scale(1.12)}
+.stage .count{display:flex;gap:12px;justify-content:center;margin:14px 0}
+.dot{width:40px;height:40px;border-radius:50%;border:3px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12)}
+.dot.on{background:var(--gold);border-color:var(--gold);transform:scale(1.2)}
+.podbtn{width:240px;height:110px;border-radius:22px 22px 6px 6px;background:var(--gold);color:var(--navy);font:inherit;font-size:26px;font-weight:900;border:0;cursor:pointer;margin-top:10px}
+.podbtn:active{transform:translateY(5px)}
+.sig button,.pick button{font-size:19px;font-weight:900}
+.rub{width:100%;border-collapse:collapse;margin:8px 0}.rub td,.rub th{border:2px solid var(--line);padding:8px;text-align:left}
+</style></head>
+<body data-lesson="mi2s2-w22-l3">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 3 · Read the Rhythm and Conduct</a></h1><div class="meta">Week 22 · The Conductor's Baton · Lesson 3 of 3 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Say the Rhythm">
+  <h2>🗣️ Say the rhythm</h2>
+  <div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to say rhythms with quarter notes, pairs of eighth notes, half notes and a dotted half note.</li><li>I will be able to conduct 2/4, 3/4 or 4/4 while I say a rhythm.</li><li>I will be able to lead a band by tapping a steady beat on the podium.</li></ul></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Real conductors do two jobs at once. Their hand shows the beat and their head <b>hears the rhythm</b>. Rhythms have little words. <b>Ta</b> is a quarter note: 1 beat. <b>Ta-di</b> is two eighth notes that share <b>one</b> beat. <b>Ta-a</b> is a half note: 2 beats. <b>Ta-a-a</b> is a dotted half note: 3 beats, because the dot adds half of the 2 beats.</div></div>
+  <p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div>
+  <div class="grid g4"><div class="card"><div class="word">ta</div><p>Quarter note<br>1 beat</p></div><div class="card"><div class="word">ta-di</div><p>Two eighth notes<br>1 beat</p></div><div class="card"><div class="word">ta-a</div><p>Half note<br>2 beats</p></div><div class="card"><div class="word">ta-a-a</div><p>Dotted half note<br>3 beats</p></div></div>
+  <div class="act"><span class="num">2</span><h3>Read and hear the three lines</h3><p>Here are the three challenge lines you can choose from. The Starter and On level lines are two measures. The Stretch line is one measure. Press play and say each word as it lights up.</p><div id="lines"></div></div>
+  <div class="act g"><span class="num">3</span><h3>Check your counting</h3><p><b>1.</b> How many beats do the two eighth notes in ta-di get all together?</p><div class="choice" data-q="tadi" data-label="Beats for two eighths" data-ans="1 beat" data-ok="Yes! Each eighth note is half a beat, so two of them make one beat." data-no="Each eighth note is half a beat. Add the two halves."><button>Half a beat</button><button>1 beat</button><button>2 beats</button><button>4 beats</button></div><p><b>2.</b> A dotted half note gets how many beats?</p><div class="choice" data-q="dh" data-label="Beats for a dotted half note" data-ans="3 beats" data-ok="Yes! A half note is 2 beats and the dot adds one more, so 3 beats." data-no="A half note is 2 beats. A dot adds half of that."><button>2 beats</button><button>3 beats</button><button>4 beats</button><button>1 beat</button></div><p><b>3.</b> Read <b>ta, ta-di, ta, ta</b>. How many <b>sounds</b> do you say, and how many <b>beats</b> is it?</p><div class="choice" data-q="sounds" data-label="Sounds and beats" data-ans="5 sounds, 4 beats" data-ok="Yes! ta, ta, di, ta, ta is 5 sounds, but only 4 beats." data-no="Count each syllable. Then count the beats: ta-di is only one beat."><button>4 sounds, 4 beats</button><button>5 sounds, 4 beats</button><button>5 sounds, 5 beats</button><button>4 sounds, 5 beats</button></div></div>
+  <div class="act"><span class="num">4</span><h3>Build your own measure</h3><p>Pick a time signature. Tap note buttons to add them. The beats must add up to <b>exactly</b> the top number.</p><div class="choice sig" id="fsig"><button data-n="2">2/4</button><button data-n="3">3/4</button><button data-n="4" class="right">4/4</button></div><div class="bank" id="fbank" style="text-align:center"><button class="btn" data-k="q">ta (1)</button><button class="btn" data-k="e">ta-di (1)</button><button class="btn" data-k="h">ta-a (2)</button><button class="btn" data-k="dh">ta-a-a (3)</button></div><div id="fm"></div><div class="sum"><span id="fsum">0</span> of <span id="ftot">4</span> beats</div><div class="fb" id="ffb"></div><div class="cmp"><button class="btn ghost" id="fundo">↶ Take one out</button><button class="btn ghost" id="fclr">↺ Clear</button><button class="btn green" id="fplay">▶ Play my measure</button></div></div>
+  <details class="ask"><summary>💬 Ask Ms. Melody</summary>
+    <div class="qs"><button data-a="An eighth note lasts half of one beat. Two eighth notes together fill one beat. We say them ta-di.">What is an eighth note?</button><button data-a="A dot adds half of the note's own value. A half note is 2 beats, so a dotted half note is 2 plus 1, which is 3 beats.">Why does a dot make a note longer?</button><button data-a="Yes! That is what real conductors do. They hear the rhythm in their head and show the beat with their hand at the same time.">Can I conduct while I talk?</button><button data-a="Slow way down. Say only the beat numbers first, then add the rhythm words. Your hand never stops, even on a long note.">What if the rhythm gets busy and I lose my beat?</button></div>
+    <div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Conduct and Say →</button></div>
+</section>
+<section class="tab" data-title="Conduct and Say">
+  <h2>🖐️ Conduct and say at the same time</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Pick a challenge. Press start. You hear four clicks to set the speed. Then follow the gold dot with your hand in the air and <b>say the words</b> as they light up. Beat 1 always drops down. Starter is 2/4, On level is 3/4, and Stretch is 4/4.</div></div>
+  <div class="act"><span class="num">5</span><h3>Conduct and say your line</h3><div class="choice pick" id="pk"><button data-i="0" class="right">Starter · 2/4</button><button data-i="1">On level · 3/4</button><button data-i="2">Stretch · 4/4</button></div><div id="cline"></div><canvas id="cv" width="420" height="300"></canvas><p style="text-align:center"><b>Count:</b> <span id="cnt" style="font-size:34px;color:var(--purple);font-weight:900">-</span></p><div class="cmp"><button class="btn green" id="go">▶ Start (2 times through)</button> <button class="btn ghost" id="halt">■ Stop</button></div></div>
+  <div class="act g"><span class="num">6</span><h3>Check what you noticed</h3><p>While you conduct, the first beat of every measure should be...</p><div class="choice" data-q="first" data-label="First beat of every measure" data-ans="Down" data-ok="Yes! The downbeat always moves down." data-no="Look at the gold dot on the number 1."><button>Up</button><button>Down</button><button>Skipped</button><button>Out</button></div><p>When your hand holds through a long note such as ta-a-a, your hand should...</p><div class="choice" data-q="hold" data-label="Hand on a long note" data-ans="Keep moving on every beat" data-ok="Yes! The beat never stops, so your hand keeps moving through the long note." data-no="The note is long, but the beat keeps going."><button>Stop and wait</button><button>Keep moving on every beat</button><button>Go back to beat 1</button><button>Draw a circle</button></div></div>
+  <div class="act g4"><span class="num">7</span><h3>⭐ Grade 4 Challenge</h3><p>Choose the Stretch line, 4/4. Conduct it while you say the rhythm <b>ta, ta-di, ta-a</b>, counting <b>1, 2-and, 3-4</b>. Keep your hand steady on the downbeat even when the rhythm gets busy. Then write what happened.</p><textarea id="ans-g4busy" data-save="g4busy" data-label="Grade 4 Challenge: steady hand, busy rhythm" placeholder="When the rhythm got busy, my hand ... To keep the downbeat steady I ..."></textarea></div>
+  <div class="next"><button class="btn">Continue to The Podium →</button></div>
+</section>
+<section class="tab" data-title="The Podium">
+  <h2>🎭 Step onto the podium</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>The band has no beat of its own today. It plays <b>only when you tap</b>! Each tap is one beat, and each tap plays the next note of the tune. Pick a time signature. Tap steady, like a ticking clock. Make beat 1 your strongest tap and watch the numbered lights.</div></div>
+  <div class="stage" id="stage" data-obl-immersive="first-person podium: tap-to-conduct a band in 2/4, 3/4 and 4/4"><div class="choice sig" id="psig" style="justify-content:center"><button data-n="2">2/4 march</button><button data-n="3">3/4 waltz</button><button data-n="4" class="right">4/4 parade</button></div><div class="band" id="band"><span>🎺</span><span>🎷</span><span>🥁</span><span>🎻</span><span>🎹</span></div><div class="count" id="pcount"></div><button class="podbtn" id="pod">🪄 TAP THE BEAT</button><p id="pmsg" style="margin:10px 0 0;font-weight:800">Tap to begin. The tune is 4 measures long.</p></div>
+  <div class="act g"><span class="num">8</span><h3>Think about the podium</h3><p>When you stop tapping, what happens to the band?</p><div class="choice" data-q="stops" data-label="What the band does without the conductor" data-ans="It waits for the next beat" data-ok="Yes! The conductor sets the beat and the band follows." data-no="The band only plays when you tap. What does it do between taps?"><button>It keeps playing faster</button><button>It waits for the next beat</button><button>It plays something else</button></div><p>Which beat should be your strongest, clearest tap?</p><div class="choice" data-q="strong" data-label="Strongest beat" data-ans="Beat 1" data-ok="Yes! The downbeat starts the group." data-no="Which beat starts each measure?"><button>Beat 1</button><button>The last beat</button><button>Any beat</button></div></div>
+  <div class="next"><button class="btn">Continue to Record Yourself →</button></div>
+</section>
+<section class="tab" data-title="Record Yourself">
+  <h2>🎥 Record yourself conducting</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Now you will make the recording your teacher will watch. Work through the steps in order. Each step has a place to write or choose.</div></div>
+  <div class="act"><span class="num">9</span><h3>Step 1: Choose your challenge</h3><p>Pick your challenge. The first one is a gentle start. The last one is the stretch.</p><div class="choice" id="mych"><button data-v="Starter, 2/4">Starter · 2/4</button><button data-v="On level, 3/4">On level · 3/4</button><button data-v="Stretch, 4/4">Stretch · 4/4</button></div><p style="text-align:center;margin:6px 0"><b>The words:</b> Starter is ta, ta | ta-di, ta. On level is ta, ta-di, ta | ta-a-a. Stretch is ta, ta-di, ta-a.</p></div>
+  <div class="act"><span class="num">10</span><h3>Step 2: Choose your sound and plan your counts</h3><p>Use your voice OR a classroom instrument you have: recorder, keyboard or piano, xylophone or other barred instrument, or rhythm sticks or percussion.</p><div class="choice" id="mysound"><button data-v="My voice">My voice</button><button data-v="A classroom instrument">A classroom instrument</button></div><h3>Write the counts for your line, one measure at a time.</h3><textarea id="ans-myline" data-save="myline" data-label="My line and counts" placeholder="Measure 1: ... Measure 2: ..."></textarea></div>
+  <div class="act"><span class="num">11</span><h3>Step 3: Practice, then record</h3><p>Read the rhythm out loud while your hand conducts the matching pattern. Beat 1 always goes down. Slow and even beats fast.</p><p>Record yourself, with your hand visible, going through your challenge at least twice (15 seconds or more). In VR, use your space's recording tool and share it. In Canvas, use Record Media or upload a video.</p><div style="text-align:center"><button class="btn ghost" id="recdone">✔ I made my recording</button></div><div class="fb" id="recfb"></div></div>
+  <div class="act"><span class="num">12</span><h3>Step 4: Watch yourself</h3><p>After you record, watch your video once. Write what went well and one thing you would fix.</p><textarea id="ans-afterrec" data-save="afterrec" data-label="After watching my recording" placeholder="My downbeat ... My beat was ... Next time I will ..."></textarea></div>
+  <div class="card" style="text-align:left"><h3>How it is graded</h3><table class="rub"><tr><th>What your teacher looks for</th><th>Points</th></tr><tr><td>Musical Accuracy: rhythm and pattern match, downbeat down, steady</td><td>8</td></tr><tr><td>Effort and Attempt: you conducted the whole challenge</td><td>6</td></tr><tr><td>Task Completion: hand and rhythm both present</td><td>4</td></tr><tr><td>Audio and Video Quality: audible and visible, little noise</td><td>2</td></tr></table></div>
+  <div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+  <h2>📝 My notes</h2>
+  <div class="act g"><span class="num">13</span><h3>What is the difference between ta and ta-di? How long is ta-a-a?</h3><textarea id="ans-rhythm" data-save="rhythm" data-label="Reading a rhythm" placeholder="Ta is ... Ta-di is ... Ta-a-a lasts ..."></textarea><h3>Keeping a steady beat takes self-government. Write 3 to 5 sentences about a time you had to stay in control and keep going steadily. How did conducting this week help you practice it?</h3><textarea id="ans-selfgov" data-save="selfgov" data-label="Self-government and a steady beat" placeholder="A time I had to keep steady was ..."></textarea></div>
+  <div class="act"><span class="num">14</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I said the rhythms out loud.</label><label><input type="checkbox"> I built my own measure.</label><label><input type="checkbox"> I conducted and said a line.</label><label><input type="checkbox"> I conducted the band on the podium.</label><label><input type="checkbox"> My downbeat went down and my beat was steady.</label><label><input type="checkbox"> My hand can be seen and my recording is clear.</label><label><input type="checkbox"> I wrote my answers.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Take a bow, maestro! Next week you review how long each note lasts and draw the beating patterns on paper.</div></div>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+
+window.markDone=window.markDone||function(){};
+function tn(f,d=.4,v=.18,type='triangle'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const $=id=>document.getElementById(id);
+const sv=(k,v)=>localStorage.setItem(LID+':'+k,JSON.stringify(v)), ld=(k,d)=>{try{const v=localStorage.getItem(LID+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const PATS={2:[[210,235],[210,70]],3:[[210,235],[340,165],[210,70]],4:[[210,235],[90,170],[340,170],[210,70]]};
+function drawPat(cx,n,pos,showNums=true){cx.clearRect(0,0,420,300);const p=PATS[n];cx.strokeStyle='#d9d2e8';cx.lineWidth=8;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();cx.moveTo(p[p.length-1][0],p[p.length-1][1]);p.forEach(q=>cx.lineTo(q[0],q[1]));cx.stroke();
+ if(showNums)p.forEach((q,i)=>{cx.fillStyle='#6b4e9e';cx.font='bold 22px Segoe UI';cx.fillText(i+1,q[0]+14,q[1]+8);});
+ if(pos){cx.fillStyle='#c9a227';cx.beginPath();cx.arc(pos[0],pos[1],16,0,7);cx.fill();}}
+/* the gold dot sits on beat b at the moment of the beat, then travels to the next point */
+function conduct(o){const cx=o.cv.getContext('2d');let raf=null,last=-1,dead=false;const t0=performance.now();
+ function stop(){dead=true;cancelAnimationFrame(raf);}
+ const f=now=>{if(dead)return;const e=(now-t0)/o.beat-(o.countIn||0);
+  if(e<0){const b=Math.floor(e+(o.countIn||0));if(b!==last){last=b;click(b===0);o.onCount&&o.onCount(b);}drawPat(cx,o.n,null);raf=requestAnimationFrame(f);return;}
+  const bi=Math.floor(e);if(bi>=o.total){stop();drawPat(cx,o.n,null);o.done&&o.done();return;}
+  const b=bi%o.n,fr=e-bi,p=PATS[o.n],a=p[b],z=p[(b+1)%o.n],ease=fr*fr*(3-2*fr);
+  drawPat(cx,o.n,[a[0]+(z[0]-a[0])*ease,a[1]+(z[1]-a[1])*ease-Math.sin(fr*Math.PI)*14]);
+  if(bi!==last){last=bi;click(b===0);o.onBeat&&o.onBeat(bi,b);}
+  raf=requestAnimationFrame(f);};
+ raf=requestAnimationFrame(f);return stop;}
+
+
+const TK={q:{w:'ta',b:1,n:'Quarter'},e:{w:'ta-di',b:1,n:'Two eighths'},h:{w:'ta-a',b:2,n:'Half'},dh:{w:'ta-a-a',b:3,n:'Dotted half'}};
+const LINES=[{name:'Starter · 2/4',n:2,ms:[['q','q'],['e','q']]},{name:'On level · 3/4',n:3,ms:[['q','e','q'],['dh']]},{name:'Stretch · 4/4',n:4,ms:[['q','e','h']]}];
+function mgrid(m,n){let h='<div class="mg" style="grid-template-columns:repeat('+n+',1fr)">';m.forEach(k=>{const t=TK[k];h+='<div class="nc" style="grid-column:span '+t.b+'"><div class="w">'+t.w+'</div><small>'+t.n+' · '+t.b+' beat'+(t.b>1?'s':'')+'</small></div>';});for(let i=1;i<=n;i++)h+='<div class="bn">'+i+'</div>';return h+'</div>';}
+function paintLine(box,L){box.innerHTML=L.ms.map((m,i)=>'<div class="mname">Measure '+(i+1)+'</div>'+mgrid(m,L.n)).join('');}
+function lightLine(box,L,mi,b){const grids=[...box.querySelectorAll('.mg')];grids.forEach((g,gi)=>{const m=L.ms[gi];let pos=0;[...g.querySelectorAll('.nc')].forEach((c,i)=>{c.classList.toggle('now',gi===mi&&b>=pos&&b<pos+TK[m[i]].b);pos+=TK[m[i]].b;});[...g.querySelectorAll('.bn')].forEach((c,i)=>c.classList.toggle('now',gi===mi&&i===b));});}
+function clearLight(box){box.querySelectorAll('.now').forEach(c=>c.classList.remove('now'));}
+function sound(k,b,BEAT){const f=b===0?440:392;tn(f,TK[k].b*BEAT/1000*.9,.22);if(k==='e')setTimeout(()=>tn(f,.15,.18),BEAT/2);}
+function startsOf(m){const s=[];let p=0;m.forEach(k=>{s.push(p);p+=TK[k].b;});return s;}
+/* hear the three lines */
+const lines=$('lines');
+LINES.forEach((L,li)=>{const h=document.createElement('div');h.innerHTML='<h3>'+L.name+'</h3><div class="lb"></div><div style="text-align:center"><button class="btn green">▶ Play '+L.name+'</button></div>';lines.appendChild(h);const box=h.querySelector('.lb');paintLine(box,L);
+ h.querySelector('button').onclick=()=>{const BEAT=650;let t=0;for(let r=0;r<2;r++)L.ms.forEach((m,mi)=>{const st=startsOf(m);for(let b=0;b<L.n;b++){const tt=t+b*BEAT;setTimeout(()=>{click(b===0);lightLine(box,L,mi,b);const si=st.indexOf(b);if(si>=0)sound(m[si],b,BEAT);},tt);}t+=L.n*BEAT;});setTimeout(()=>clearLight(box),t);sv('heard'+li,1);};});
+/* build a measure */
+let fn_=4,fl=[];const fm=$('fm'),ffb=$('ffb');
+function paintF(){const s=fl.reduce((a,k)=>a+TK[k].b,0);fm.innerHTML=fl.length?mgrid(fl,Math.max(fn_,s)):'<div class="mg" style="grid-template-columns:repeat('+fn_+',1fr)">'+[...Array(fn_)].map((_,i)=>'<div class="bn" style="border:3px dashed var(--line);border-radius:12px;padding:26px 0;color:#aab">beat '+(i+1)+'</div>').join('')+'</div>';
+ $('fsum').textContent=s;$('ftot').textContent=fn_;
+ if(s===fn_){ffb.className='fb ok';ffb.textContent='Just right! The beats add up to '+fn_+'. 🎉';chime();const d=ld('filled',[]);const key=fn_+'/4: '+fl.map(k=>TK[k].w).join(', ');if(!d.includes(key)){d.push(key);sv('filled',d.slice(-4));}}
+ else if(s>fn_){ffb.className='fb no';ffb.textContent='Too many beats! Take one out.';}
+ else{ffb.className='fb';ffb.textContent=s?'Keep going. You need '+(fn_-s)+' more.':'';}}
+document.querySelectorAll('#fbank button').forEach(b=>b.onclick=()=>{fl.push(b.dataset.k);tn(440,.2,.2);paintF();});
+$('fundo').onclick=()=>{fl.pop();paintF();};$('fclr').onclick=()=>{fl=[];paintF();};
+document.querySelectorAll('#fsig button').forEach(b=>b.onclick=()=>{fn_=+b.dataset.n;fl=[];document.querySelectorAll('#fsig button').forEach(x=>x.classList.remove('right'));b.classList.add('right');paintF();});
+$('fplay').onclick=()=>{const s=fl.reduce((a,k)=>a+TK[k].b,0);if(s!==fn_){ffb.className='fb no';ffb.textContent='Fill the measure with exactly '+fn_+' beats first.';return;}
+ const BEAT=650,st=startsOf(fl);for(let r=0;r<2;r++)for(let b=0;b<fn_;b++)setTimeout(()=>{click(b===0);const si=st.indexOf(b);if(si>=0)sound(fl[si],b,BEAT);},(r*fn_+b)*BEAT);};
+paintF();
+/* conduct and say */
+let li=0,stopC=null;const cl=$('cline'),cv=$('cv'),ccx=cv.getContext('2d');
+function showL(){paintLine(cl,LINES[li]);drawPat(ccx,LINES[li].n,null);}
+function haltC(){if(stopC){stopC();stopC=null;}$('cnt').textContent='-';clearLight(cl);drawPat(ccx,LINES[li].n,null);}
+document.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{li=+b.dataset.i;document.querySelectorAll('#pk button').forEach(x=>x.classList.remove('right'));b.classList.add('right');haltC();showL();sv('conducted'+li,1);});
+$('halt').onclick=haltC;
+$('go').onclick=()=>{haltC();const L=LINES[li],BEAT=800;sv('conducted'+li,1);
+ stopC=conduct({cv,n:L.n,beat:BEAT,countIn:4,total:L.n*L.ms.length*2,
+  onCount:b=>{$('cnt').textContent='Get ready '+(b+1);},
+  onBeat:(bi,b)=>{const mi=Math.floor(bi/L.n)%L.ms.length;$('cnt').textContent=b+1;lightLine(cl,L,mi,b);const m=L.ms[mi],si=startsOf(m).indexOf(b);if(si>=0&&m[si]==='e')setTimeout(()=>click(false),BEAT/2);},
+  done:()=>{$('cnt').textContent='-';clearLight(cl);}});};
+showL();
+/* podium */
+const TUNES={4:[NOTE.C4,NOTE.E4,NOTE.G4,NOTE.E4,NOTE.F4,NOTE.A4,NOTE.G4,NOTE.E4,NOTE.D4,NOTE.F4,NOTE.E4,NOTE.D4,NOTE.C4,NOTE.E4,NOTE.C4,NOTE.C4],3:[NOTE.G4,NOTE.E4,NOTE.C4,NOTE.A4,NOTE.F4,NOTE.D4,NOTE.G4,NOTE.E4,NOTE.C4,NOTE.E4,NOTE.D4,NOTE.C4],2:[NOTE.C4,NOTE.E4,NOTE.G4,NOTE.E4,NOTE.F4,NOTE.D4,NOTE.E4,NOTE.C4]};
+let pn=4,pi=0,ptimes=[];const pc=$('pcount'),pm=$('pmsg'),band=$('band');
+function paintC(cur){pc.innerHTML='';for(let i=0;i<pn;i++){const d=document.createElement('div');d.className='dot'+(i===cur?' on':'');pc.appendChild(d);}}
+function resetP(){pi=0;ptimes=[];paintC(-1);pm.textContent='Tap to begin. The tune is 4 measures long.';}
+document.querySelectorAll('#psig button').forEach(b=>b.onclick=()=>{pn=+b.dataset.n;document.querySelectorAll('#psig button').forEach(x=>x.classList.remove('right'));b.classList.add('right');resetP();});
+$('pod').onclick=()=>{const T=TUNES[pn],now=performance.now();if(ptimes.length&&now-ptimes[ptimes.length-1]>3000){pi=0;ptimes=[];}
+ const b=pi%pn;tn(T[pi],.5,b===0?.32:.2);if(b===0)click(true);ptimes.push(now);paintC(b);band.classList.add('hit');setTimeout(()=>band.classList.remove('hit'),110);pi++;
+ pm.textContent='Beat '+(b+1)+' of '+pn+'. Measure '+(Math.floor((pi-1)/pn)+1)+' of 4.';
+ if(pi>=T.length){const iv=ptimes.slice(1).map((x,i)=>x-ptimes[i]),m=iv.reduce((a,c)=>a+c)/iv.length,dev=Math.max(...iv.map(v=>Math.abs(v-m)/m)),ok=dev<.35;
+  pm.textContent=ok?'Bravo! You conducted all 4 measures of '+pn+'/4 with a steady beat (about '+Math.round(60000/m)+' beats a minute). 👏':'The tune is finished! Your beat wobbled a little. Press the button to try again and aim for a ticking clock.';
+  const d=ld('pod',{});d[pn+'/4']=ok?'steady':'finished, wobbly';sv('pod',d);if(ok)chime();pi=0;ptimes=[];paintC(-1);}};
+paintC(-1);
+$('recdone').onclick=()=>{sv('recorded',1);$('recfb').className='fb ok';$('recfb').textContent='Great! Remember to turn the video in to your teacher.';};
+/* record step */
+['mych','mysound'].forEach(id=>{const box=$(id),k=ld(id,null);box.querySelectorAll('button').forEach(b=>{if(k===b.dataset.v)b.classList.add('right');b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('right'));b.classList.add('right');sv(id,b.dataset.v);};});});
+window.pdfExtra=()=>{const d=ld('pod',{}),f=ld('filled',[]);return '<h3>My measures</h3><p>'+(f.map(esc).join('<br>')||'(none)')+'</p><h3>Conducting the band</h3><p>'+(Object.keys(d).map(k=>k+': '+d[k]).join('<br>')||'(not tried)')+'</p><h3>My recording plan</h3><p>Challenge: '+esc(ld('mych','(not chosen)'))+'<br>Sound: '+esc(ld('mysound','(not chosen)'))+'</p>';};
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w22-l3-read-the-rhythm-and-conduct", "title": "Lesson 3 · Read the Rhythm and Conduct", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"assess"},{"fw":"fl","code":"MU.4.C.2.1","role":"assess"},{"fw":"fl","code":"MU.4.C.2.2","role":"assess"}],"blocks":{"say-the-rhythm":{"hash":"2d278a1e7ce4","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"teach"}]},"check-your-counting":{"hash":"58095e45d374","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"assess"}]},"build-your-own-measure":{"hash":"d9a68ec061c2","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"practice"}]},"conduct-and-say-your-line":{"hash":"f89844e30834","tags":[{"fw":"fl","code":"MU.4.C.2.1","role":"assess"}]},"write-the-counts-for-your-line-one-measu":{"hash":"dca570f513d9","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"assess"},{"fw":"fl","code":"MU.4.C.2.1","role":"assess"}]},"step-4-watch-yourself":{"hash":"fd3f766ffe72","tags":[{"fw":"fl","code":"MU.4.C.2.2","role":"assess"},{"fw":"mo","code":"MU:Pr5A.4a","role":"assess"},{"fw":"tx","code":"117.115(b)(3)(A)","role":"assess"}]}}}</script>
+</body></html>

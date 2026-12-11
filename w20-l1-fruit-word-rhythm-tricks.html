@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Fruit-Word Rhythm Tricks</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+
+.stf{display:block;margin:10px auto}
+.stf .hit{cursor:pointer}
+.stf .hit:hover{fill:rgba(107,78,158,.25)}
+.sl{display:inline-grid;place-items:center;min-width:54px;height:54px;border:3px solid var(--purple);background:var(--purple-l);border-radius:14px;font-size:26px;font-weight:800;margin:4px;color:var(--navy)}
+.seq .bank button,.rb .bank button{margin:5px;font-size:18px}
+.seq .out{min-height:66px;margin:8px 0}
+.rb .strip{margin:10px 0}
+.tapbtn{display:block;margin:12px auto;width:170px;height:170px;border-radius:50%;border:6px solid var(--gold);background:radial-gradient(circle at 35% 30%,#9a7cd0,var(--purple));color:#fff;font-size:26px;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #4b3573}
+.tapbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #4b3573}
+.big{font-size:44px;text-align:center;letter-spacing:10px}
+.annot{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:10px 0}
+.annot input[type=text]{text-align:center;font-size:24px;font-weight:800;text-transform:uppercase;padding:8px 2px}
+.annot input.ok{border-color:var(--green);background:var(--green-l)}
+.annot input.no{border-color:#b03a2e;background:#fbeceb}
+.scene{position:relative;border-radius:22px;padding:18px;margin:12px 0;background:linear-gradient(#e9f5ff,#fff7e0);border:3px solid var(--gold)}
+.scene.night{background:linear-gradient(#1f1840,#3b2a6b);color:#fff;border-color:var(--gold)}
+.scene.night h3{color:#ffd86b}
+.coins{font-size:22px;font-weight:800;text-align:center}
+.tile{border:3px solid var(--line);border-radius:16px;background:#fff;padding:10px;text-align:center;font-size:18px}
+@media (max-width:640px){.annot{grid-template-columns:repeat(4,1fr)}}
+
+.melsvg{display:block;margin:10px auto}
+.scene .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.ladder{display:flex;flex-direction:column-reverse;gap:6px;max-width:360px;margin:10px auto}
+.ladder button{border:3px solid var(--purple);background:var(--purple-l);border-radius:12px;padding:8px 12px;font-size:20px;font-weight:800;cursor:pointer;color:var(--navy);text-align:left}
+.ladder button.playing{background:var(--gold);border-color:var(--gold)}
+.dyn{display:inline-block;font-size:44px;font-weight:800;font-style:italic;color:var(--purple);font-family:Georgia,serif}
+.meter{height:26px;border-radius:13px;background:#eee;overflow:hidden;border:2px solid var(--line);max-width:420px;margin:8px auto}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold),#c0392b);transition:width .25s}
+.formrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.formrow .blk{min-width:92px;padding:12px 8px;border-radius:12px;border:3px solid var(--line);text-align:center;font-weight:800;background:#fff}
+.formrow .blk.v{background:var(--green-l);border-color:var(--green)}
+.formrow .blk.c{background:var(--purple-l);border-color:var(--purple)}
+.formrow .blk.b{background:#fff3d6;border-color:var(--gold)}
+.formrow .blk.i{background:#eef3fb;border-color:#9fb3d4}
+.beatgrid{display:grid;grid-template-columns:90px repeat(8,1fr);gap:6px;max-width:640px;margin:10px auto;align-items:center}
+.beatgrid .lab{font-weight:800;color:var(--navy)}
+.beatgrid button.st{height:52px;border:3px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:20px}
+.beatgrid button.st.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.beatgrid button.st.now{outline:4px solid var(--green)}
+.beatgrid .num{font-size:13px;color:#8a7a5a;text-align:center;font-weight:700}
+
+</style></head>
+<body data-lesson="mi2s2-w20-l1">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 1 · Fruit-Word Rhythm Tricks</a></h1><div class="meta">Week 20 · Reading Quest · Lesson 1 of 3 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<section class="tab" data-title="Memory Tricks">
+<h2>🍎 Memory tricks for rhythm</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to use a mnemonic, like a fruit word, to remember a rhythm.</li><li>I will be able to say and clap an eighth-note pair as two quick sounds in one beat.</li><li>I will be able to read a four-beat rhythm written in fruit words.</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Welcome to the rhythm orchard, musician! A <b>mnemonic</b> is a word or saying that helps you remember something. For rhythm, we use <b>fruit words</b>. Say the word at your normal speed and the rhythm pops out! A one-sound fruit like <b>pear</b> is one beat. A two-sound fruit like <b>ap-ple</b> is two quick sounds in one beat.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="grid g4"><div class="card tap" data-k="pear"><div class="word">pear</div><div style="display:flex;justify-content:center;margin:8px 0"><span style="display:block;height:34px;width:150px;background:var(--purple);border-radius:6px"></span></div><p>quarter note<br><b>1 sound = 1 beat</b></p></div><div class="card tap" data-k="apple"><div class="word">ap-ple</div><div style="display:flex;gap:4px;justify-content:center;margin:8px 0"><span style="display:block;height:34px;width:75px;background:var(--purple);border-radius:6px"></span><span style="display:block;height:34px;width:75px;background:var(--purple);border-radius:6px"></span></div><p>eighth-note pair<br><b>2 sounds = 1 beat</b></p></div><div class="card tap" data-k="melon"><div class="word">wa-ter-mel-on</div><div style="display:flex;gap:4px;justify-content:center;margin:8px 0"><span style="display:block;height:34px;width:37px;background:var(--purple);border-radius:6px"></span><span style="display:block;height:34px;width:37px;background:var(--purple);border-radius:6px"></span><span style="display:block;height:34px;width:37px;background:var(--purple);border-radius:6px"></span><span style="display:block;height:34px;width:37px;background:var(--purple);border-radius:6px"></span></div><p>four sixteenth notes<br><b>4 sounds = 1 beat</b></p></div></div><h3>A picture helps too</h3><p>Eighth notes are joined by a <b>beam</b>, a bar across their tops. The beam is your visual cue to say them twice as fast: ap-ple. One wide block is slow. Two skinny blocks are quick. Look at the shape, then say the word.</p><div id="vc"></div><h3>Watch: fruit words for memorizing rhythms</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/71fkBqZ_4K8" title="fruit words for memorizing rhythms" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=71fkBqZ_4K8" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p><div class="act g"><span class="num">2</span><h3>Check the tricks</h3><p>A saying or word that helps you remember something, like a fruit word for a rhythm, is called a...</p><div class="choice" data-q="mne" data-label="Name for a memory trick" data-ans="mnemonic" data-ok="Yes! A mnemonic is a memory trick, like saying ap-ple for an eighth-note pair." data-no="The memory-trick word from this lesson starts with m and ends with c."><button>measure</button><button>mnemonic</button><button>rest</button><button>staff</button></div><p>How many eighth notes fit in one beat?</p><div class="choice" data-q="two" data-label="Eighth notes in one beat" data-ans="Two" data-ok="Right! Two eighth notes fit in one beat, like saying ap-ple." data-no="Think of ap-ple: how many sounds are in the word?"><button>One</button><button>Two</button><button>Three</button><button>Four</button></div></div><div class="next"><button class="btn">Continue to Say and Tap →</button></div>
+</section>
+<section class="tab" data-title="Say and Tap">
+<h2>🗣️ Say it, then clap it</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Here is a 4-beat rhythm. Each box is <b>one beat</b>. Say it: <b>ap-ple, pear, ap-ple, pear</b>. Then clap it at a steady speed. The click helps you keep the beat.</div></div><div class="act"><span class="num">3</span><h3>Read and hear it</h3><div id="r1"></div><div style="text-align:center"><button class="btn green" id="p1">▶ Hear it with the click</button></div></div><div class="act"><span class="num">4</span><h3>Keep a steady beat</h3><p>Tap the big button 8 times with a steady beat. The gaps between taps should be the same, like a ticking clock.</p><button class="tapbtn" data-out="tapout" data-key="l1">TAP</button><div class="fb ok" id="tapout" style="text-align:center">Press the button to start.</div></div><div class="act g4"><h3>⭐ Grade 4 Challenge</h3><p>In your Music Journal or here, write your own 4-beat rhythm using fruit words. Use at least one eighth-note pair. Show that your beats add up to 4, then clap it out loud.</p><textarea id="ans-own" data-save="own" data-label="My own 4-beat fruit rhythm and how it adds up to 4" placeholder="ap-ple, pear, pear, pear = 2 sounds in 1 beat + 1 + 1 + 1 = 4"></textarea></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="A mnemonic is a word or saying that helps you remember something. In rhythm, fruit words are mnemonics.">What is a mnemonic?</button><button data-a="Because it is an eighth-note pair. Each eighth note is half a beat, so two of them fit in one beat.">Why is ap-ple two sounds in one beat?</button><button data-a="A beam is a bar across the tops of eighth notes. It joins them so you can see they belong in the same beat.">What does the beam do?</button><button data-a="Tap your foot or hand like a ticking clock. Every gap should be the same. Start slow.">How do I keep a steady beat?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Fruit Stand →</button></div>
+</section>
+<section class="tab" data-title="Fruit Stand">
+<h2>🍐 The fruit stand</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Welcome to my fruit stand! Customers order rhythms in fruit words. Each order fills <b>4 beats</b>. Build the order with the fruit buttons and press <b>Serve</b>. Listen to your order before you serve it!</div></div><div class="scene" id="stand" data-obl-immersive="fruit stand: build each customer order as a four-beat fruit-word rhythm"><h3 style="text-align:center;margin-top:0">🧺 Orders served: <span id="served">0</span> of 4</h3><p id="order" style="text-align:center;font-size:24px;font-weight:800;color:var(--navy);min-height:36px">Press start to get the first order.</p><div class="rb" id="rbF" data-target="4"><div class="bank"><button class="btn" data-k="q">pear (1 beat)</button><button class="btn" data-k="ee">ap-ple (1 beat)</button><button class="btn" data-k="h">ho-old (2 beats)</button></div><div class="strip"></div><div class="fb"></div><button class="btn green play">▶ Play</button> <button class="btn ghost undo">⌫ Undo</button> <button class="btn ghost reset">↺ Start over</button></div><div class="fb" id="sfb" style="text-align:center"></div><div style="text-align:center"><button class="btn green" id="sstart">▶ Open the stand</button> <button class="btn" id="sserve">🛒 Serve the order</button></div></div><div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 My fruit notes</h2>
+<div class="act"><span class="num">5</span><h3>Write about it</h3><h3>What is a mnemonic? Give one fruit word and tell what rhythm it makes.</h3><textarea id="ans-mnemonic" data-save="mnemonic" data-label="What a mnemonic is and one fruit word" placeholder="A mnemonic is ... The word ... makes ..."></textarea><h3>In 3 to 5 sentences, explain how the beam helps you read eighth notes and how many sounds fit in one beat.</h3><textarea id="ans-beam" data-save="beam" data-label="How the beam helps me read eighth notes" placeholder="The beam shows ..."></textarea></div>
+<div class="act"><span class="num">6</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I tapped the fruit cards.</label><label><input type="checkbox"> I read and heard the 4-beat rhythm.</label><label><input type="checkbox"> I tried the steady beat button.</label><label><input type="checkbox"> I served the fruit stand orders.</label><label><input type="checkbox"> I wrote my answers.</label></div><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+<div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">MS. MELODY</b>Saying fruit words and clapping along makes rhythms stick. Pear, ap-ple, you are on your way!</div></div>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+/* ---- shared lesson helpers (lesson-only) ---- */
+const FR={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46};
+const POS={C4:-2,D4:-1,E4:0,F4:1,G4:2,A4:3,B4:4,C5:5,D5:6,E5:7,F5:8};
+const NM=n=>n[0];
+const Q=s=>document.querySelector(s), QA=s=>[...document.querySelectorAll(s)];
+function tone(f,d=.5,v=.22){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+Math.max(.03,d-.12));g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+function drum(f=150){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(55,t+.15);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.25);}
+function staffSVG(notes,o={}){
+  const n=notes.length,sp=o.sp||58,w=o.w||Math.max(320,100+n*sp);
+  let s=`<svg class="stf" viewBox="0 0 ${w} 150" role="img" aria-label="${o.label||'Notes on a treble clef staff'}" style="width:100%;max-width:${w}px;height:auto;background:#fff;border:2px solid var(--line);border-radius:16px">`;
+  for(let k=0;k<5;k++)s+=`<line x1="12" x2="${w-12}" y1="${100-16*k}" y2="${100-16*k}" stroke="#14284b" stroke-width="2"/>`;
+  s+=`<text x="16" y="118" font-size="92" fill="#14284b" font-family="Segoe UI Symbol,Noto Music,serif">\u{1D11E}</text>`;
+  notes.forEach((nt,i)=>{const p=POS[nt],cx=96+i*sp,cy=100-8*p;
+    const col=(o.hl===i)?'#2e8b57':(o.ghost?'#b8aad6':'#6b4e9e');
+    if(p<=-2)s+=`<line x1="${cx-17}" x2="${cx+17}" y1="${cy}" y2="${cy}" stroke="#14284b" stroke-width="2"/>`;
+    s+=`<ellipse cx="${cx}" cy="${cy}" rx="10.5" ry="7.5" fill="${col}" transform="rotate(-18 ${cx} ${cy})" ${o.ghost?'fill-opacity=".55"':''}/>`;
+    if(!o.ghost){ if(p<4)s+=`<line x1="${cx+9.5}" x2="${cx+9.5}" y1="${cy}" y2="${cy-34}" stroke="${col}" stroke-width="2.5"/>`; else s+=`<line x1="${cx-9.5}" x2="${cx-9.5}" y1="${cy}" y2="${cy+34}" stroke="${col}" stroke-width="2.5"/>`;}
+    if(o.names)s+=`<text x="${cx}" y="143" text-anchor="middle" font-size="20" font-weight="800" fill="#14284b">${o.hide?'?':(o.sol?SOL[NM(nt)]:NM(nt))}</text>`;
+    if(o.hits)s+=`<circle class="hit" data-n="${nt}" cx="${cx}" cy="${cy}" r="15" fill="transparent"/>`;
+  });
+  return s+'</svg>';
+}
+const BEATS={q:1,ee:1,h:2,dh:3,w:4,r:1,dq:1.5,e:.5};
+const SOL={C:'do',D:'re',E:'mi',F:'fa',G:'sol',A:'la'};
+const WORDS={q:'ta',ee:'ti-ti',h:'ta-a',dh:'ta-a-a',w:'ta-a-a-a',r:'(rest)'};
+function rSVG(items,o={}){
+  const bw=o.bw||76,pad=26,tot=items.reduce((a,i)=>a+BEATS[i],0),span=Math.max(tot,o.target||0),W=span*bw+pad*2,h=120;
+  let s=`<svg viewBox="0 0 ${W} ${h}" style="width:100%;max-width:${W}px;height:auto;background:#fff;border:2px solid var(--line);border-radius:16px" role="img" aria-label="${o.label||'A rhythm written in notes'}">`;
+  s+=`<line x1="10" x2="${W-10}" y1="62" y2="62" stroke="#14284b" stroke-width="2"/>`;
+  let x=pad,b=0;
+  items.forEach((it,i)=>{
+    const cx=x+16,col=(o.hl===i)?'#2e8b57':'#6b4e9e',stem=(X)=>`<line x1="${X+8.5}" x2="${X+8.5}" y1="60" y2="24" stroke="${col}" stroke-width="2.5"/>`;
+    const head=(X,fill)=>`<ellipse cx="${X}" cy="62" rx="9.5" ry="6.8" fill="${fill?col:'#fff'}" stroke="${col}" stroke-width="3" transform="rotate(-18 ${X} 62)"/>`;
+    if(it==='q')s+=head(cx,1)+stem(cx);
+    else if(it==='ee'){const c2=cx+bw*.5;s+=head(cx,1)+stem(cx)+head(c2,1)+stem(c2)+`<line x1="${cx+8.5}" x2="${c2+8.5}" y1="26" y2="26" stroke="${col}" stroke-width="6"/>`;}
+    else if(it==='dq')s+=head(cx,1)+stem(cx)+`<circle cx="${cx+19}" cy="57" r="3.2" fill="${col}"/>`;
+    else if(it==='e')s+=head(cx,1)+stem(cx)+`<path d="M${cx+8.5} 24 q 14 8 8 24" fill="none" stroke="${col}" stroke-width="4"/>`;
+    else if(it==='h')s+=head(cx,0)+stem(cx);
+    else if(it==='dh')s+=head(cx,0)+stem(cx)+`<circle cx="${cx+19}" cy="57" r="3.2" fill="${col}"/>`;
+    else if(it==='w')s+=`<ellipse cx="${cx}" cy="62" rx="12" ry="8" fill="#fff" stroke="${col}" stroke-width="3"/>`;
+    else if(it==='r')s+=`<path d="M${cx-5} 42 L${cx+5} 52 L${cx-4} 60 L${cx+5} 72" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if(o.words)s+=`<text x="${cx+(it==='ee'?bw*.25:0)}" y="100" text-anchor="middle" font-size="17" font-weight="800" fill="#14284b">${WORDS[it]}</text>`;
+    x+=BEATS[it]*bw;b+=BEATS[it];
+  });
+  if(o.count)for(let k=0;k<span;k++)s+=`<text x="${pad+k*bw+16}" y="115" text-anchor="middle" font-size="13" fill="#8a7a5a">${k+1}</text>`;
+  for(let k=tot;k<(o.target||0);k++)s+=`<circle cx="${pad+k*bw+16}" cy="62" r="7" fill="none" stroke="#c8bfae" stroke-width="2" stroke-dasharray="3 3"/>`;
+  s+=`<line x1="${W-pad+6}" x2="${W-pad+6}" y1="46" y2="78" stroke="#14284b" stroke-width="3"/>`;
+  return s+'</svg>';
+}
+function playRhythm(items,o={}){
+  const sp=60000/(o.bpm||90);let t=0;
+  const total=items.reduce((a,i)=>a+BEATS[i],0);
+  for(let k=0;k<total;k++)setTimeout(()=>click(k%4===0),k*sp);
+  items.forEach((it,i)=>{
+    setTimeout(()=>{o.step&&o.step(i);},t);
+    const f=o.f||523.25;
+    if(it==='q')setTimeout(()=>tone(f,.28,.3),t);
+    if(it==='ee'){setTimeout(()=>tone(f,.16,.3),t);setTimeout(()=>tone(f,.16,.3),t+sp/2);}
+    if(it==='h'||it==='dh'||it==='w'||it==='dq'||it==='e')setTimeout(()=>tone(f,BEATS[it]*sp/1000*.92,.28),t);
+    t+=BEATS[it]*sp;
+  });
+  setTimeout(()=>{o.step&&o.step(-1);o.done&&o.done();},t);
+  return t;
+}
+/* order builder: <div class="seq" data-ans="E,G,B,D,F" data-ok=".." data-no=".."> */
+function initSeq(){QA('.seq').forEach(box=>{
+  const ans=box.dataset.ans.split(','),out=box.querySelector('.out'),fb=box.querySelector('.fb');let got=[];
+  const bs=[...box.querySelectorAll('.bank button')];
+  function paint(){out.innerHTML=got.map(g=>`<span class="sl">${g}</span>`).join('');}
+  bs.forEach(b=>b.onclick=()=>{if(got.length>=ans.length)return;got.push(b.textContent.trim());b.disabled=true;paint();
+    if(got.length===ans.length){const ok=got.every((g,i)=>g===ans[i]);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?box.dataset.ok:box.dataset.no;if(ok)chime();localStorage.setItem(LID+':seq:'+box.id,ok?'ok':'tried');}});
+  box.querySelector('.reset').onclick=()=>{got=[];bs.forEach(b=>b.disabled=false);fb.textContent='';paint();};
+});}
+/* rhythm builder */
+const RBS={};
+function initRB(){QA('.rb').forEach(box=>{
+  const target=+box.dataset.target,strip=box.querySelector('.strip'),fb=box.querySelector('.fb'),bs=[...box.querySelectorAll('.bank button')];
+  const key=LID+':rb:'+box.id;let items=JSON.parse(localStorage.getItem(key)||'[]');
+  const tot=()=>items.reduce((a,i)=>a+BEATS[i],0);
+  function paint(hl=-1){strip.innerHTML=rSVG(items,{words:true,count:true,target,hl});
+    bs.forEach(b=>b.disabled=tot()+BEATS[b.dataset.k]>target);
+    const t=tot();fb.className='fb '+(t===target?'ok':'');fb.textContent=t===target?`Full! That is ${target} beats. Press play and clap along.`:`${t} of ${target} beats so far.`;
+    localStorage.setItem(key,JSON.stringify(items));RBS[box.id]=items;if(box._chg)box._chg(items);}
+  bs.forEach(b=>b.onclick=()=>{items.push(b.dataset.k);paint();});
+  box.querySelector('.undo').onclick=()=>{items.pop();paint();};
+  box.querySelector('.reset').onclick=()=>{items=[];paint();};
+  box.querySelector('.play').onclick=()=>{if(!items.length)return;playRhythm(items,{step:i=>paint(i)});};
+  paint();
+});}
+/* steady-beat tap pad: <button class="tapbtn" data-out="id" data-key="k"> */
+const TAPS={};
+function initTap(){QA('.tapbtn').forEach(btn=>{let ts=[];const out=document.getElementById(btn.dataset.out),k=btn.dataset.key;
+  btn.onclick=()=>{drum();const n=performance.now();if(ts.length&&n-ts[ts.length-1]>1600)ts=[];ts.push(n);
+    if(ts.length<6){out.textContent=`${ts.length} tap${ts.length>1?'s':''}. Keep going until you reach 8.`;return;}
+    const iv=ts.slice(1).map((t,i)=>t-ts[i]),m=iv.reduce((a,b)=>a+b,0)/iv.length,dev=iv.reduce((a,b)=>a+Math.abs(b-m),0)/iv.length/m;
+    const r=dev<.14?'Very steady! The gaps are almost the same.':dev<.28?'Pretty steady. Try to make every gap the same.':'A little wobbly. Slow down and keep the gaps even.';
+    out.textContent=`${ts.length} taps. ${r}`;TAPS[k]=out.textContent;localStorage.setItem(LID+':tap:'+k,TAPS[k]);};
+  TAPS[k]=localStorage.getItem(LID+':tap:'+k)||'';
+});}
+window.addEventListener('DOMContentLoaded',()=>{});
+
+
+
+/* melody on the staff with note values: items [{n:'C4',d:'q'|'e'|'h'}], consecutive 'e' are beamed in pairs */
+function melSVG(items,o={}){
+  const sp=o.sp||64,w=Math.max(340,110+items.length*sp);
+  let s=`<svg class="stf" viewBox="0 0 ${w} 150" role="img" aria-label="${o.label||'A short melody on the treble clef staff'}" style="width:100%;max-width:${w}px;height:auto;background:#fff;border:2px solid var(--line);border-radius:16px">`;
+  for(let k=0;k<5;k++)s+=`<line x1="12" x2="${w-12}" y1="${100-16*k}" y2="${100-16*k}" stroke="#14284b" stroke-width="2"/>`;
+  s+=`<text x="16" y="118" font-size="92" fill="#14284b" font-family="Segoe UI Symbol,Noto Music,serif">\u{1D11E}</text>`;
+  const pos=items.map((it,i)=>({cx:96+i*sp,cy:100-8*POS[it.n]}));
+  items.forEach((it,i)=>{const {cx,cy}=pos[i],p=POS[it.n],col=(o.hl===i)?'#2e8b57':'#6b4e9e',up=p<4;
+    if(p<=-2)s+=`<line x1="${cx-17}" x2="${cx+17}" y1="${cy}" y2="${cy}" stroke="#14284b" stroke-width="2"/>`;
+    s+=`<ellipse cx="${cx}" cy="${cy}" rx="10.5" ry="7.5" fill="${it.d==='h'?'#fff':col}" stroke="${col}" stroke-width="3" transform="rotate(-18 ${cx} ${cy})"/>`;
+    const sx=up?cx+9.5:cx-9.5,ey=up?cy-34:cy+34;
+    s+=`<line x1="${sx}" x2="${sx}" y1="${cy}" y2="${ey}" stroke="${col}" stroke-width="2.5"/>`;
+    if(o.names)s+=`<text x="${cx}" y="143" text-anchor="middle" font-size="19" font-weight="800" fill="#14284b">${o.sol?SOL[NM(it.n)]:NM(it.n)}</text>`;
+  });
+  for(let i=0;i<items.length-1;i++){ if(items[i].d==='e'&&items[i+1].d==='e'){const a=pos[i],b=pos[i+1],up=POS[items[i].n]<4,ya=up?a.cy-34:a.cy+34,yb=up?b.cy-34:b.cy+34,xa=up?a.cx+9.5:a.cx-9.5,xb=up?b.cx+9.5:b.cx-9.5;s+=`<line x1="${xa}" x2="${xb}" y1="${ya}" y2="${yb}" stroke="#6b4e9e" stroke-width="6"/>`;i++;}}
+  return s+'</svg>';
+}
+function playMel(items,o={}){const sp=60000/(o.bpm||80);let t=0;items.forEach((it,i)=>{const b=BEATS[it.d==='e'?'e':it.d==='h'?'h':'q'];setTimeout(()=>{o.step&&o.step(i);tone(FR[it.n],b*sp/1000*.9,.28);},t);t+=b*sp;});setTimeout(()=>{o.step&&o.step(-1);o.done&&o.done();},t);return t;}
+function tones(list,gap,d){list.forEach((n,i)=>setTimeout(()=>tone(FR[n],d||.5,.26),i*gap));}
+
+
+WORDS.q='pear';WORDS.ee='ap-ple';WORDS.h='ho-old';
+Q('#vc').innerHTML=rSVG(['q','ee'],{words:true,bw:90,label:'A wide block for pear and two skinny blocks for ap-ple'});
+const R1=['ee','q','ee','q'];
+Q('#r1').innerHTML=rSVG(R1,{words:true,count:true});
+Q('#p1').onclick=()=>playRhythm(R1,{bpm:80,step:i=>{Q('#r1').innerHTML=rSVG(R1,{words:true,count:true,hl:i});}});
+QA('.card.tap').forEach(c=>c.onclick=()=>{const k=c.dataset.k;c.classList.add('playing');setTimeout(()=>c.classList.remove('playing'),1200);
+  if(k==='pear')tone(523,.5,.3);else if(k==='apple'){tone(523,.2,.3);setTimeout(()=>tone(523,.2,.3),250);}else[0,1,2,3].forEach(i=>setTimeout(()=>tone(523,.1,.3),i*125));});
+const OR=[['ee','q','ee','q'],['q','q','ee','q'],['ee','ee','q','q'],['h','ee','q']];
+let oi=-1,sv=0;
+const ow=a=>a.map(k=>WORDS[k]).join(' · ');
+Q('#sstart').onclick=()=>{oi=0;sv=0;Q('#served').textContent=0;Q('#order').textContent='Order: '+ow(OR[0]);Q('#sfb').textContent='';};
+Q('#sserve').onclick=()=>{if(oi<0){Q('#sfb').className='fb';Q('#sfb').textContent='Press Open the stand first.';return;}
+  if(oi>=OR.length)return;const got=(RBS.rbF||[]).join(',');
+  if(got===OR[oi].join(',')){sv++;Q('#served').textContent=sv;chime();Q('#sfb').className='fb ok';Q('#sfb').textContent='Order served! 🍎';oi++;Q('#rbF .reset').click();
+    Q('#order').textContent=oi>=OR.length?'Every customer is happy! 🏆':'Order: '+ow(OR[oi]);}
+  else{Q('#sfb').className='fb no';Q('#sfb').textContent='Not quite. The order is '+ow(OR[oi])+'. Use the same fruit words in the same order. Press play to listen.';}};
+initRB();initTap();
+window.pdfExtra=()=>`<h3>Fruit stand orders served</h3><p>${sv} of 4</p><h3>Steady beat</h3><p>${TAPS.l1||'(not tried)'}</p>`;
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w20-l1-fruit-word-rhythm-tricks", "title": "Lesson 1 \u00b7 Fruit-Word Rhythm Tricks", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"assess"}],"blocks":{"memory-tricks-for-rhythm":{"hash":"0661e89fd069","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"teach"}]},"a-picture-helps-too":{"hash":"778c925a496a","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"teach"}]},"check-the-tricks":{"hash":"263b24b9f535","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"assess"}]},"say-it-then-clap-it":{"hash":"847f942b8c55","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"practice"}]},"grade-4-challenge":{"hash":"e610e0356dbc","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"assess"},{"fw":"tx","code":"117.115(b)(4)(A)","role":"assess"}]},"ask-ms-melody":{"hash":"c73ce815d635","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"practice"}]},"in-3-to-5-sentences-explain-how-the-beam":{"hash":"96e65c2748b8","tags":[{"fw":"tx","code":"117.115(b)(2)(A)","role":"assess"}]}}}</script>
+</body></html>

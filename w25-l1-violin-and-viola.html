@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Violin and Viola: The High Strings</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.nt{display:inline-block;position:relative;width:36px;height:60px;vertical-align:middle}
+.nt::before{content:"";position:absolute;left:2px;bottom:4px;width:22px;height:16px;border-radius:50%;border:3px solid var(--navy);background:#fff;transform:rotate(-20deg)}
+.nt.q::before,.nt.e::before{background:var(--navy)}
+.nt.h::after,.nt.q::after,.nt.e::after{content:"";position:absolute;left:22px;bottom:14px;width:3px;height:42px;background:var(--navy)}
+.nt s{position:absolute;left:25px;top:2px;width:13px;height:20px;border-right:4px solid var(--navy);border-top-right-radius:100%;text-decoration:none}
+.nvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.nvs .card{padding:10px}
+.ladder{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.ladder button{width:92px;border:3px solid var(--line);border-radius:14px;background:#fff;padding:8px 4px;font:inherit;cursor:pointer;text-align:center}
+.ladder button b{display:block;font-size:24px;color:var(--purple)}
+.ladder button span{font-size:19px;font-weight:800;color:var(--navy)}
+.ladder button.on{border-color:var(--green);background:var(--green-l)}
+.staff{height:170px}
+.staff .note.ok{background:var(--green)}
+.staff .note.bad{background:#c0504d}
+.big{font-size:40px;font-weight:900;text-align:center;color:var(--purple);letter-spacing:6px}
+.cmp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.rub{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 18px;margin:10px 0}
+.rub li{margin:4px 0}
+.sortrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.sortrow .t{flex:1 1 240px;font-weight:700}
+.sortrow button{border:3px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;cursor:pointer}
+.sortrow button.right{border-color:var(--green);background:var(--green-l)}
+.sortrow button.wrong{border-color:#c0392b;background:#fdecea}
+.sortrow.done{border-color:var(--green)}
+
+.hall{background:linear-gradient(#2b2140,#40305e);border-radius:20px;padding:18px;color:#fff;text-align:center}
+.hall h4{margin:4px 0;color:var(--gold);font-size:19px}
+.sec{display:inline-block;margin:8px 16px;vertical-align:top;max-width:340px}
+.chair{width:54px;height:54px;border-radius:50%;border:3px solid rgba(255,255,255,.3);background:#5a4880;color:#fff;font-size:20px;font-weight:800;cursor:pointer;margin:4px}
+.chair.me{background:var(--gold);color:var(--navy);box-shadow:0 0 14px 4px rgba(201,162,39,.7)}
+.pod{font-size:20px;margin:6px 0 10px;font-weight:800}
+.hall p{margin:10px 0 0;font-weight:700}
+</style></head>
+<body data-lesson="mi2s2-w25-l1">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 1 · Violin and Viola: The High Strings</a></h1><div class="meta">Week 25 · The String Journey · Lesson 1 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<section class="tab" data-title="Meet the Two">
+  <h2>🎻 Meet the violin and the viola</h2>
+  <div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to tell the violin from the viola by size and by sound.</li><li>I will be able to explain that the violin often plays the melody and the viola often plays the harmony.</li><li>I will be able to say what the bow, the rosin and the bridge do.</li></ul></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Today you meet the two highest members of the string family. They look almost the same, but they do not sound the same. Listen for the one that sounds darker.</div></div>
+  <p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p>
+  <div class="act"><span class="num">2</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div>
+<div class="act g"><span class="num">1</span><h3>Quick check-in</h3><p>A tiny string instrument sings high notes on top. What might a slightly bigger one do? There is no wrong answer.</p><div class="chips" data-ci="big"><button class="btn ghost" data-m="Good thinking. Bigger string instruments often sound lower. Keep listening.">Sing lower notes underneath</button><button class="btn ghost" data-m="Good thinking. A bigger body makes a darker, deeper sound. Keep listening.">Make a darker, deeper sound</button><button class="btn ghost" data-m="Good thinking. Some string instruments help the tune by playing along. Keep listening.">Help the melody by playing along</button></div></div>
+<p>The string family makes sound from strings stretched over a hollow wooden body. A player draws a <b>bow</b> across the strings, or plucks them.</p>
+<div class="grid g4"><div class="card"><div class="word">Bow</div><p>Draws across the strings to make them sing.</p></div><div class="card"><div class="word">Rosin</div><p>Sticky stuff rubbed on the bow so it grips the strings.</p></div><div class="card"><div class="word">Bridge</div><p>A little wooden piece that holds the strings up and passes their sound into the body.</p></div></div>
+<div class="grid g2"><div class="card"><img class="inst" src="img/violin-family.jpg" alt="A real violin" style="height:230px"><div class="word">Violin</div><p>The <b>smallest</b> string instrument, so it sounds the <b>highest</b>. Bright, like a soprano voice.</p><button class="btn" onclick="clip('violin-arco',6)">▶ Hear the violin</button></div><div class="card"><img class="inst" src="img/viola-family.jpg" alt="A real viola" style="height:250px"><div class="word">Viola</div><p><b>Slightly larger</b>, so it sounds <b>darker and lower</b>. Warm, like an alto voice.</p><button class="btn" onclick="clip('viola-arco',6)">▶ Hear the viola</button></div></div>
+<p class="cr" style="text-align:center;font-size:12.5px;color:#8a7a5a">Violin and viola by August Martin Gemünder, 1893. The Metropolitan Museum of Art, public domain. <a href="https://www.metmuseum.org/art/collection/search/504402" target="_blank" rel="noopener">Violin</a> · <a href="https://www.metmuseum.org/art/collection/search/504403" target="_blank" rel="noopener">Viola</a></p>
+<h3>Watch: the bright, high violin</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/sf6LD2B_kDQ" title="The violin" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=sf6LD2B_kDQ" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+<h3>Watch: more about the violin and how it is played</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Rfy28X9wdxg" title="More about the violin" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=Rfy28X9wdxg" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+<h3>Watch: the warmer, darker viola</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/PLr5pvvmMLg" title="The viola" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=PLr5pvvmMLg" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+<div class="summary" style="white-space:normal"><b>An easy way to remember:</b> smaller means higher. The little violin sings high like a soprano and often plays the <b>melody</b>, the tune you could hum. The slightly bigger viola sounds lower like an alto and often plays the <b>harmony</b>, the notes that support the melody.</div>
+  <div class="next"><button class="btn">Continue to Hear the Difference →</button></div>
+</section>
+<section class="tab" data-title="Hear the Difference">
+  <h2>👂 Bright or dark? Tune or support?</h2>
+<div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Now use your ears. Each instrument plays two ways: with the bow, and plucked, which is called <b>pizzicato</b>. Press play, listen, then tell me who it is. Listen for bright or dark.</div></div>
+<div class="act g"><span class="num">3</span><h3>Mystery player</h3><p>Get four right. You can listen as many times as you like.</p><div class="cmp"><button class="btn" id="myPlay">▶ Play a mystery sound</button></div><div class="cmp" id="myBtns"><button class="btn ghost">Violin</button><button class="btn ghost">Viola</button></div><div class="fb" id="myFb"></div><p><b>Correct answers:</b> <span id="myK">0</span> / 4</p></div>
+<div class="act"><span class="num">4</span><h3>Melody on top, harmony underneath</h3><p>Hear the violin play the tune, then the viola play the notes that support it, then both at once.</p><div class="cmp"><button class="btn" id="hm">▶ Violin: the melody</button><button class="btn" id="hh">▶ Viola: the harmony</button><button class="btn green" id="hb">▶ Both together</button></div></div>
+<div class="act g"><span class="num">5</span><p><b>In the orchestra, which instrument most often plays the melody, the tune you can hum?</b></p><div class="choice" data-q="mel" data-label="Which plays the melody" data-ans="The violin" data-ok="Yes! The high, bright violin often plays the tune you could hum." data-no="The tune is usually on top, in the highest voice. Which instrument is higher?"><button>The viola</button><button>The violin</button><button>The bridge</button><button>The bow</button></div><p><b>The bright, high violin sound is most like which voice?</b></p><div class="choice" data-q="voice" data-label="Violin like which voice" data-ans="A high soprano voice" data-ok="Yes! High and bright, like a soprano." data-no="The violin is the highest string. Which voice is the highest?"><button>A low bass voice</button><button>A high soprano voice</button><button>A whispering voice</button></div><p><b>Compared with the violin, the viola is...</b></p><div class="choice" data-q="size" data-label="Viola compared with violin" data-ans="Slightly larger, darker and lower" data-ok="Right! A bit bigger means a bit lower and darker." data-no="The viola is a little bigger than the violin, not smaller."><button>Much smaller and higher</button><button>Slightly larger, darker and lower</button><button>Made of metal pipes</button></div></div>
+<details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="Plucking the strings with your fingers is called pizzicato. It sounds short and bouncy.">What is the word for plucking?</button><button data-a="A bigger body and longer strings shake more slowly. Slow shaking makes lower sounds.">Why does a bigger instrument sound lower?</button><button data-a="The bridge is a small wooden piece that holds the strings up. It also passes the sound of the strings into the hollow body.">What does a bridge do?</button><button data-a="At first it can be hard! They look alike. Listen for darker and lower, and you will hear the viola.">Is the viola easy to tell from the violin?</button></div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Sit in the Section →</button></div>
+</section>
+<section class="tab" data-title="Sit in the Section">
+  <h2>🪑 Sit inside the string section</h2>
+<div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Come and sit inside the string section! Tap a chair to sit in it. From each chair you hear a different part. Try the violin chairs, then the viola chairs.</div></div>
+<div class="hall" data-obl-immersive="sit inside the string section: choose a violin chair or a viola chair and hear the part that section plays"><div class="pod">&#127932; The conductor stands here</div><div class="sec"><h4>Violins</h4><div id="chV"></div></div><div class="sec"><h4>Violas</h4><div id="chA"></div></div><p id="hallMsg">Tap a chair to sit down.</p></div>
+<div class="act g"><span class="num">6</span><h3>What did you hear?</h3><p>Sit in a viola chair, then answer.</p><div class="choice" data-q="chair" data-label="From the viola chair" data-ans="The harmony underneath the tune" data-ok="Yes! The viola fills in underneath and makes the music sound full." data-no="Sit in a viola chair again. Is the sound on top, or underneath?"><button>The tune on top</button><button>The harmony underneath the tune</button><button>A drum beat</button><button>Nothing at all</button></div></div>
+<div class="act"><span class="num">7</span><h3>Now compare</h3><p>How did the violin chair feel different from the viola chair? Tell what you heard in two sentences.</p><textarea id="ans-seat" data-save="seat" data-label="Violin chair and viola chair compared" placeholder="In the violin chair I heard ... In the viola chair I heard ..."></textarea></div>
+<h3 style="text-align:center">Two famous violins from long ago</h3>
+<div class="pair"><figure class="museum"><img data-zoom="2.6" src="img/violin-amati.jpg" alt="An old violin made by Andrea Amati"><figcaption>Made by <b>Andrea Amati</b> in Cremona, Italy, around 1560.<span class="cr">Andrea Amati, violin, about 1560. The Metropolitan Museum of Art, public domain.  <a href="https://www.metmuseum.org/art/collection/search/503517" target="_blank" rel="noopener">Source</a></span></figcaption></figure><figure class="museum"><img data-zoom="2.6" src="img/violin-stradivari.jpg" alt="A violin made by Antonio Stradivari"><figcaption>Made by <b>Antonio Stradivari</b> in Cremona, Italy, in 1711.<span class="cr">Antonio Stradivari, "Antonius" violin, 1711. The Metropolitan Museum of Art, public domain.  <a href="https://www.metmuseum.org/art/collection/search/503008" target="_blank" rel="noopener">Source</a></span></figcaption></figure></div>
+<div class="act g"><span class="num">8</span><h3>Look closely</h3><p>Move the magnifying glass over both violins. What looks the same on both?</p><div class="choice" data-q="look" data-label="Same on both violins" data-ans="The shape and the four strings" data-ok="Yes! They were made more than 150 years apart, but a violin still has this shape and four strings." data-no="Look at the outline and count the strings on each one."><button>The shape and the four strings</button><button>One has no bridge</button><button>One is a guitar</button></div></div>
+<div class="act g4"><span class="num">9</span><h3>⭐ Grade 4 Challenge</h3><p>Why do you think the viola usually plays the harmony and not the tune? Write two or three sentences. Use the words <b>darker</b>, <b>lower</b> and <b>melody</b>.</p><textarea id="ans-g4" data-save="g4" data-label="Grade 4 Challenge: why the viola plays harmony" placeholder="The viola usually plays the harmony because ..."></textarea></div>
+  <div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+  <h2>📝 My violin and viola notes</h2>
+<div class="act g"><span class="num">10</span><h3>My journal</h3><p>Which instrument usually plays the melody, and which usually plays the harmony? Write it in one sentence.</p><textarea id="ans-mh" data-save="mh" data-label="Melody and harmony" placeholder="The ... usually plays the melody, and the ... usually plays the harmony."></textarea><p>Pick three of these words and tell what each one means: violin, viola, bridge, bow, rosin, pitch range, soprano, alto.</p><textarea id="ans-words" data-save="words" data-label="Three words and what they mean" placeholder="Word: ... It means ..."></textarea></div>
+  <div class="act"><span class="num">11</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I heard the violin and the viola and named them.</label><label><input type="checkbox"> I sat in the violin chairs and the viola chairs.</label><label><input type="checkbox"> I answered the Grade 4 Challenge.</label><label><input type="checkbox"> I wrote my journal answers.</label></div><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>You can tell the two high strings apart now. Next you will read the treble clef they both play from.</div></div>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser or come from short instrument recordings. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+
+const KP='mi2s-w25-l1:';
+const $=id=>document.getElementById(id);
+const sv=(k,v)=>localStorage.setItem(KP+k,JSON.stringify(v)), ld=(k,d)=>{try{const v=localStorage.getItem(KP+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+function tn(f,d=.4,v=.18,type='triangle'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+/* no-wrong-answer buttons: <div class="chips" data-ci="id">...<button data-m="reply"> */
+document.querySelectorAll('[data-ci]').forEach(b=>{const out=document.createElement('div');out.className='fb ok';b.after(out);b.querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>{out.textContent=x.dataset.m;sv('ci-'+b.dataset.ci,x.textContent.trim());}));});
+
+const ch=(id,n,part,lab)=>{const d=$(id);for(let i=1;i<=n;i++){const b=document.createElement('button');b.className='chair';b.textContent=lab+i;b.onclick=()=>sit(b,part);d.appendChild(b);}};
+const M=[NOTE.E5,NOTE.D5,NOTE.C5,NOTE.D5],H=[NOTE.C4,NOTE.G3,NOTE.E4,NOTE.G3];
+const playP=(a,d=.8,v=.18)=>a.forEach((f,i)=>setTimeout(()=>bow(f,d,v),i*750));
+let sat=ld('sat',[]);
+function sit(b,part){document.querySelectorAll('.chair').forEach(x=>x.classList.remove('me'));b.classList.add('me');
+ if(part==='V'){playP(M);$('hallMsg').textContent='You sit with the violins. You hear the melody, high on top.';}
+ else{playP(H,.8,.22);$('hallMsg').textContent='You sit with the violas. You hear the harmony, lower and underneath.';}
+ if(!sat.includes(part)){sat.push(part);sv('sat',sat);}}
+ch('chV',6,'V','V');ch('chA',4,'A','A');
+$('hm').onclick=()=>playP(M);$('hh').onclick=()=>playP(H,.8,.22);
+$('hb').onclick=()=>{playP(M,.8,.14);playP(H,.8,.2);};
+(function(){const C=[["violin-arco", "Violin"], ["viola-arco", "Viola"], ["violin-pizz", "Violin"], ["viola-pizz", "Viola"]],T=4;let cur=null,k=ld('mys',0);$('myK').textContent=k;const nxt=()=>{let i;do{i=Math.floor(Math.random()*C.length)}while(i===cur&&C.length>1);cur=i;};$('myPlay').onclick=()=>{if(cur===null)nxt();clip(C[cur][0],6);};document.querySelectorAll('#myBtns button').forEach(b=>b.onclick=()=>{if(cur===null){$('myFb').className='fb no';$('myFb').textContent='Press play first.';return;}if(b.textContent.trim()===C[cur][1]){k=Math.min(T,k+1);sv('mys',k);$('myK').textContent=k;$('myFb').className='fb ok';$('myFb').textContent='Yes! That was the '+C[cur][1].toLowerCase()+'.'+(k>=T?' You got '+T+'! 🎉':'');if(k>=T)chime();nxt();}else{$('myFb').className='fb no';$('myFb').textContent='Not that one. '+"Listen again. Is it bright and high, or darker and lower?";}});})();
+
+window.pdfExtra=()=>'<h3>Mystery players right</h3><p>'+ld('mys',0)+' of 4</p><h3>Sections I sat in</h3><p>'+(ld('sat',[]).map(x=>x==='V'?'violins':'violas').join(' and ')||'(none yet)')+'</p>';
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w25-l1-violin-and-viola", "title": "Lesson 1 · Violin and Viola: The High Strings", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.115(b)(1)(B)","role":"assess"},{"fw":"fl","code":"MU.4.C.1.2","role":"assess"}],"blocks":{"your-name":{"hash":"e2709db43867","tags":[{"fw":"tx","code":"117.115(b)(1)(B)","role":"teach"}]},"watch-the-warmer-darker-viola":{"hash":"28cf8201b1ba","tags":[{"fw":"tx","code":"117.115(b)(1)(B)","role":"teach"}]},"mystery-player":{"hash":"41cebe21446e","tags":[{"fw":"tx","code":"117.115(b)(1)(B)","role":"assess"}]},"violins":{"hash":"5a7639dfa221","tags":[{"fw":"fl","code":"MU.4.C.1.2","role":"assess"}]},"my-violin-and-viola-notes":{"hash":"adcccfdcafc8","tags":[{"fw":"tx","code":"117.115(b)(1)(B)","role":"assess"}]}}}</script>
+</body></html>

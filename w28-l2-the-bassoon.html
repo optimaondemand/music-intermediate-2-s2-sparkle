@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · The Bassoon</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.nt{display:inline-block;position:relative;width:36px;height:60px;vertical-align:middle}
+.nt::before{content:"";position:absolute;left:2px;bottom:4px;width:22px;height:16px;border-radius:50%;border:3px solid var(--navy);background:#fff;transform:rotate(-20deg)}
+.nt.q::before,.nt.e::before{background:var(--navy)}
+.nt.h::after,.nt.q::after,.nt.e::after{content:"";position:absolute;left:22px;bottom:14px;width:3px;height:42px;background:var(--navy)}
+.nt s{position:absolute;left:25px;top:2px;width:13px;height:20px;border-right:4px solid var(--navy);border-top-right-radius:100%;text-decoration:none}
+.nvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.nvs .card{padding:10px}
+.ladder{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.ladder button{width:92px;border:3px solid var(--line);border-radius:14px;background:#fff;padding:8px 4px;font:inherit;cursor:pointer;text-align:center}
+.ladder button b{display:block;font-size:24px;color:var(--purple)}
+.ladder button span{font-size:19px;font-weight:800;color:var(--navy)}
+.ladder button.on{border-color:var(--green);background:var(--green-l)}
+.staff{height:170px}
+.staff .note.ok{background:var(--green)}
+.staff .note.bad{background:#c0504d}
+.big{font-size:40px;font-weight:900;text-align:center;color:var(--purple);letter-spacing:6px}
+.cmp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.rub{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 18px;margin:10px 0}
+.rub li{margin:4px 0}
+.sortrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.sortrow .t{flex:1 1 240px;font-weight:700}
+.sortrow button{border:3px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;cursor:pointer}
+.sortrow button.right{border-color:var(--green);background:var(--green-l)}
+.sortrow button.wrong{border-color:#c0392b;background:#fdecea}
+.sortrow.done{border-color:var(--green)}
+.bubble{min-width:0;overflow-wrap:anywhere}
+</style></head>
+<body data-lesson="mi2s2-w28-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 2 · The Bassoon</a></h1><div class="meta">Week 28 · The Woodwind Forest · Lesson 2 of 3 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<section class="tab" data-title="Meet the Bassoon">
+  <h2>🌲 Meet the bassoon</h2>
+  <div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to describe the bassoon and say what kind of reed it uses.</li><li>I will be able to explain that the bassoon is the lowest woodwind.</li><li>I will be able to match a story character to the woodwind that plays it.</li></ul></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Now we go to the deepest part of the Woodwind Forest. The <b>bassoon</b> is the <b>lowest woodwind</b> of all. It is a long tube that folds back on itself, and it uses a <b>double reed</b>, two pieces of cane tied together, just like the oboe.</div></div>
+  <p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p>
+  <div class="act"><span class="num">2</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div>
+<figure class="museum"><img data-zoom="2.6" src="img/bassoon-met.jpg" alt="A tall brown wooden bassoon with gold bands and a curved gold tube at the top" style="max-height:520px"><figcaption>This bassoon is from a museum. Look at the shape of its tube.<span class="cr">A bassoon in C (French). The Metropolitan Museum of Art, public domain (CC0), via Wikimedia Commons.  <a href="https://commons.wikimedia.org/wiki/File:Bassoon_in_C_MET_DP302640.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
+<div class="act g"><span class="num">1</span><h3>Look closely</h3><p>Move the magnifying glass from the top to the bottom. What do you notice about the shape?</p><div class="choice" data-q="shape" data-label="Shape of the bassoon" data-ans="A very long tube bent back on itself" data-ok="Yes! The tube folds back so a very long instrument is easier to hold." data-no="Follow the brown tube with the magnifying glass. Does it go straight, or does it bend?"><button>A short straight tube</button><button>A very long tube bent back on itself</button><button>A round drum with a skin</button></div></div>
+<div class="card"><div class="word">The Bassoon</div><p>The lowest woodwind, with a <b>deep, reedy</b> sound. In <b>Peter and the Wolf</b>, the bassoon plays the grumbly old grandfather.</p><button class="btn" onclick="clip('bassoon-low',7)">▶ Hear the bassoon</button></div>
+<h3>Watch: the deep, reedy bassoon</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/1km9RJrB7Zk" title="The bassoon" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=1km9RJrB7Zk" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p><p class="credit">Peter and the Wolf by Sergei Prokofiev is in the public domain in many countries and is referenced by title.</p>
+<p>More to hear: <a href="https://www.youtube.com/watch?v=TLQpI6nULdg" target="_blank" rel="noopener">▶ More on the bassoon</a> (video belongs to its creator).</p>
+  <div class="next"><button class="btn">Continue to Match the Story →</button></div>
+</section>
+<section class="tab" data-title="Match the Story">
+  <h2>🎭 Match the story</h2>
+<div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>In Peter and the Wolf, each character has its own instrument. Match the character to the woodwind. Think about high or low, bright or deep.</div></div>
+<div class="act"><span class="num">3</span><h3>Who plays whom?</h3><div class="sortrow" data-a="Flute"><span class="t">&#128038; The little bird</span><button>Flute</button><button>Oboe</button><button>Clarinet</button><button>Bassoon</button></div><div class="sortrow" data-a="Oboe"><span class="t">&#129414; The duck</span><button>Flute</button><button>Oboe</button><button>Clarinet</button><button>Bassoon</button></div><div class="sortrow" data-a="Bassoon"><span class="t">&#128116; The grumbly old grandfather</span><button>Flute</button><button>Oboe</button><button>Clarinet</button><button>Bassoon</button></div><p><b>Matched right:</b> <span id="srt">0</span> / 3</p></div>
+<div class="act g"><span class="num">4</span><h3>Mystery woodwind</h3><p>Four woodwinds are hiding now. Get four right.</p><div class="cmp"><button class="btn" id="myPlay">▶ Play a mystery sound</button></div><div class="cmp" id="myBtns"><button class="btn ghost">Flute</button><button class="btn ghost">Oboe</button><button class="btn ghost">Clarinet</button><button class="btn ghost">Bassoon</button></div><div class="fb" id="myFb"></div><p><b>Correct answers:</b> <span id="myK">0</span> / 4</p></div>
+<div class="act g"><span class="num">5</span><p><b>Which woodwind is the lowest of all?</b></p><div class="choice" data-q="low" data-label="Lowest woodwind" data-ans="The bassoon" data-ok="Right! The bassoon is the lowest woodwind of all." data-no="Which one is the long tube that plays the deepest notes?"><button>The flute</button><button>The clarinet</button><button>The oboe</button><button>The bassoon</button></div><p><b>What kind of reed does the bassoon use?</b></p><div class="choice" data-q="reed" data-label="Bassoon reed" data-ans="A double reed" data-ok="Yes! Two pieces of cane, like the oboe." data-no="The bassoon uses two pieces of cane tied together."><button>A single reed</button><button>A double reed</button><button>No reed at all</button></div></div>
+<details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="It is a very long tube. Folding it back makes it short enough for a player to hold.">Why does the bassoon fold back?</button><button data-a="They both use a double reed. The oboe is high and thin. The bassoon is low and deep.">Is the bassoon like the oboe?</button><button data-a="A deep, reedy sound fits an old, grumbly man. That is why the composer chose it.">Why is the grandfather a bassoon?</button><button data-a="It means the bassoon plays the lowest notes of the woodwind family.">What does lowest woodwind mean?</button></div><div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Compare Two Reeds →</button></div>
+</section>
+<section class="tab" data-title="Compare Two Reeds">
+  <h2>⚖️ Clarinet and bassoon compared</h2>
+<div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Let's compare this week's two reed instruments: the clarinet and the bassoon. This is good practice for writing about them.</div></div>
+<div class="grid g2"><div class="card"><div class="word">Clarinet</div><p>Single reed<br>Smooth, wide range<br>The "licorice stick"</p></div><div class="card"><div class="word">Bassoon</div><p>Double reed<br>Deep and reedy<br>The lowest woodwind</p></div></div>
+<div class="act"><span class="num">6</span><h3>Write about them</h3><p>Write three to five sentences about the clarinet and the bassoon. Tell what kind of reed each one uses and how each one sounds. Use the words <b>clarinet</b>, <b>bassoon</b>, <b>single reed</b> and <b>double reed</b>.</p><textarea id="ans-para" data-save="para" data-label="Clarinet and bassoon paragraph" placeholder="The clarinet uses a single reed ... The bassoon uses ..."></textarea></div>
+<div class="act g4"><span class="num">7</span><h3>⭐ Grade 4 Challenge</h3><p>Why does a deep, reedy sound fit a grumbly old grandfather? Write two sentences. Then name a different character that a bassoon could play and tell why.</p><textarea id="ans-g4" data-save="g4" data-label="Grade 4 Challenge: why the bassoon fits" placeholder="A deep, reedy sound fits the grandfather because ... A bassoon could also play ..."></textarea><p class="credit">Peter and the Wolf by Sergei Prokofiev is in the public domain in many countries and is referenced by title.</p></div>
+  <div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+  <h2>📝 My bassoon notes</h2>
+<div class="act g"><span class="num">8</span><h3>My journal</h3><p>Words to add: bassoon, double reed, lowest woodwind. In one sentence, tell which woodwind is the lowest of all.</p><textarea id="ans-low" data-save="low" data-label="The lowest woodwind" placeholder="The lowest woodwind is the ..."></textarea><p>Which character does the bassoon play in Peter and the Wolf?</p><textarea id="ans-gf" data-save="gf" data-label="The bassoon character" placeholder="The bassoon plays the ..."></textarea></div>
+  <div class="act"><span class="num">9</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I looked closely at the bassoon.</label><label><input type="checkbox"> I matched the characters to their woodwinds.</label><label><input type="checkbox"> I named the mystery woodwinds.</label><label><input type="checkbox"> I wrote my paragraph and my answers.</label></div><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>You have met all four woodwinds now. Next you will learn how to measure the space between notes.</div></div>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser or come from short instrument recordings. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+
+const KP='mi2s-w28-l2:';
+const $=id=>document.getElementById(id);
+const sv=(k,v)=>localStorage.setItem(KP+k,JSON.stringify(v)), ld=(k,d)=>{try{const v=localStorage.getItem(KP+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+function tn(f,d=.4,v=.18,type='triangle'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+/* no-wrong-answer buttons: <div class="chips" data-ci="id">...<button data-m="reply"> */
+document.querySelectorAll('[data-ci]').forEach(b=>{const out=document.createElement('div');out.className='fb ok';b.after(out);b.querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>{out.textContent=x.dataset.m;sv('ci-'+b.dataset.ci,x.textContent.trim());}));});
+
+let ok=0;$('srt').textContent=0;
+document.querySelectorAll('.sortrow').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(r.classList.contains('done'))return;
+ if(b.textContent===r.dataset.a){b.classList.add('right');r.classList.add('done');ok++;sv('srt',Math.min(ok,3));$('srt').textContent=Math.min(ok,3);chime();}else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),900);}}));
+(function(){const C=[["flute-melody", "Flute"], ["oboe-tuning-a", "Oboe"], ["clarinet-melody", "Clarinet"], ["bassoon-low", "Bassoon"]],T=4;let cur=null,k=ld('mys',0);$('myK').textContent=k;const nxt=()=>{let i;do{i=Math.floor(Math.random()*C.length)}while(i===cur&&C.length>1);cur=i;};$('myPlay').onclick=()=>{if(cur===null)nxt();clip(C[cur][0],6);};document.querySelectorAll('#myBtns button').forEach(b=>b.onclick=()=>{if(cur===null){$('myFb').className='fb no';$('myFb').textContent='Press play first.';return;}if(b.textContent.trim()===C[cur][1]){k=Math.min(T,k+1);sv('mys',k);$('myK').textContent=k;$('myFb').className='fb ok';$('myFb').textContent='Yes! That was the '+C[cur][1].toLowerCase()+'.'+(k>=T?' You got '+T+'! 🎉':'');if(k>=T)chime();nxt();}else{$('myFb').className='fb no';$('myFb').textContent='Not that one. '+"Listen again. Is it high and bright, thin and reedy, smooth, or deep?";}});})();
+
+window.pdfExtra=()=>'<h3>Characters matched right</h3><p>'+ld('srt',0)+' of 3</p><h3>Mystery woodwinds right</h3><p>'+ld('mys',0)+' of 4</p>';
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w28-l2-the-bassoon", "title": "Lesson 2 · The Bassoon", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.115(b)(1)(B)","role":"assess"},{"fw":"ar","code":"RE.8","role":"practice"},{"fw":"fl","code":"MU.4.C.1.2","role":"practice"}],"blocks":{"meet-the-bassoon":{"hash":"a8ca07542839","tags":[{"fw":"tx","code":"117.115(b)(1)(B)","role":"teach"}]},"match-the-story":{"hash":"ed12f8fe8e5a","tags":[{"fw":"ar","code":"RE.8","role":"practice"}]},"who-plays-whom":{"hash":"920a34d9be21","tags":[{"fw":"tx","code":"117.115(b)(1)(B)","role":"assess"}]},"write-about-them":{"hash":"9eae56335079","tags":[{"fw":"fl","code":"MU.4.C.1.2","role":"practice"}]},"grade-4-challenge":{"hash":"615d09ee2310","tags":[{"fw":"ar","code":"RE.8","role":"practice"}]}}}</script>
+</body></html>

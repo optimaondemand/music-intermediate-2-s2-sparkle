@@ -1,0 +1,135 @@
+{
+ "violin-family": {
+  "source": "The Metropolitan Museum of Art (Open Access, public domain)",
+  "title": "Violin",
+  "maker": "August Martin Gemünder",
+  "date": "1893",
+  "place": "American",
+  "accession": "45.71.2",
+  "url": "https://www.metmuseum.org/art/collection/search/504402",
+  "size": [
+   733,
+   1000
+  ]
+ },
+ "viola-family": {
+  "source": "The Metropolitan Museum of Art (Open Access, public domain)",
+  "title": "Viola",
+  "maker": "August Martin Gemünder",
+  "date": "1893",
+  "place": "American",
+  "accession": "45.71.3",
+  "url": "https://www.metmuseum.org/art/collection/search/504403",
+  "size": [
+   730,
+   1000
+  ]
+ },
+ "cello-family": {
+  "source": "The Metropolitan Museum of Art (Open Access, public domain)",
+  "title": "Violoncello",
+  "maker": "August Martin Gemünder",
+  "date": "1893",
+  "place": "American",
+  "accession": "45.71.4",
+  "url": "https://www.metmuseum.org/art/collection/search/504404",
+  "size": [
+   747,
+   1000
+  ]
+ },
+ "bass-eberle": {
+  "source": "The Metropolitan Museum of Art (Open Access, public domain)",
+  "title": "Double Bass",
+  "maker": "Johann Ulrich Eberle",
+  "date": "1734",
+  "place": "Czech",
+  "accession": "1983.130",
+  "url": "https://www.metmuseum.org/art/collection/search/504228",
+  "size": [
+   721,
+   1000
+  ]
+ },
+ "violin-stradivari": {
+  "source": "The Metropolitan Museum of Art (Open Access, public domain)",
+  "title": "\"Antonius\" Violin",
+  "maker": "Antonio Stradivari",
+  "date": "1711",
+  "place": "Italian (Cremona)",
+  "accession": "34.86.1a",
+  "url": "https://www.metmuseum.org/art/collection/search/503008",
+  "size": [
+   856,
+   1000
+  ]
+ },
+ "violin-amati": {
+  "source": "The Metropolitan Museum of Art (Open Access, public domain)",
+  "title": "ex \"Kurtz\" Violin",
+  "maker": "Andrea Amati",
+  "date": "ca. 1560",
+  "place": "Italian (Cremona)",
+  "accession": "1999.26",
+  "url": "https://www.metmuseum.org/art/collection/search/503517",
+  "size": [
+   750,
+   1000
+  ]
+ },
+ "vivaldi-portrait": {
+  "source": "Wikimedia Commons",
+  "license": "Public domain",
+  "artist": "François Morellon de La Cave",
+  "date": "1725date QS:P571,+1725-00-00T00:00:00Z/9",
+  "page": "https://commons.wikimedia.org/wiki/File:Vivaldi_La_Cave.jpg",
+  "size": [
+   620,
+   760
+  ]
+ },
+ "venice-canaletto": {
+  "source": "Wikimedia Commons",
+  "license": "Public domain",
+  "artist": "Giovanni Antonio Canal",
+  "date": "1728/1732",
+  "page": "https://commons.wikimedia.org/wiki/File:Canaletto_-_The_Grand_Canal_near_the_Rialto_Bridge,_Venice_-_Google_Art_Project.jpg",
+  "size": [
+   1200,
+   808
+  ]
+ },
+ "four-seasons-title": {
+  "source": "Wikimedia Commons",
+  "license": "Public domain",
+  "artist": "Antonio Vivaldi",
+  "date": "1725date QS:P571,+1725-00-00T00:00:00Z/9",
+  "page": "https://commons.wikimedia.org/wiki/File:Cimento_dell%27_Armonia_e_dell%27_Inventione-v2-title_page.jpg",
+  "size": [
+   909,
+   1200
+  ]
+ },
+ "spring-sonnet": {
+  "source": "Wikimedia Commons",
+  "license": "CC0",
+  "artist": "Michel-Charles Le Cène",
+  "date": "1725",
+  "page": "https://commons.wikimedia.org/wiki/File:Soneto_di_La_primavera.png",
+  "size": [
+   729,
+   923
+  ]
+ },
+ "degas-orchestra": {
+  "source": "Wikimedia Commons",
+  "license": "Public domain",
+  "artist": "Edgar Degas",
+  "date": "circa 1870",
+  "page": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_The_Orchestra_at_the_Opera_-_Google_Art_Project.jpg",
+  "size": [
+   983,
+   1200
+  ]
+ }
+}

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · The Conductor and the Beat</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.tapbtn{display:block;margin:12px auto;width:230px;height:130px;border-radius:24px;font-size:28px;font-weight:900}
+.bars{display:flex;gap:6px;align-items:flex-end;justify-content:center;height:110px;margin:10px 0}
+.bars i{display:block;width:34px;background:var(--purple);border-radius:6px 6px 0 0;min-height:4px}
+.bars i.ok{background:var(--green)}
+.cmp{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cmp .btn{font-size:20px}
+</style></head>
+<body data-lesson="mi2s2-w22-l1">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 1 · The Conductor and the Beat</a></h1><div class="meta">Week 22 · The Conductor's Baton · Lesson 1 of 3 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Meet the Conductor">
+  <h2>🪄 Who keeps everyone together?</h2>
+  <div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to explain what a conductor does and what a baton is.</li><li>I will be able to tell the downbeat from the upbeat.</li><li>I will be able to keep a steady beat by tapping.</li></ul></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Picture an orchestra with <b>one hundred players</b>. How do they all start at the same moment and stay together? One person stands in front, faces the players, and moves their hands. That person is the <b>conductor</b>! This week you become the leader.</div></div>
+  <p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p>
+  <div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div>
+  <div class="pair"><figure class="museum"><img data-zoom="2" src="img/nikisch.jpg" alt="Black cutout picture of a conductor with one arm raised, holding a thin stick" style="max-height:420px"><figcaption>A conductor named Arthur Nikisch, shown as a paper cutout picture about a hundred years ago. Find the thin stick in his hand.<span class="cr">Hans Schliessmann, Arthur Nikisch, silhouette, early 1900s. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Arthur_Nikisch_by_Hans_Schliessmann-15.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><figure class="museum"><img data-zoom="2.6" src="img/mahler8.jpg" alt="Old black and white photo of a huge orchestra and choir on a stage, with the conductor standing in the middle on a box"><figcaption>A huge orchestra and choir in 1916. Look for the one person standing in the middle at the front.<span class="cr">Philadelphia Orchestra at the American premiere of Mahler's 8th Symphony, 1916. Public domain, via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Philadelphia_Orchestra_at_American_premiere_of_Mahler%27s_8th_Symphony_(1916).jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure></div>
+  <div class="grid g4"><div class="card"><div style="font-size:44px">🎤</div><div class="word">Conductor</div><p>The leader who keeps the beat for the whole group.</p></div><div class="card"><div style="font-size:44px">🪄</div><div class="word">Baton</div><p>The thin stick a conductor can hold to show the beat.</p></div><div class="card"><div style="font-size:44px">⬇️</div><div class="word">Downbeat</div><p>Beat 1, the strongest beat. It always goes down.</p></div><div class="card"><div style="font-size:44px">⬆️</div><div class="word">Upbeat</div><p>The last beat of the measure. The hand rises back up.</p></div></div>
+  <div class="act g"><span class="num">2</span><h3>Be a picture detective</h3><p>Use the magnifying glass on the big orchestra photo. Then answer.</p><p><b>1.</b> What is the conductor standing on?</p><div class="choice" data-q="stand" data-label="What the conductor stands on" data-ans="A raised box" data-ok="Yes! A raised box lets every player see the conductor." data-no="Zoom in on the middle of the photo. Look at the bottom of the conductor."><button>A chair</button><button>A raised box</button><button>A piano</button></div><p><b>2.</b> What does a conductor do?</p><div class="choice" data-q="does" data-label="What a conductor does" data-ans="Leads the group and keeps everyone on a steady beat" data-ok="Yes! A conductor leads the group and keeps everyone on a steady beat." data-no="Not quite. A conductor leads the group and keeps the beat."><button>Plays the loudest instrument in the group</button><button>Leads the group and keeps everyone on a steady beat</button><button>Writes the words to the song</button><button>Tunes all the instruments before the concert</button></div><p><b>3.</b> The thin stick that some conductors hold to make the beat easy to see is called a...</p><div class="choice" data-q="baton" data-label="What a baton is" data-ans="baton" data-ok="Right! That thin stick is called a baton." data-no="Look at the cutout picture. What is in his hand?"><button>bow</button><button>reed</button><button>baton</button><button>drumstick</button></div></div>
+  <h3>Watch: Keeping the beat in music</h3>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/oTFO4sLZwII" title="Keeping the beat in music" allowfullscreen></iframe></div>
+  <p class="credit"><a href="https://www.youtube.com/watch?v=oTFO4sLZwII" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+  <details class="ask"><summary>💬 Ask Ms. Melody</summary>
+    <div class="qs"><button data-a="No. Many conductors use only their hands. A baton is a thin stick that makes the beat easier to see from far away.">Does a conductor have to use a baton?</button><button data-a="The players need to see the conductor. The conductor shows when to start, how fast to go, and when to stop.">Why does the conductor face the players?</button><button data-a="The beat is the steady pulse in music, like a ticking clock or your foot tapping along.">What is a beat?</button></div>
+    <div class="ans"></div></details>
+  <div class="next"><button class="btn">Continue to Feel the Beat →</button></div>
+</section>
+<section class="tab" data-title="Feel the Beat">
+  <h2>⏱️ Feel the steady beat</h2>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>The <b>beat</b> is the steady pulse in music, like a ticking clock. A conductor must keep it <b>even</b>: not rushing, not dragging. Listen first. Then it is your turn!</div></div>
+  <div class="act"><span class="num">3</span><h3>Which clock is steady?</h3><p>Each clock ticks 8 times. One is steady. One is wobbly.</p><div class="cmp"><button class="btn green" id="clk1">▶ Clock 1</button><button class="btn green" id="clk2">▶ Clock 2</button></div><div class="choice" data-q="steady" data-label="Steady clock" data-ans="Clock 2" data-ok="Yes! Clock 2 ticks at an even speed. Clock 1 speeds up and slows down." data-no="Play both again and tap your foot. Which one lets your foot stay even?"><button>Clock 1</button><button>Clock 2</button><button>They are the same</button></div></div>
+  <div class="act"><span class="num">4</span><h3>Your turn: tap 8 steady beats</h3><p>Tap the big button 8 times. Keep the same space between taps, like a ticking clock. You can also press the space bar. Each bar below is the space between two taps. Bars of the same height mean a steady beat.</p><button class="btn tapbtn" id="tap">👆 TAP</button><div class="bars" id="bars"></div><div class="fb" id="tapfb"></div><div style="text-align:center"><button class="btn ghost" id="tapreset">↺ Try again</button></div></div>
+  <div class="act g"><span class="num">5</span><h3>Check what you know</h3><p>Every conducting pattern starts and ends in a special way. Pick the best answer for each one.</p><p><b>1.</b> The downbeat is beat 1 of the measure. Which way does the downbeat always go?</p><div class="choice" data-q="down" data-label="Direction of the downbeat" data-ans="Down" data-ok="Yes! The downbeat is beat 1, and it always goes down." data-no="Not quite. The word says it: down-beat."><button>Down</button><button>Up</button><button>To the left</button><button>In a circle</button></div><p><b>2.</b> The last beat of a measure, when the hand rises back up to get ready for the next beat 1, is called the...</p><div class="choice" data-q="up" data-label="Name of the last beat" data-ans="upbeat" data-ok="Right! The last beat that lifts back up is the upbeat." data-no="Try again. The rising last beat is the upbeat."><button>downbeat</button><button>baton</button><button>upbeat</button><button>rest</button></div><p><b>3.</b> What do equal bars in your tapping test mean?</p><div class="choice" data-q="bars" data-label="What equal bars mean" data-ans="A steady beat" data-ok="Yes! Equal spaces make a steady beat." data-no="If every space is the same size, what kind of beat is it?"><button>A wobbly beat</button><button>A steady beat</button><button>No beat</button></div></div>
+  <div class="act g4"><span class="num">6</span><h3>⭐ Grade 4 Challenge</h3><p>Use the TAP button above two more times. First tap 8 <b>slow</b> beats and keep them even. Then tap 8 <b>faster</b> beats and keep those even too. Write what you noticed.</p><textarea id="ans-g4tap" data-save="g4tap" data-label="Grade 4 Challenge: slow and fast taps" placeholder="The slow taps were ... The fast taps were ... It was harder to stay steady when ... because ..."></textarea></div>
+  <h3>Watch: Marking the beat in different styles</h3>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/EoSZ1yhxgqA" title="Marking the beat in different styles" allowfullscreen></iframe></div>
+  <p class="credit"><a href="https://www.youtube.com/watch?v=EoSZ1yhxgqA" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+  <div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+  <h2>📝 My notes</h2>
+  <div class="act g"><span class="num">7</span><h3>What does a conductor do? What is a baton? Write 3 to 5 sentences. Use the words conductor, baton and steady beat.</h3><textarea id="ans-does" data-save="does" data-label="What a conductor does" placeholder="A conductor ... A baton is ... A steady beat is ..."></textarea><h3>What are the downbeat and the upbeat? Which way does each one move?</h3><textarea id="ans-beats" data-save="beats" data-label="Downbeat and upbeat" placeholder="The downbeat is ... The upbeat is ..."></textarea></div>
+  <div class="act"><span class="num">8</span><h3>Before you turn in</h3>
+    <div class="checklist"><label><input type="checkbox"> I found the conductor in the photo.</label><label><input type="checkbox"> I listened to both clocks.</label><label><input type="checkbox"> I tapped 8 steady beats.</label><label><input type="checkbox"> I tried the slow and fast taps.</label><label><input type="checkbox"> I wrote my answers.</label></div>
+    <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
+    <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
+  </div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>You can already tell a steady beat from a wobbly one, and you know where the downbeat goes. Next you will learn how a conductor's hand draws the beat in the air.</div></div>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+
+window.markDone=window.markDone||function(){};
+function tn(f,d=.4,v=.18,type='triangle'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const $=id=>document.getElementById(id);
+const sv=(k,v)=>localStorage.setItem(LID+':'+k,JSON.stringify(v)), ld=(k,d)=>{try{const v=localStorage.getItem(LID+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const PATS={2:[[210,235],[210,70]],3:[[210,235],[340,165],[210,70]],4:[[210,235],[90,170],[340,170],[210,70]]};
+function drawPat(cx,n,pos,showNums=true){cx.clearRect(0,0,420,300);const p=PATS[n];cx.strokeStyle='#d9d2e8';cx.lineWidth=8;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();cx.moveTo(p[p.length-1][0],p[p.length-1][1]);p.forEach(q=>cx.lineTo(q[0],q[1]));cx.stroke();
+ if(showNums)p.forEach((q,i)=>{cx.fillStyle='#6b4e9e';cx.font='bold 22px Segoe UI';cx.fillText(i+1,q[0]+14,q[1]+8);});
+ if(pos){cx.fillStyle='#c9a227';cx.beginPath();cx.arc(pos[0],pos[1],16,0,7);cx.fill();}}
+/* the gold dot sits on beat b at the moment of the beat, then travels to the next point */
+function conduct(o){const cx=o.cv.getContext('2d');let raf=null,last=-1,dead=false;const t0=performance.now();
+ function stop(){dead=true;cancelAnimationFrame(raf);}
+ const f=now=>{if(dead)return;const e=(now-t0)/o.beat-(o.countIn||0);
+  if(e<0){const b=Math.floor(e+(o.countIn||0));if(b!==last){last=b;click(b===0);o.onCount&&o.onCount(b);}drawPat(cx,o.n,null);raf=requestAnimationFrame(f);return;}
+  const bi=Math.floor(e);if(bi>=o.total){stop();drawPat(cx,o.n,null);o.done&&o.done();return;}
+  const b=bi%o.n,fr=e-bi,p=PATS[o.n],a=p[b],z=p[(b+1)%o.n],ease=fr*fr*(3-2*fr);
+  drawPat(cx,o.n,[a[0]+(z[0]-a[0])*ease,a[1]+(z[1]-a[1])*ease-Math.sin(fr*Math.PI)*14]);
+  if(bi!==last){last=bi;click(b===0);o.onBeat&&o.onBeat(bi,b);}
+  raf=requestAnimationFrame(f);};
+ raf=requestAnimationFrame(f);return stop;}
+
+
+function ticks(times){times.forEach((ms,i)=>setTimeout(()=>click(i%4===0),ms));}
+$('clk1').onclick=()=>ticks([0,600,1050,1800,2250,3100,3500,4400]);
+$('clk2').onclick=()=>ticks([0,600,1200,1800,2400,3000,3600,4200]);
+let tt=[];const bars=$('bars'),tfb=$('tapfb');
+function tapped(){const now=performance.now();if(tt.length&&now-tt[tt.length-1]>2500)tt=[];tt.push(now);click(tt.length===1);
+ if(tt.length>=2){const iv=tt.slice(1).map((x,i)=>x-tt[i]);bars.innerHTML=iv.map(v=>'<i style="height:'+Math.min(105,v/8)+'px"></i>').join('');
+  if(tt.length>=8){const m=iv.reduce((a,b)=>a+b)/iv.length,dev=Math.max(...iv.map(v=>Math.abs(v-m)/m));const ok=dev<.2;
+   [...bars.children].forEach(b=>b.classList.toggle('ok',ok));tfb.className='fb '+(ok?'ok':'no');
+   const bpm=Math.round(60000/m);
+   tfb.textContent=ok?'Steady! Your taps were about '+bpm+' beats a minute. 🏆':'A little wobbly. Look for bars that are taller or shorter. Press try again and aim for equal bars.';
+   const runs=ld('runs',[]);runs.push((ok?'steady':'wobbly')+', about '+bpm+' beats a minute');sv('runs',runs.slice(-4));if(ok)chime();tt=[];}}
+ else{bars.innerHTML='';tfb.className='fb';tfb.textContent='Keep tapping...';}}
+$('tap').onclick=tapped;
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&document.querySelector('section.tab.on')===$('tap').closest('section')&&!/TEXTAREA|INPUT/.test(document.activeElement.tagName)){e.preventDefault();tapped();}});
+$('tapreset').onclick=()=>{tt=[];bars.innerHTML='';tfb.className='fb';tfb.textContent='';};
+window.pdfExtra=()=>'<h3>My tapping tests</h3><p>'+(ld('runs',[]).map(esc).join('<br>')||'(not tried)')+'</p>';
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w22-l1-the-conductor-and-the-beat", "title": "Lesson 1 · The Conductor and the Beat", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.4.C.2.1","role":"assess"}],"blocks":{"your-name":{"hash":"f4d02f4bc51a","tags":[{"fw":"fl","code":"MU.4.C.2.1","role":"teach"}]},"check-what-you-know":{"hash":"d27883121381","tags":[{"fw":"fl","code":"MU.4.C.2.1","role":"assess"}]},"what-are-the-downbeat-and-the-upbeat-whi":{"hash":"ed24ebb3710f","tags":[{"fw":"fl","code":"MU.4.C.2.1","role":"assess"}]}}}</script>
+</body></html>

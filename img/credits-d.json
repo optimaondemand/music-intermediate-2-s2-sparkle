@@ -1,0 +1,46 @@
+{
+ "trumpet": {
+  "source": "The Metropolitan Museum of Art (Open Access, CC0) via Wikimedia Commons",
+  "title": "Valve Trumpet in B-flat",
+  "maker_date": "made 1862 to 1865",
+  "url": "https://commons.wikimedia.org/wiki/File:Valve_Trumpet_in_B-flat_MET_DP-12679-159.jpg",
+  "size": [
+   1400,
+   741
+  ],
+  "license": "CC0"
+ },
+ "horn": {
+  "source": "The Metropolitan Museum of Art (Open Access, CC0) via Wikimedia Commons",
+  "title": "French Horn",
+  "maker_date": "made around 1890",
+  "url": "https://commons.wikimedia.org/wiki/File:French_Horn_MET_DP-12679-061.jpg",
+  "size": [
+   1100,
+   1245
+  ],
+  "license": "CC0"
+ },
+ "trombone": {
+  "source": "The Metropolitan Museum of Art (Open Access, CC0) via Wikimedia Commons",
+  "title": "Trombone",
+  "maker_date": "made in the middle 1800s",
+  "url": "https://commons.wikimedia.org/wiki/File:Trombone_MET_DP-12679-119.jpg",
+  "size": [
+   1500,
+   711
+  ],
+  "license": "CC0"
+ },
+ "tuba": {
+  "source": "The Metropolitan Museum of Art (Open Access, CC0) via Wikimedia Commons",
+  "title": "Tuba",
+  "maker_date": "made around 1850",
+  "url": "https://commons.wikimedia.org/wiki/File:Tuba_MET_DP340077.jpg",
+  "size": [
+   1100,
+   1558
+  ],
+  "license": "CC0"
+ }
+}

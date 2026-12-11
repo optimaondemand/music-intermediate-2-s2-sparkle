@@ -1,0 +1,30 @@
+{
+ "flute-met": {
+  "source": "The Metropolitan Museum of Art (Open Access, CC0) via Wikimedia Commons",
+  "description": "American; Flute; Aerophone-Blow Hole-side-blown flute (transverse)",
+  "license": "CC0",
+  "commons": "https://commons.wikimedia.org/wiki/File:Flute_MET_209455.jpg",
+  "file": "Flute MET 209455.jpg"
+ },
+ "oboe-met": {
+  "source": "The Metropolitan Museum of Art (Open Access, CC0) via Wikimedia Commons",
+  "description": "American; Oboe; Aerophone-Reed Vibrated-double reed",
+  "license": "CC0",
+  "commons": "https://commons.wikimedia.org/wiki/File:Oboe_MET_206955.jpg",
+  "file": "Oboe MET 206955.jpg"
+ },
+ "clarinet-met": {
+  "source": "The Metropolitan Museum of Art (Open Access, CC0) via Wikimedia Commons",
+  "description": "Belgian; Clarinet in B-flat; Aerophone-Reed Vibrated-single reed cylindrical",
+  "license": "CC0",
+  "commons": "https://commons.wikimedia.org/wiki/File:Clarinet_in_B-flat_MET_DP302568.jpg",
+  "file": "Clarinet in B-flat MET DP302568.jpg"
+ },
+ "bassoon-met": {
+  "source": "The Metropolitan Museum of Art (Open Access, CC0) via Wikimedia Commons",
+  "description": "French; Bassoon in C; Aerophone-Reed Vibrated-double reed",
+  "license": "CC0",
+  "commons": "https://commons.wikimedia.org/wiki/File:Bassoon_in_C_MET_DP302640.jpg",
+  "file": "Bassoon in C MET DP302640.jpg"
+ }
+}

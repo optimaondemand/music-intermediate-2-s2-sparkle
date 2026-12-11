@@ -1,0 +1,515 @@
+{
+ "module": "Music Intermediate 2 - Spring",
+ "lessons": [
+  {
+   "page": "w19-l1-staff-clef-and-middle-c.html",
+   "week": 19,
+   "lesson": 1,
+   "title": "Lesson 1 · Staff, Clef and Middle C",
+   "activities": [
+    {
+     "name": "The Staff",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "antiphonary-leaf.jpg",
+       "label": "A page from a music book made in Germany about 600 years ago",
+       "credit": "Manuscript Leaf, from an Antiphonary, German, second quarter of the 15th century. The Metropolitan Museum of Art, public domain (Open Access), accession 28.225.13."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 19/Lesson 1",
+   "heading": "Week 19 · Lesson 1"
+  },
+  {
+   "page": "w20-l1-fruit-word-rhythm-tricks.html",
+   "week": 20,
+   "lesson": 1,
+   "title": "Lesson 1 · Fruit-Word Rhythm Tricks",
+   "activities": [
+    {
+     "name": "Fruit Stand",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Fruit Stand"
+      }
+     ]
+    }
+   ],
+   "folder": "Week 20/Lesson 1",
+   "heading": "Week 20 · Lesson 1"
+  },
+  {
+   "page": "w21-l1-kpop-around-the-world.html",
+   "week": 21,
+   "lesson": 1,
+   "title": "Lesson 1 · K-Pop Around the World",
+   "activities": [
+    {
+     "name": "See and Hear",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "changgo.jpg",
+       "label": "A changgo, a Korean drum made in the 1800s",
+       "credit": "Changgo, Korean, 19th century. The Metropolitan Museum of Art, public domain (Open Access), accession 89.4.141."
+      },
+      {
+       "type": "picture",
+       "img": "geomungo.jpg",
+       "label": "A geomungo",
+       "credit": "Geomungo, Korean, late 19th century. The Metropolitan Museum of Art, public domain (Open Access), accession 89.4.143."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 21/Lesson 1",
+   "heading": "Week 21 · Lesson 1"
+  },
+  {
+   "page": "w22-l1-the-conductor-and-the-beat.html",
+   "week": 22,
+   "lesson": 1,
+   "title": "Lesson 1 · The Conductor and the Beat",
+   "activities": [
+    {
+     "name": "Meet the Conductor",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "nikisch.jpg",
+       "label": "A conductor named Arthur Nikisch",
+       "credit": "Hans Schliessmann, Arthur Nikisch, silhouette, early 1900s. Public domain, via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "mahler8.jpg",
+       "label": "A huge orchestra and choir in 1916",
+       "credit": "Philadelphia Orchestra at the American premiere of Mahler's 8th Symphony, 1916. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 22/Lesson 1",
+   "heading": "Week 22 · Lesson 1"
+  },
+  {
+   "page": "w23-l2-marking-the-beating-patterns.html",
+   "week": 23,
+   "lesson": 2,
+   "title": "Lesson 2 · Marking the Beating Patterns",
+   "activities": [
+    {
+     "name": "Mirror the Conductor",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Mirror the Conductor"
+      }
+     ]
+    }
+   ],
+   "folder": "Week 23/Lesson 2",
+   "heading": "Week 23 · Lesson 2"
+  },
+  {
+   "page": "w24-l1-meet-the-string-family.html",
+   "week": 24,
+   "lesson": 1,
+   "title": "Lesson 1 · Meet the String Family",
+   "activities": [
+    {
+     "name": "Meet the Family",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "degas-orchestra.jpg",
+       "label": "Musicians playing at the opera in Paris",
+       "credit": "Edgar Degas, The Orchestra at the Opera, about 1870. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 24/Lesson 1",
+   "heading": "Week 24 · Lesson 1"
+  },
+  {
+   "page": "w24-l2-vivaldi-and-your-strings-video.html",
+   "week": 24,
+   "lesson": 2,
+   "title": "Lesson 2 · Vivaldi and Your Strings Video",
+   "activities": [
+    {
+     "name": "Vivaldi's Venice",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "venice-canaletto.jpg",
+       "label": "Venice in Vivaldi's time",
+       "credit": "Canaletto, The Grand Canal near the Rialto Bridge, Venice, 1728 to 1732. Public domain, via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "vivaldi-portrait.jpg",
+       "label": "Antonio Vivaldi, in a picture made in 1725",
+       "credit": "François Morellon de La Cave, portrait of Vivaldi, 1725. Public domain, via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "four-seasons-title.jpg",
+       "label": "A page from Vivaldi's music collection",
+       "credit": "Title page of Book 2, Il cimento dell'armonia e dell'inventione, 1725. Public domain, via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "spring-sonnet.jpg",
+       "label": "Vivaldi printed a poem about spring in the book",
+       "credit": "Spring sonnet, first edition, 1725. CC0, via Wikimedia Commons."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 24/Lesson 2",
+   "heading": "Week 24 · Lesson 2"
+  },
+  {
+   "page": "w25-l1-violin-and-viola.html",
+   "week": 25,
+   "lesson": 1,
+   "title": "Lesson 1 · Violin and Viola: The High Strings",
+   "activities": [
+    {
+     "name": "Sit in the Section",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "violin-amati.jpg",
+       "label": "Made by Andrea Amati in Cremona",
+       "credit": "Andrea Amati, violin, about 1560. The Metropolitan Museum of Art, public domain."
+      },
+      {
+       "type": "picture",
+       "img": "violin-stradivari.jpg",
+       "label": "Made by Antonio Stradivari in Cremona",
+       "credit": "Antonio Stradivari, \"Antonius\" violin, 1711. The Metropolitan Museum of Art, public domain."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 25/Lesson 1",
+   "heading": "Week 25 · Lesson 1"
+  },
+  {
+   "page": "w26-l1-cello-and-double-bass.html",
+   "week": 26,
+   "lesson": 1,
+   "title": "Lesson 1 · Cello and Double Bass: The Low Strings",
+   "activities": [
+    {
+     "name": "Stand Beside Them",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "cello-family.jpg",
+       "label": "A real cello",
+       "credit": "Cello by August Martin Gemünder, 1893."
+      },
+      {
+       "type": "picture",
+       "img": "bass-eberle.jpg",
+       "label": "A real double bass",
+       "credit": "Double bass by Johann Ulrich Eberle, 1734. The Metropolitan Museum of Art, public domain."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 26/Lesson 1",
+   "heading": "Week 26 · Lesson 1"
+  },
+  {
+   "page": "w27-l1-the-flute-and-the-oboe.html",
+   "week": 27,
+   "lesson": 1,
+   "title": "Lesson 1 · The Flute and the Oboe",
+   "activities": [
+    {
+     "name": "Meet the Woodwinds",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "flute-met.jpg",
+       "label": "This flute is from a museum",
+       "credit": "A flute (American). The Metropolitan Museum of Art, public domain (CC0), via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "oboe-met.jpg",
+       "label": "This oboe is from a museum",
+       "credit": "An oboe (American). The Metropolitan Museum of Art, public domain (CC0), via Wikimedia Commons."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 27/Lesson 1",
+   "heading": "Week 27 · Lesson 1"
+  },
+  {
+   "page": "w28-l1-the-clarinet.html",
+   "week": 28,
+   "lesson": 1,
+   "title": "Lesson 1 · The Clarinet",
+   "activities": [
+    {
+     "name": "Meet the Clarinet",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "clarinet-met.jpg",
+       "label": "This clarinet is from a museum",
+       "credit": "A clarinet in B-flat (Belgian). The Metropolitan Museum of Art, public domain (CC0), via Wikimedia Commons."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 28/Lesson 1",
+   "heading": "Week 28 · Lesson 1"
+  },
+  {
+   "page": "w28-l2-the-bassoon.html",
+   "week": 28,
+   "lesson": 2,
+   "title": "Lesson 2 · The Bassoon",
+   "activities": [
+    {
+     "name": "Meet the Bassoon",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "bassoon-met.jpg",
+       "label": "This bassoon is from a museum",
+       "credit": "A bassoon in C (French). The Metropolitan Museum of Art, public domain (CC0), via Wikimedia Commons."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 28/Lesson 2",
+   "heading": "Week 28 · Lesson 2"
+  },
+  {
+   "page": "w29-l1-the-trumpet.html",
+   "week": 29,
+   "lesson": 1,
+   "title": "Lesson 1 · The Trumpet: Buzz, Press and Play",
+   "activities": [
+    {
+     "name": "The Trumpet",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "trumpet-met.jpg",
+       "label": "This trumpet is from the 1860s",
+       "credit": "Valve Trumpet in B-flat, made 1862 to 1865. The Metropolitan Museum of Art, public domain."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 29/Lesson 1",
+   "heading": "Week 29 · Lesson 1"
+  },
+  {
+   "page": "w30-l1-the-french-horn.html",
+   "week": 30,
+   "lesson": 1,
+   "title": "Lesson 1 · The French Horn",
+   "activities": [
+    {
+     "name": "Inside the Horn",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "horn-met.jpg",
+       "label": "A real French horn",
+       "credit": "French Horn, made around 1890. The Metropolitan Museum of Art, public domain."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 30/Lesson 1",
+   "heading": "Week 30 · Lesson 1"
+  },
+  {
+   "page": "w31-l1-the-trombone.html",
+   "week": 31,
+   "lesson": 1,
+   "title": "Lesson 1 · The Trombone: The Slide Instrument",
+   "activities": [
+    {
+     "name": "Slide, No Valves",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "trombone-met.jpg",
+       "label": "Find the long slide",
+       "credit": "Trombone, made in the middle 1800s. The Metropolitan Museum of Art, public domain."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 31/Lesson 1",
+   "heading": "Week 31 · Lesson 1"
+  },
+  {
+   "page": "w32-l1-the-tuba.html",
+   "week": 32,
+   "lesson": 1,
+   "title": "Lesson 1 · The Tuba: The Brass Foundation",
+   "activities": [
+    {
+     "name": "The Big One",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "tuba-met.jpg",
+       "label": "Find the wide bell and the coiled tubing",
+       "credit": "Tuba, made around 1850. The Metropolitan Museum of Art, public domain."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 32/Lesson 1",
+   "heading": "Week 32 · Lesson 1"
+  },
+  {
+   "page": "w33-l1-pitched-and-unpitched-percussion.html",
+   "week": 33,
+   "lesson": 1,
+   "title": "Lesson 1 · Pitched and Unpitched Percussion",
+   "activities": [
+    {
+     "name": "Workshop Walk",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "timpani-tuning.jpg",
+       "label": "Timpani on a concert stage",
+       "credit": "Timpani, photo by Andreas Praefcke. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 33/Lesson 1",
+   "heading": "Week 33 · Lesson 1"
+  },
+  {
+   "page": "w34-l1-rhythm-review.html",
+   "week": 34,
+   "lesson": 1,
+   "title": "Lesson 1 · Rhythm Review",
+   "activities": [
+    {
+     "name": "On the Stage",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "degas-orchestra.jpg",
+       "label": "An orchestra keeping the beat together",
+       "credit": "Edgar Degas, The Orchestra at the Opera, about 1870. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 34/Lesson 1",
+   "heading": "Week 34 · Lesson 1"
+  },
+  {
+   "page": "w34-l2-notation-review.html",
+   "week": 34,
+   "lesson": 2,
+   "title": "Lesson 2 · Notation Review",
+   "activities": [
+    {
+     "name": "Look and Ledger",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "bach-violin-autograph.jpg",
+       "label": "A page of music written by J. S. Bach in 1720",
+       "credit": "J. S. Bach, handwritten page, 1720. Public domain, via Wikimedia Commons."
+      },
+      {
+       "type": "picture",
+       "img": "antiphonary-leaf.jpg",
+       "label": "A singing book page made in Germany in the 1400s",
+       "credit": "Manuscript Leaf, from an Antiphonary, German, 15th century. The Metropolitan Museum of Art, Open Access, public domain."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 34/Lesson 2",
+   "heading": "Week 34 · Lesson 2"
+  },
+  {
+   "page": "w35-l2-composers-review.html",
+   "week": 35,
+   "lesson": 2,
+   "title": "Lesson 2 · Composers and Form Review",
+   "activities": [
+    {
+     "name": "Hall of Musicians",
+     "cards": [
+      {
+       "type": "sign",
+       "label": "Hall of Musicians"
+      }
+     ]
+    }
+   ],
+   "folder": "Week 35/Lesson 2",
+   "heading": "Week 35 · Lesson 2"
+  },
+  {
+   "page": "w36-l1-instrument-families-review.html",
+   "week": 36,
+   "lesson": 1,
+   "title": "Lesson 1 · Instrument Families Review",
+   "activities": [
+    {
+     "name": "Inside the Orchestra",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "mahler8.jpg",
+       "label": "A huge orchestra and choir in 1916",
+       "credit": "Philadelphia Orchestra at the American premiere of Mahler's 8th Symphony, 1916. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 36/Lesson 1",
+   "heading": "Week 36 · Lesson 1"
+  },
+  {
+   "page": "w37-l1-final-review.html",
+   "week": 37,
+   "lesson": 1,
+   "title": "Lesson 1 · Final Review",
+   "activities": [
+    {
+     "name": "Finale Stage",
+     "cards": [
+      {
+       "type": "picture",
+       "img": "mahler8.jpg",
+       "label": "A huge orchestra and choir in 1916",
+       "credit": "Philadelphia Orchestra at the American premiere of Mahler's 8th Symphony, 1916. Public domain, via Wikimedia Commons."
+      }
+     ]
+    }
+   ],
+   "folder": "Week 37/Lesson 1",
+   "heading": "Week 37 · Lesson 1"
+  }
+ ]
+}

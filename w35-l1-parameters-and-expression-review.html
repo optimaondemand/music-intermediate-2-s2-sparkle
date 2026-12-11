@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Parameters and Expression Review</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stf{position:relative;height:150px;background:#fff;border:2px solid var(--line);border-radius:16px;margin:10px auto;max-width:100%;overflow:hidden}
+.stf .ln{position:absolute;left:12px;right:12px;height:2px;background:var(--navy)}
+.stf .clef{position:absolute;left:14px;top:20px;font-size:84px;line-height:1;color:var(--navy);font-family:"Segoe UI Symbol","Noto Music","Apple Symbols",serif}
+.stf .nt{position:absolute;width:24px;height:16px;border-radius:50%;background:var(--navy);transform:rotate(-15deg)}
+.stf .nt.hl{background:var(--purple)}
+.stf .stem{position:absolute;width:2px;height:44px;background:var(--navy)}
+.stf .lg{position:absolute;height:2px;width:40px;background:var(--navy)}
+.stf .ac{position:absolute;font-size:28px;line-height:1;color:var(--navy);font-weight:700}
+.stf .row{position:absolute;left:80px;right:0;height:16px;cursor:pointer}
+.stf .row:hover{background:rgba(107,78,158,.18)}
+.stf .row.pick{background:rgba(201,162,39,.35)}
+.piano{position:relative;display:flex;width:max-content;margin:12px auto;max-width:100%}
+.piano .wk{width:62px;height:190px;border:2px solid var(--navy);border-radius:0 0 10px 10px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:800;color:var(--navy);cursor:pointer;font-size:16px}
+.piano .wk.on{background:var(--purple-l);border-color:var(--purple)}
+.piano .wk.glow{background:#f6e7b0}
+.piano .bk{position:absolute;top:0;width:38px;height:116px;background:var(--navy);border-radius:0 0 8px 8px;cursor:pointer;border:0}
+.piano .bk.on{background:var(--purple)}
+@media (max-width:600px){.piano{zoom:.6}.stf{zoom:.52;max-width:none}}
+.sorter .pool{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;min-height:48px}
+.sorter .it{border:3px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.sorter .it.sel{border-color:var(--gold);box-shadow:0 0 0 4px #f6e7b0}
+.sorter .it.done{border-color:var(--green);background:var(--green-l);cursor:default}
+.sorter .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sorter .bin{border:3px dashed var(--line);border-radius:16px;padding:10px;min-height:120px;background:#fff;cursor:pointer}
+.sorter .bin h4{margin:0 0 6px;color:var(--navy);font-size:19px}
+.sorter .bin .drop{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bin:hover{border-color:var(--purple)}
+.stepgrid{display:grid;gap:6px;margin:8px 0}
+.stepgrid .r{display:flex;gap:6px;align-items:center}
+.stepgrid .lab{width:110px;font-weight:800;color:var(--navy);font-size:16px}
+.stepgrid .st{width:44px;height:44px;border:3px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:16px}
+.stepgrid .st.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.stepgrid .st.now{box-shadow:0 0 0 4px var(--green)}
+.stepgrid .st.q{margin-left:10px}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.blk{border:3px solid var(--purple);background:var(--purple-l);border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;font-weight:800;color:var(--navy);cursor:pointer}
+.bar4{display:flex;gap:4px;height:64px;border:3px solid var(--navy);border-radius:12px;padding:4px;background:#fff;margin:8px 0}
+.bar4 .seg{height:100%;border-radius:8px;background:var(--gold);color:#2a1d05;font-weight:800;display:grid;place-items:center;font-size:15px;text-align:center;overflow:hidden}
+.bar4 .seg.rest{background:#d9d3e6;color:var(--navy)}
+.beatrow{display:flex;gap:6px;margin:6px 0}
+.beatrow i{flex:1;text-align:center;font-style:normal;font-weight:800;color:var(--navy);font-size:16px;border-bottom:3px solid var(--line)}
+.room{position:relative;border-radius:22px;padding:18px;background:radial-gradient(ellipse at 50% 120%,#5a3a1a 0 28%,#1a1410 62%,#0c0a14);margin:12px 0;color:#fff}
+.room h3{color:#e8cf7a;margin:0 0 8px;text-align:center}
+.room .stn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.room .s{border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:16px;padding:10px;text-align:center;cursor:pointer;color:#fff;font:inherit;font-weight:800;font-size:17px}
+.room .s img{display:block;margin:0 auto 6px;height:110px;max-width:100%;object-fit:contain;background:#e9e2d0;border-radius:8px}
+.room .s.on{border-color:var(--gold);background:rgba(201,162,39,.3);box-shadow:0 0 28px 6px rgba(201,162,39,.45)}
+.room .s.seen::after{content:" ✓";color:#9fe3b8}
+.room .info{margin-top:12px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:14px;padding:12px 16px;min-height:70px;font-size:18px}
+.sym{font-size:40px;line-height:1.1}
+.tri{width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-bottom:76px solid #cfd6dd;margin:14px auto 20px}
+.bigbtn{font-size:20px;padding:12px 22px}
+</style></head>
+<body data-lesson="mi2s2-w35-l1">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 1 · Parameters and Expression Review</a></h1><div class="meta">Week 35 · The Grand Finale · Lesson 1 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<section class="tab" data-title="Four Parts">
+<h2>🧱 The four parts</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to name the parameters of music and tell what each one means.</li><li>I will be able to tell which parameter changed when I hear two versions.</li><li>I will be able to explain dynamics and tempo and read the treble clef in solfege.</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>How much of this year can you remember and use? Today we review the building blocks of music, called the parameters. Then we look at the symbols that tell us how to play. Take a deep breath. You know more than you think.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="act g"><span class="num">2</span><h3>Check in</h3><p>Which part of this year did you like best: reading the notes, the famous composers, or the loud and soft and fast and slow? Tell why.</p><textarea id="ans-liked" data-save="liked" data-label="What I liked best this year" placeholder="I liked ... best because ..."></textarea></div><div class="act"><span class="num">3</span><h3>Hear the four building blocks</h3><p>The <b>parameters</b> of music are the building blocks every song is made from. Tap each one to hear it.</p><div class="grid g4"><div class="card tap" data-p="rhythm"><div class="sym">🥁</div><div class="word">Rhythm</div><p>the pattern of long and short sounds</p></div><div class="card tap" data-p="melody"><div class="sym">🎵</div><div class="word">Melody</div><p>the tune you can hum or sing</p></div><div class="card tap" data-p="harmony"><div class="sym">🎹</div><div class="word">Harmony</div><p>notes stacked to sound good together</p></div><div class="card tap" data-p="timbre"><div class="sym">🎷</div><div class="word">Timbre</div><p>the special sound of each instrument</p></div></div><p>Which of these is a parameter of music?</p><div class="choice" data-q="param" data-label="Which is a parameter of music" data-ans="Rhythm" data-ok="Yes! Rhythm is one of the parameters of music." data-no="Try again. A parameter of music is a building block like rhythm or melody."><button>A pencil</button><button>A backpack</button><button>Rhythm</button><button>A clock</button></div></div><h3>Watch: A short review of reading music</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/KUtEg8Qxuxk" title="A short review of reading music" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=KUtEg8Qxuxk" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p>
+<div class="next"><button class="btn">Continue to What Changed →</button></div>
+</section>
+<section class="tab" data-title="What Changed">
+<h2>🔍 What changed?</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Detective time! You will hear two versions of a short tune. One building block changed. Press A, press B, then decide which one changed.</div></div><div class="act g"><span class="num">4</span><h3>Case 1</h3><button class="btn green" data-c="0" data-v="a">▶ Play A</button> <button class="btn green" data-c="0" data-v="b">▶ Play B</button><div class="choice" data-q="c1" data-label="Case 1: what changed" data-ans="Timbre" data-ok="Yes! The notes and rhythm stayed the same, but the instrument sound changed. That is timbre." data-no="The notes and the pattern stayed the same. What is different about the sound itself?"><button>Rhythm</button><button>Melody</button><button>Harmony</button><button>Timbre</button></div></div><div class="act"><span class="num">5</span><h3>Case 2</h3><button class="btn green" data-c="1" data-v="a">▶ Play A</button> <button class="btn green" data-c="1" data-v="b">▶ Play B</button><div class="choice" data-q="c2" data-label="Case 2: what changed" data-ans="Melody" data-ok="Yes! The same rhythm used different pitches. The tune changed, so the melody changed." data-no="Is the pattern of long and short the same? Then listen to the high and low."><button>Timbre</button><button>Melody</button><button>Rhythm</button><button>Harmony</button></div></div><div class="act g"><span class="num">6</span><h3>Case 3</h3><button class="btn green" data-c="2" data-v="a">▶ Play A</button> <button class="btn green" data-c="2" data-v="b">▶ Play B</button><div class="choice" data-q="c3" data-label="Case 3: what changed" data-ans="Harmony" data-ok="Yes! The tune stayed the same, but notes were added under it. That is harmony." data-no="Listen for extra notes sounding together at the same time."><button>Harmony</button><button>Rhythm</button><button>Timbre</button><button>Melody</button></div></div><div class="act"><span class="num">7</span><h3>Case 4</h3><button class="btn green" data-c="3" data-v="a">▶ Play A</button> <button class="btn green" data-c="3" data-v="b">▶ Play B</button><div class="choice" data-q="c4" data-label="Case 4: what changed" data-ans="Rhythm" data-ok="Yes! The same notes were played, but with different long and short sounds." data-no="The notes are the same. Listen to how long each one lasts."><button>Melody</button><button>Rhythm</button><button>Timbre</button><button>Harmony</button></div></div>
+<div class="next"><button class="btn">Continue to Loud, Soft, Fast, Slow →</button></div>
+</section>
+<section class="tab" data-title="Loud, Soft, Fast, Slow">
+<h2>🔊 Loud, soft, fast, slow</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Expression symbols tell us how to play the music. Dynamics show how loud or soft. Tempo shows how fast or slow. These symbols give music its feeling.</div></div><div class="act g"><span class="num">8</span><h3>Dynamics: soft and loud</h3><p>A soft part is <b>piano</b> (p). A loud part is <b>forte</b> (f). Tap to hear each one. The same notes, different dynamics.</p><button class="btn green" data-d="p">p piano (soft)</button> <button class="btn green" data-d="f">f forte (loud)</button><p>Dynamics in music tell us...</p><div class="choice" data-q="dyn" data-label="What dynamics tell us" data-ans="How loud or soft it is" data-ok="Right! Dynamics are about loud and soft." data-no="Not quite. Dynamics tell us how loud or soft the music is."><button>How fast or slow it is</button><button>How loud or soft it is</button><button>How high or low it is</button><button>How long the song is</button></div><p>A composer writes <b>f</b> over a measure. How should you play it?</p><div class="choice" data-q="f" data-label="What f means" data-ans="Loudly" data-ok="Yes! Forte means loud." data-no="The letter f stands for forte. Tap the forte button above to hear it."><button>Softly</button><button>Loudly</button><button>Quickly</button><button>Slowly</button></div></div><div class="act"><span class="num">9</span><h3>Tempo: fast and slow</h3><p>Tempo is the speed of the beat. Press each button to hear a slow and a fast steady beat.</p><button class="btn green" data-t="60">🐢 Slow</button> <button class="btn green" data-t="150">🐇 Fast</button> <button class="btn ghost" data-t="0">■ Stop</button><p>A song is marked with a very fast tempo. What will the beat sound like?</p><div class="choice" data-q="tempo" data-label="A fast tempo" data-ans="Many quick beats" data-ok="Yes! A fast tempo means the beat moves quickly." data-no="Tempo is about speed, not loudness or pitch."><button>Many quick beats</button><button>Very quiet</button><button>A high tune</button><button>Only one note</button></div></div><div class="act g"><span class="num">10</span><h3>Match the feeling</h3><p>Think of a lullaby for a sleeping baby. Which dynamics and tempo fit best? Explain in one sentence.</p><textarea id="ans-lullaby" data-save="lullaby" data-label="Dynamics and tempo for a lullaby" placeholder="A lullaby should be ... and ... because ..."></textarea></div>
+<div class="next"><button class="btn">Continue to Read and Sing →</button></div>
+</section>
+<section class="tab" data-title="Read and Sing">
+<h2>🎼 Read and sing</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Reading music is a big part of this year. Let us check the treble clef and sing the ladder one more time.</div></div><div class="act"><span class="num">11</span><h3>Treble clef check</h3><div class="sq" data-notes="0,2,4,6,8"></div><button class="btn green" id="hl">▶ Hear the line notes</button><p>On the treble clef, the line notes from bottom to top are...</p><div class="choice" data-q="lines" data-label="Line notes from bottom to top" data-ans="E G B D F" data-ok="Yes! The line notes spell E G B D F from bottom to top." data-no="Picture the five lines from the bottom up. They are E G B D F."><button>F A C E</button><button>A B C D E</button><button>E G B D F</button><button>C D E F G</button></div></div><div class="act g"><span class="num">12</span><h3>Solfege ladder</h3><div id="pk"></div><p>Sing slowly up the ladder: do, re, mi, fa, sol, la. Then sing back down: la, sol, fa, mi, re, do. Tap a key to hear a note first.</p><button class="btn green" id="upDown">▶ Hear the ladder up and down</button></div><div class="act g4"><h3>⭐ Grade 4 Challenge</h3><p>Pick a tune you know by heart, such as a song from class. Sing the first six notes of it using solfege syllables (do, re, mi, fa, sol, la) instead of the words. Use the keyboard above to help you find the notes. Write down the syllables you sang.</p><textarea id="ans-g4solf" data-save="g4solf" data-label="Grade 4 Challenge: my six solfege notes" placeholder="The tune is ... My six notes were ..."></textarea></div>
+<div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 My review notes</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>You reviewed so much! Add to your Music Journal, then save your PDF.</div></div><div class="act"><span class="num">13</span><h3>Write it down</h3><p>Write the four parameters of music and what each one means.</p><textarea id="ans-four" data-save="four" data-label="The four parameters" placeholder="Rhythm = ..."></textarea><h3>Pick one idea: a parameter or a symbol (dynamics or tempo). Tell what you learned and why it matters.</h3><textarea id="ans-topic" data-save="topic" data-label="Idea I will remember" placeholder="I will remember ... because ..."></textarea></div><div class="act g"><span class="num">14</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I found which parameter changed in four cases.</label><label><input type="checkbox"> I heard piano and forte, slow and fast.</label><label><input type="checkbox"> I named the line notes and sang do to la.</label><label><input type="checkbox"> I wrote my answers.</label></div><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="Timbre is the special sound of an instrument. A flute and a trumpet can play the same note, but they sound different. That difference is timbre.">What is timbre?</button><button data-a="Dynamics are about loud and soft. Tempo is about fast and slow.">What is the difference between dynamics and tempo?</button><button data-a="In music, piano means soft. It is not the keyboard instrument here. It is a dynamic marking, written as the letter p.">What does piano mean in music?</button><button data-a="Harmony is notes stacked so they sound good together. A melody is one note at a time. Harmony adds other notes under it.">What is harmony?</button></div><div class="ans"></div></details>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Pictures are in the public domain. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function tone(f,d=.7,v=.22,type='sine'){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+function mallet(f){tone(f,1.0,.3);tone(f*3.9,.18,.08);}
+function keytone(f){tone(f,1.1,.25,'triangle');tone(f*2,.5,.06);}
+function nz(d,o={}){const c=ac(),t=c.currentTime,n=Math.round(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),h=c.createBiquadFilter(),g=c.createGain();s.buffer=b;h.type='highpass';h.frequency.value=o.hp||800;g.gain.setValueAtTime(o.v||.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(h);h.connect(g);g.connect(c.destination);s.start(t);}
+const DR={
+ snare:()=>{nz(.2,{hp:1500,v:.45});tone(190,.12,.35,'triangle');},
+ bass:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.5);},
+ cymbal:()=>nz(1.4,{hp:5000,v:.28}),
+ triangle:()=>{tone(2900,1.6,.12);tone(5100,1.2,.06);},
+ tamb:()=>{nz(.18,{hp:6000,v:.3});setTimeout(()=>nz(.12,{hp:7000,v:.2}),50);},
+ timpani:()=>{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(98,t+.5);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.2);},
+ guiro:()=>{for(let i=0;i<7;i++)setTimeout(()=>nz(.04,{hp:2500,v:.35}),i*45);},
+ xylophone:()=>{[60,62,64].forEach((m,i)=>setTimeout(()=>mallet(mf(m+12)),i*260));}
+};
+function clipOr(name,fb,max){let done=false;const go=()=>{if(!done){done=true;try{fb();}catch(e){}}};try{const a=new Audio('audio/'+name+'.mp3');a.onerror=go;const p=a.play();if(p&&p.catch)p.catch(go);if(max)setTimeout(()=>{try{a.pause();}catch(e){}},max*1000);}catch(e){go();}}
+function hear(k){clipOr('percussion-'+k,()=>DR[k]());}
+function seq(list,gap,fn){list.forEach((x,i)=>setTimeout(()=>fn(x,i),i*gap));}
+function woodwind(f,d=.8){tone(f,d,.2,'triangle');tone(f*2,d*.6,.05);}
+function brassn(f,d=.8){const c=ac(),t=c.currentTime,o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.setValueAtTime(f*2,t);fl.frequency.linearRampToValueAtTime(f*6,t+.15);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.06);g.gain.setValueAtTime(.2,t+d-.15);g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);fl.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+const FAMS={
+ strings:()=>clipOr('violin-arco',()=>seq([67,71,74],600,(m)=>bow(mf(m-12),.9)),3),
+ woodwinds:()=>clipOr('flute-melody',()=>seq([79,83,86,83],380,(m)=>woodwind(mf(m),.5)),3),
+ brass:()=>clipOr('trumpet-melody',()=>seq([60,64,67,64],420,(m)=>brassn(mf(m),.5)),3),
+ percussion:()=>clipOr('percussion-snare-roll',()=>{DR.snare();setTimeout(DR.snare,200);setTimeout(DR.timpani,400);setTimeout(DR.cymbal,700);},3)
+};
+/* staff drawing: p = steps above the bottom line (E4): 0 E4, 1 F4, ... -2 = middle C */
+const LET=['E','F','G','A','B','C','D'];
+const nameOf=p=>LET[((p%7)+7)%7];
+const BASEM=[64,65,67,69,71,72,74];
+const midiOf=(p,acc)=>BASEM[((p%7)+7)%7]+12*Math.floor(p/7)+(acc==='#'?1:acc==='b'?-1:0);
+function drawStaff(el,notes,o={}){
+ const W=o.click?520:Math.max(300,100+62*notes.length);let h='<div class="stf" style="width:'+W+'px">';
+ for(let i=0;i<5;i++)h+='<i class="ln" style="top:'+(36+i*16)+'px"></i>';
+ h+='<span class="clef" aria-hidden="true">𝄞</span>';
+ notes.forEach((n,i)=>{const x=100+i*62,y=100-n.p*8;
+  if(n.p<=-2)for(let q=-2;q>=n.p;q-=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.p>=10)for(let q=10;q<=n.p;q+=2)h+='<i class="lg" style="left:'+(x-8)+'px;top:'+(100-q*8)+'px"></i>';
+  if(n.acc)h+='<span class="ac" style="left:'+(x-24)+'px;top:'+(y-17)+'px">'+({'#':'♯','b':'♭','n':'♮'}[n.acc])+'</span>';
+  h+='<i class="nt'+(n.hl?' hl':'')+'" style="left:'+x+'px;top:'+(y-8)+'px"></i>';
+  h+=n.p<4?'<i class="stem" style="left:'+(x+22)+'px;top:'+(y-42)+'px"></i>':'<i class="stem" style="left:'+(x+1)+'px;top:'+(y)+'px"></i>';});
+ if(o.click){for(let p=-2;p<=9;p++)h+='<i class="row" data-p="'+p+'" style="top:'+(100-p*8-8)+'px"></i>';}
+ h+='</div>';el.innerHTML=h;
+ if(o.click)el.querySelectorAll('.row').forEach(r=>r.onclick=()=>{el.querySelectorAll('.row').forEach(x=>x.classList.remove('pick'));r.classList.add('pick');o.click(+r.dataset.p);});
+}
+function piano(el,o={}){
+ const W=[60,62,64,65,67,69,71,72],NM=['C','D','E','F','G','A','B','C'],SY=['Do','Re','Mi','Fa','Sol','La','Ti','Do'];
+ let h='';W.forEach((m,i)=>h+='<div class="wk" data-m="'+m+'">'+(o.labels==='syl'?SY[i]:o.labels==='let'?NM[i]:'')+'</div>');
+ [[0,61],[1,63],[3,66],[4,68],[5,70]].forEach(([i,m])=>h+='<button type="button" class="bk" aria-label="black key" data-m="'+m+'" style="left:'+((i+1)*62-19)+'px"></button>');
+ el.classList.add('piano');el.innerHTML=h;
+ el.querySelectorAll('[data-m]').forEach(k=>k.onclick=()=>{const m=+k.dataset.m;keytone(mf(m));k.classList.add('on');setTimeout(()=>k.classList.remove('on'),250);if(o.onkey)o.onkey(m,k);});
+}
+function sorter(id,items,onpick){
+ const box=document.getElementById(id),pool=box.querySelector('.pool'),fb=box.querySelector('.fb');let sel=null,left=items.length;
+ items.forEach(([n,b])=>{const c=document.createElement('button');c.type='button';c.className='it';c.textContent=n;c.dataset.b=b;c.onclick=()=>{if(c.classList.contains('done'))return;box.querySelectorAll('.it.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;if(onpick)onpick(n);};pool.appendChild(c);});
+ box.querySelectorAll('.bin').forEach(bin=>bin.onclick=()=>{if(!sel){fb.className='fb no';fb.textContent='Tap an instrument first.';return;}
+  if(sel.dataset.b===bin.dataset.b){sel.classList.remove('sel');sel.classList.add('done');bin.querySelector('.drop').appendChild(sel);sel.onclick=null;sel=null;left--;fb.className='fb ok';fb.textContent=left?'Yes! Keep going.':'All sorted! Great work.';chime();}
+  else{fb.className='fb no';fb.textContent='Not in that group. Think again, then try the other group.';}});
+}
+
+
+function hold(f,d,v=.22){const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+d-.05);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);}
+
+
+
+const TUNE=[67,69,71,69,67,64];
+function inst(kind,m,d){const f=mf(m);if(kind==='flute')woodwind(f,d);else if(kind==='trumpet')brassn(f,d);else if(kind==='violin')bow(f,d+.1,.15);else tone(f,d,.25);}
+function playSeq(notes,durs,kind,chord){let t=0;notes.forEach((m,i)=>{setTimeout(()=>{inst(kind,m,durs[i]*.9);if(chord)inst(kind,m-7,durs[i]*.9);if(chord)inst(kind,m-12,durs[i]*.9);},t*1000);t+=durs[i];});}
+const EQ=[.5,.5,.5,.5,.5,.5];
+const CASES=[
+ {a:()=>playSeq(TUNE,EQ,'flute'),b:()=>playSeq(TUNE,EQ,'trumpet')},
+ {a:()=>playSeq(TUNE,EQ,'flute'),b:()=>playSeq([67,71,72,74,76,72],EQ,'flute')},
+ {a:()=>playSeq(TUNE,EQ,'flute'),b:()=>playSeq(TUNE,EQ,'flute',true)},
+ {a:()=>playSeq(TUNE,EQ,'flute'),b:()=>playSeq(TUNE,[.25,.25,.75,.25,.25,.75],'flute')}];
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>CASES[+b.dataset.c][b.dataset.v]());
+const PD={rhythm:()=>{[0,500,750,1250].forEach(t=>setTimeout(()=>hear('snare'),t));},melody:()=>playSeq(TUNE,EQ,'flute'),harmony:()=>{[60,64,67].forEach(m=>keytone(mf(m)));setTimeout(()=>[62,65,69].forEach(m=>keytone(mf(m))),900);},timbre:()=>{playSeq([67,69,71],[.5,.5,.5],'flute');setTimeout(()=>playSeq([67,69,71],[.5,.5,.5],'trumpet'),1700);}};
+document.querySelectorAll('[data-p]').forEach(c=>c.addEventListener('click',()=>PD[c.dataset.p]()));
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const v=b.dataset.d==='p'?.05:.3;[67,69,71,72].forEach((m,i)=>setTimeout(()=>hold(mf(m),.4,v),i*450));});
+let tmr=null;document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{clearInterval(tmr);const bpm=+b.dataset.t;if(!bpm)return;let n=0;click(1);tmr=setInterval(()=>{n++;click(n%4===0);if(n>=16)clearInterval(tmr);},60000/bpm);});
+document.querySelectorAll('.sq[data-notes]').forEach(el=>drawStaff(el,el.dataset.notes.split(',').map(p=>({p:+p}))));
+document.getElementById('hl').onclick=()=>seq([0,2,4,6,8],450,p=>keytone(mf(midiOf(p))));
+piano(document.getElementById('pk'),{labels:'syl'});
+document.getElementById('upDown').onclick=()=>{const m=[60,62,64,65,67,69,69,67,65,64,62,60];seq(m,420,x=>keytone(mf(x)));};
+
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w35-l1-parameters-and-expression-review", "title": "Lesson 1 · Parameters and Expression Review", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.115(b)(1)(C)","role":"assess"},{"fw":"tx","code":"117.115(b)(2)(C)","role":"assess"},{"fw":"fl","code":"MU.4.O.3.1","role":"assess"},{"fw":"al","code":"17","role":"assess"},{"fw":"mo","code":"MU:Re8A.4a","role":"assess"},{"fw":"ar","code":"RE.8","role":"assess"},{"fw":"tx","code":"117.115(b)(6)(C)","role":"practice"}],"blocks":{"hear-the-four-building-blocks":{"hash":"c4f9358392b7","tags":[{"fw":"tx","code":"117.115(b)(1)(C)","role":"assess"}]},"dynamics-soft-and-loud":{"hash":"ea80a8cb847f","tags":[{"fw":"tx","code":"117.115(b)(2)(C)","role":"assess"}]},"tempo-fast-and-slow":{"hash":"023bac3e3c74","tags":[{"fw":"tx","code":"117.115(b)(2)(C)","role":"assess"}]},"match-the-feeling":{"hash":"3bae349b091c","tags":[{"fw":"fl","code":"MU.4.O.3.1","role":"assess"},{"fw":"al","code":"17","role":"assess"},{"fw":"mo","code":"MU:Re8A.4a","role":"assess"},{"fw":"ar","code":"RE.8","role":"assess"}]},"treble-clef-check":{"hash":"4da235d04f2d","tags":[{"fw":"tx","code":"117.115(b)(2)(B)","role":"assess"},{"fw":"tx","code":"117.115(b)(3)(A)","role":"practice"}]},"grade-4-challenge":{"hash":"00f51ed32fda","tags":[{"fw":"tx","code":"117.115(b)(3)(A)","role":"practice"}]},"my-review-notes":{"hash":"d0725cb0598d","tags":[{"fw":"tx","code":"117.115(b)(1)(C)","role":"assess"}]}}}</script>
+</body></html>

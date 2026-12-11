@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · The French Horn</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+
+.tour{position:relative;background:linear-gradient(#2a1f3d,#4a3566);border-radius:18px;padding:18px;margin:14px 0;color:#fff}
+.coil{position:relative;width:min(100%,430px);height:360px;margin:0 auto}
+.ring{position:absolute;border:10px solid #d9b13c;border-radius:50%;box-shadow:inset 0 0 0 3px #b88a14}
+.st{position:absolute;width:64px;height:64px;border-radius:50%;border:4px solid #fff;background:#6b4e9e;color:#fff;font-weight:900;font-size:24px;cursor:pointer;display:grid;place-items:center;transform:translate(-50%,-50%)}
+.st.done{background:var(--green)}.st.now{box-shadow:0 0 0 6px var(--gold)}
+.tourtxt{background:#fff;color:#1d2330;border-radius:14px;padding:12px 16px;font-size:18px;min-height:72px;margin-top:10px}
+.hornimg{height:300px}
+
+</style></head>
+<body data-lesson="mi2s2-w30-l1">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 1 · The French Horn</a></h1><div class="meta">Week 30 · The Brass Parade · Lesson 1 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<section class="tab" data-title="The Horn">
+<h2>📯 The curly horn</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to describe the French horn and its warm, mellow sound.</li><li>I will be able to explain why the French horn is tricky to play.</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>The parade has a surprise for us. This brass instrument looks like a big golden snail! It is the <b>French horn</b>. Its long tubing is <b>coiled</b> into a circle and ends in a wide <b>bell</b>. Listen to how soft and warm it sounds.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="grid g2"><div class="card" style="text-align:center"><img class="inst hornimg" src="img/horn-met.jpg" alt="A real French horn" data-zoom="2.2"><div class="word">French horn</div><p>Coiled tubing. Wide bell. A <b>warm, mellow</b> sound.</p></div><div class="card"><div class="word">Hear the difference</div><p>The trumpet is bright and ringing. The horn is soft and round.</p><button class="btn green" id="hT">▶ Bright trumpet sound</button> <button class="btn green" id="hH">▶ Warm horn sound</button></div></div><p class="cr" style="text-align:center;font-size:12.5px;color:#8a7a5a">French Horn, made around 1890. The Metropolitan Museum of Art, public domain. <a href="https://commons.wikimedia.org/wiki/File:French_Horn_MET_DP-12679-061.jpg" target="_blank" rel="noopener">Source</a></p><p>The French horn is known for a sound that is...</p><div class="choice" data-q="warm" data-label="Horn sound" data-ans="Warm and mellow" data-ok="Yes! The French horn sounds warm and mellow." data-no="Play the warm horn sound again."><button>Loud and scratchy</button><button>Thin and buzzy</button><button>Warm and mellow</button><button>Sharp and squeaky</button></div><div class="next"><button class="btn">Continue to Inside the Horn →</button></div>
+</section>
+<section class="tab" data-title="Inside the Horn">
+<h2>🌀 Walk inside the horn</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Let's follow the sound on its trip! Tap the stops in order, from 1 to 5. The buzz starts at the mouthpiece and ends at the bell. At every stop you will hear the note get warmer.</div></div><div class="tour" data-obl-immersive="walk-through the coiled French horn: follow the sound from mouthpiece to bell in five stops"><div class="coil" id="coil"><div class="ring" style="left:6%;top:4%;width:88%;height:92%"></div><div class="ring" style="left:22%;top:20%;width:56%;height:60%"></div><div class="ring" style="left:36%;top:35%;width:28%;height:30%"></div></div><div class="tourtxt" id="ttxt">Tap stop 1 to begin.</div></div><div class="act g"><span class="num">2</span><h3>Where does the sound go?</h3><p>Where does the buzz start?</p><div class="choice" data-q="first" data-label="First stop" data-ans="The mouthpiece" data-ok="Yes! The buzz starts at the mouthpiece." data-no="Look at stop 1."><button>The bell</button><button>The mouthpiece</button><button>The valves</button></div><p>Which hand goes inside the bell?</p><div class="choice" data-q="hand" data-label="The hand in the bell" data-ans="The right hand" data-ok="Yes! The right hand goes inside the bell." data-no="The left hand presses the valves."><button>The left hand</button><button>The right hand</button><button>Both feet</button></div><p>Putting the right hand inside the bell has a special name. What is it?</p><div class="choice" data-q="hs" data-label="Hand in the bell" data-ans="Hand-stopping" data-ok="Yes! Hand-stopping softens the sound or changes the pitch." data-no="The player puts the right hand inside the bell. What is that trick called?"><button>Bell-ringing</button><button>Hand-stopping</button><button>Valve-pressing</button><button>Mouth-stopping</button></div></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="Nobody is completely sure. It is just the name people use. The instrument was made in many countries over many years.">Why is it called a French horn?</button><button data-a="The hand helps shape the sound and the pitch. It also makes the sound warmer.">Why does the player put a hand in the bell?</button><button data-a="It is very long. If you straightened it out, it would be many feet long. That is why it is coiled up.">How long is the tubing if you uncurl it?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Tricky and Warm →</button></div>
+</section>
+<section class="tab" data-title="Tricky and Warm">
+<h2>🎧 Why is it tricky?</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>The French horn is one of the <b>trickiest</b> brass instruments to play. Its notes sit very close together, so it takes great control to hit the right one. Players need <b>perseverance</b>: they keep trying! Watch and listen.</div></div><h3>Watch: the French horn</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/cK0UFgnrIqY" title="The French Horn" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=cK0UFgnrIqY" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p><h3>Watch: the French horn sound</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/m1FSR3wKgrk" title="French Horn Sound" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=m1FSR3wKgrk" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p><p class="credit">Go further: <a href="https://www.youtube.com/watch?v=4vh_nWwahto" target="_blank" rel="noopener">▶ More about the French horn</a></p><div class="act g"><span class="num">3</span><h3>Check what you heard</h3><p>Why is the French horn tricky?</p><div class="choice" data-q="why" data-label="Why tricky" data-ans="Its notes sit very close together, so it takes great control" data-ok="Yes! It takes lots of practice." data-no="Think about how close together the notes sit."><button>It has too many strings</button><button>Its notes sit very close together, so it takes great control</button><button>It is too small to hold</button><button>It has no valves</button></div><p>The long tubing on a French horn is...</p><div class="choice" data-q="tube" data-label="Tubing shape" data-ans="Coiled into a circle" data-ok="Right!" data-no="Look at the picture again."><button>Straight like a flute</button><button>Made of wood</button><button>Coiled into a circle</button><button>Flat like a board</button></div><p>True or false: the French horn is often called one of the most difficult brass instruments to play.</p><div class="choice" data-q="hard" data-label="Horn is hard to play" data-ans="True" data-ok="Yes! The notes sit very close together, so players need great control." data-no="The notes sit very close together, so it takes great control."><button>True</button><button>False</button></div></div><div class="act g4"><h3>⭐ Grade 4 Challenge</h3><p>Explain in 3 to 5 sentences why a horn player puts the right hand inside the bell. Then tell one way the horn sounds different from the trumpet, and what about its build helps cause that.</p><textarea id="ans-g4" data-save="g4" data-label="Grade 4 Challenge: hand in the bell" placeholder="The player puts a hand in the bell because ..."></textarea></div><div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 My horn notes</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Now put it in your own words. Short, clear sentences are best.</div></div><div class="act g"><span class="num">4</span><h3>Write 3 to 5 sentences about the French horn. Use at least two of these words: French horn, rotary valve, bell, coiled tubing, hand-stopping. Say one thing about how it sounds and one thing about how it is built.</h3><textarea id="ans-special" data-save="special" data-label="What makes the French horn special" placeholder="The French horn is special because ..."></textarea><h3>Tell one thing that makes it tricky.</h3><textarea id="ans-tricky" data-save="tricky" data-label="What makes the French horn tricky" placeholder="The French horn is tricky because ..."></textarea></div><div class="act"><span class="num">5</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I heard the trumpet and the horn.</label><label><input type="checkbox"> I walked through all five stops.</label><label><input type="checkbox"> I wrote two answers.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Beautiful! Next we practice our sharps, flats and naturals again. They are tricky, but you can do it.</div></div>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser or recorded for this course. Instrument photos: The Metropolitan Museum of Art, public domain. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+const SEMI=(f,n)=>f*Math.pow(2,n/12);
+function brass(freq,dur=1,vol=.2){const c=ac(),t=c.currentTime,o=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o2.type='square';o.frequency.value=freq;o2.frequency.value=freq*1.002;f.type='lowpass';f.Q.value=2;f.frequency.setValueAtTime(freq*1.5,t);f.frequency.linearRampToValueAtTime(Math.min(5000,freq*7),t+.12);f.frequency.linearRampToValueAtTime(freq*3,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.setValueAtTime(vol,Math.max(t+.07,t+dur-.12));g.gain.linearRampToValueAtTime(0,t+dur);o.connect(f);o2.connect(f);f.connect(g);g.connect(c.destination);[o,o2].forEach(x=>{x.start(t);x.stop(t+dur+.05)})}
+function hear(name,fb,max){let done=false;const go=()=>{if(!done){done=true;try{fb&&fb()}catch(e){}}};try{const a=new Audio('audio/'+name+'.mp3');a.addEventListener('error',go);const p=a.play();if(p&&p.catch)p.catch(go);if(max)setTimeout(()=>a.pause(),max*1000)}catch(e){go()}}
+
+function soft(f,d=1.3,v=.22){const c=ac(),t=c.currentTime,o=c.createOscillator(),o2=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;fl.type='lowpass';fl.frequency.value=f*3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.15);g.gain.setValueAtTime(v,Math.max(t+.16,t+d-.25));g.gain.linearRampToValueAtTime(0,t+d);o.connect(fl);o2.connect(fl);fl.connect(g);g.connect(c.destination);[o,o2].forEach(x=>{x.start(t);x.stop(t+d+.05)})}
+document.getElementById('hT').onclick=()=>hear('trumpet-melody',()=>brass(NOTE.G4,1.2),4);
+document.getElementById('hH').onclick=()=>{localStorage.setItem('mi2s-w30-l1:heard','1');hear('horn-melody',()=>soft(NOTE.G3,1.5),4)};
+const ST=[['Mouthpiece','The player buzzes into a small metal mouthpiece. The buzz starts here.',[40,12]],['Coiled tubing','The buzz travels through very long tubing, coiled round and round.',[18,52]],['Valves','The left hand presses the rotary valves. They change the note.',[50,88]],['Hand in the bell','The right hand is tucked inside the bell. It shapes the pitch and makes the sound warmer.',[84,50]],['The bell','The wide bell opens up and the warm, mellow sound comes out.',[68,16]]];
+let step=0;const coil=document.getElementById('coil'),ttxt=document.getElementById('ttxt');
+ST.forEach((s,i)=>{const b=document.createElement('button');b.className='st'+(i===0?' now':'');b.textContent=i+1;b.style.left=s[2][0]+'%';b.style.top=s[2][1]+'%';b.setAttribute('aria-label','Stop '+(i+1)+': '+s[0]);
+ b.onclick=()=>{if(i!==step){ttxt.textContent='Go in order. Next is stop '+(step+1)+'.';return;}ttxt.innerHTML='<b>'+(i+1)+'. '+s[0]+'.</b> '+s[1];soft(NOTE.G3*Math.pow(1.12,4-i)/1.3,.9,.18);b.classList.remove('now');b.classList.add('done');step++;const n=coil.querySelectorAll('.st')[step];if(n)n.classList.add('now');else{ttxt.innerHTML+=' <b>You followed the whole trip! 🎉</b>';localStorage.setItem('mi2s-w30-l1:tour','1');}};coil.appendChild(b);});
+
+window.pdfExtra=()=>{const g=k=>localStorage.getItem('mi2s-w30-l1:'+k);return `<h3>Inside the horn</h3><p>${g('tour')?'I followed the sound through all five stops.':'(tour not finished)'}</p>`};
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w30-l1-the-french-horn", "title": "Lesson 1 · The French Horn", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"fl","code":"MU.4.C.1.3","role":"teach"},{"fw":"tx","code":"117.115(b)(1)(B)","role":"assess"},{"fw":"fl","code":"MU.4.C.1.2","role":"practice"}],"blocks":{"the-curly-horn":{"hash":"971e07d16441","tags":[{"fw":"fl","code":"MU.4.C.1.3","role":"teach"}]},"your-name":{"hash":"c80ba2e4dff3","tags":[{"fw":"tx","code":"117.115(b)(1)(B)","role":"assess"}]},"my-horn-notes":{"hash":"ef2be6c517b8","tags":[{"fw":"fl","code":"MU.4.C.1.2","role":"practice"}]}}}</script>
+</body></html>

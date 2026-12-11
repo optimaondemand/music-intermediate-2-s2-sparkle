@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Major or Minor? Ear Training</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+
+.pairbox{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.face{font-size:62px}
+.score{font-size:24px;font-weight:900;text-align:center;color:var(--purple);margin:10px}
+.pbtn{font-size:20px}
+
+.lad{display:flex;align-items:flex-end;gap:8px;justify-content:center;margin:14px 0;flex-wrap:wrap}.lad .rg{width:82px;border:3px solid var(--line);border-radius:12px;background:#fff;text-align:center;cursor:pointer;padding:6px 0;font-family:inherit}.lad .rg b{display:block;font-size:26px;font-weight:900;color:var(--purple)}.lad .rg span{font-size:18px;font-weight:800;color:#6a5a40}.lad .rg.on{border-color:var(--green);background:var(--green-l)}</style></head>
+<body data-lesson="mi2s2-w32-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 2 · Major or Minor? Ear Training</a></h1><div class="meta">Week 32 · The Brass Parade · Lesson 2 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<section class="tab" data-title="Train Your Ears">
+<h2>👂 Train your ears</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to explain what ear training means.</li><li>I will be able to tell when a pair of notes sounds major (bright and happy) or minor (darker and sad).</li><li>I will be able to sing a pair of notes on "LA".</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Reading trains your eyes. <b>Ear training</b> trains your ears! It means learning to hear differences in music. The skills you build are called <b>aural skills</b>. Aural means having to do with hearing. One big difference is <b>major</b> and <b>minor</b>. Major often sounds <b>bright and happy</b>. Minor often sounds <b>dark and a little sad</b>. The space between two notes is called an <b>interval</b>.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="grid g2"><div class="card"><div class="face">😀</div><div class="word">Major</div><p>Bright and happy. Like a smile.</p><button class="btn green" id="exMaj">▶ Hear a major pair</button></div><div class="card"><div class="face">😢</div><div class="word">Minor</div><p>Darker and a little sad. Like a sigh.</p><button class="btn green" id="exMin">▶ Hear a minor pair</button></div></div><div class="act g"><span class="num">2</span><p>What does ear training mean?</p><div class="choice" data-q="ear" data-label="Ear training meaning" data-ans="Learning to hear differences in music" data-ok="Yes!" data-no="Ear training trains your listening."><button>Cleaning your ears</button><button>Learning to hear differences in music</button><button>Playing music very loud</button><button>Reading music with your eyes</button></div><p>An interval is...</p><div class="choice" data-q="int" data-label="Interval" data-ans="The space between two notes" data-ok="Right!" data-no="Think about two notes."><button>The space between two notes</button><button>A loud note</button><button>A drum</button><button>A rest</button></div></div><div class="next"><button class="btn">Continue to Listening Lab →</button></div>
+</section>
+<section class="tab" data-title="Listening Lab">
+<h2>🎧 Listening lab</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Time to listen like a real musician! You will hear six pairs of notes. Tap <b>Play pair</b>. Does it sound major (happy) or minor (sad)? Say it out loud, then tap your answer.</div></div><div class="act"><span class="num">3</span><div class="score" id="sc">Pair 1 of 6</div><div style="text-align:center"><button class="btn green pbtn" id="pp">▶ Play pair</button></div><div class="pairbox"><button class="btn" id="bMaj">😀 Major (happy)</button><button class="btn" id="bMin">😢 Minor (sad)</button></div><div class="fb" id="lfb"></div><div style="text-align:center"><button class="btn ghost" id="lnext" hidden>Next pair →</button></div></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="Major sounds like a smile, bright and open. Minor sounds like a sigh, softer and a little sad. Just say happy or sad out loud for each pair.">How do I tell major from minor?</button><button data-a="Not always. Minor often sounds dark or a little sad, but many fun songs use it too.">Is minor always sad?</button><button data-a="That is okay. Play the pair again. Ears get stronger with practice.">What if I cannot hear it yet?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Sing Along →</button></div>
+</section>
+<section class="tab" data-title="Sing Along">
+<h2>🎤 Sing the pairs</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Singing helps your ears learn. Listen to this ear training video. It plays two notes at a time. Try to hear if each pair sounds happy or sad. Then sing each pair back on the syllable "LA".</div></div><h3>Watch: ear training: major and minor intervals</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/JNA07yyFtZQ" title="Ear Training: Major and Minor Intervals" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=JNA07yyFtZQ" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p><p class="credit">Go further: <a href="https://www.youtube.com/watch?v=Uft6cHgMewY" target="_blank" rel="noopener">▶ More ear training practice</a></p><div class="act"><span class="num">4</span><h3>Sing it back</h3><p>Tap a pair. Listen. Then <b>you</b> sing it back on "LA." When you can, say if it was major (happy) or minor (sad).</p><button class="btn green" data-sg="maj">▶ Pair A: do to mi</button> <button class="btn green" data-sg="min">▶ Pair B: mi to sol</button> <button class="btn green" data-sg="maj2">▶ Pair C</button><p>Pair B sounded...</p><div class="choice" data-q="sg" data-label="Singing pair B" data-ans="Minor" data-ok="Yes! Pair B was minor, a little darker." data-no="Play Pair B again and decide: happy or sad?"><button>Major</button><button>Minor</button></div></div><div class="act"><h3>Sing it in solfege</h3><p>Solfege names the notes. This year the ladder goes from do up to la. Tap each step, then sing it.</p><div class="lad" id="lad"><button type="button" class="rg" style="margin-bottom:0px" aria-label="do, the note C"><b>do</b><span>C</span></button><button type="button" class="rg" style="margin-bottom:14px" aria-label="re, the note D"><b>re</b><span>D</span></button><button type="button" class="rg" style="margin-bottom:28px" aria-label="mi, the note E"><b>mi</b><span>E</span></button><button type="button" class="rg" style="margin-bottom:42px" aria-label="fa, the note F"><b>fa</b><span>F</span></button><button type="button" class="rg" style="margin-bottom:56px" aria-label="sol, the note G"><b>sol</b><span>G</span></button><button type="button" class="rg" style="margin-bottom:70px" aria-label="la, the note A"><b>la</b><span>A</span></button></div><p>Try this. Sing "do" then "mi" (C up to E). That bright jump is a major third. Now sing "la, la" on the same two notes. Next sing "mi" then "sol" (E up to G) on "la, la" and notice the darker, more serious sound of a minor third. Sing each pair two or three times.</p></div><div class="act g4"><h3>⭐ Grade 4 Challenge</h3><p>Sing three different two-note intervals on "LA": one you think sounds major (happy) and two you think sound minor (sad). Use your voice, or a classroom instrument you have (recorder, keyboard, barred instrument, or rhythm sticks). After each one, say out loud whether it was major or minor, and write a sentence about how it sounded. If your teacher asks for a recording, use the Record Media button on the assignment page. Then pick your favorite of the three and tell why.</p><textarea id="ans-g4" data-save="g4" data-label="Grade 4 Challenge: three intervals" placeholder="Interval 1 was major because ... Interval 2 was minor because ... My favorite is ..."></textarea></div><div class="next"><button class="btn">Continue to Check Point →</button></div>
+</section>
+<section class="tab" data-title="Check Point">
+<h2>★ Mid-quarter check, part 2</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Here is the second half of the check. Your first answer counts the most.</div></div><div class="act"><span class="num">5</span><p>5. The French horn is a brass instrument known for its long tubing coiled into a...</p><div class="choice" data-q="mq5" data-label="French horn tubing" data-ans="round, circular shape" data-ok="Yes! The tubing is coiled into a circle." data-no="Look back at the picture of the horn."><button>straight line</button><button>round, circular shape</button><button>flat triangle</button><button>square box</button></div><p>6. The trombone changes its notes by moving a long...</p><div class="choice" data-q="mq6" data-label="Trombone notes" data-ans="slide" data-ok="Right! The trombone has a slide instead of valves." data-no="The trombone has no reed and no strings. What moves in and out?"><button>reed</button><button>string</button><button>slide</button><button>bow</button></div><p>7. Which brass instrument is the largest and plays the lowest notes?</p><div class="choice" data-q="mq7" data-label="Largest and lowest brass" data-ans="The tuba" data-ok="Yes! The tuba is the largest and lowest." data-no="Large instruments play low notes."><button>The trumpet</button><button>The tuba</button><button>The French horn</button><button>The trombone</button></div><p>8. A major interval sounds happy and bright. A minor interval sounds...</p><div class="choice" data-q="mq8" data-label="Minor interval" data-ans="sad and dark" data-ok="Right! Minor sounds sad and dark." data-no="Play a minor pair again in the Listening Lab."><button>sad and dark</button><button>loud and fast</button><button>just like a major interval</button><button>too high to hear</button></div></div><div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 My listening notes</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Now put it in your own words. Short, clear sentences are best.</div></div><div class="act g"><span class="num">6</span><h3>Write one fact about the tuba.</h3><textarea id="ans-tuba" data-save="tuba" data-label="A tuba fact" placeholder="The tuba is ..."></textarea><h3>How do major and minor sound different to your ears? Write 3 to 5 sentences.</h3><textarea id="ans-mm" data-save="mm" data-label="How major and minor sound different" placeholder="Major sounds ... Minor sounds ..."></textarea></div><div class="act"><span class="num">7</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I finished the listening lab.</label><label><input type="checkbox"> I sang the pairs on "LA."</label><label><input type="checkbox"> I wrote two answers.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Your ears are getting stronger! Keep asking yourself: does this song sound major or minor? Next we visit the percussion workshop.</div></div>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser or recorded for this course. Instrument photos: The Metropolitan Museum of Art, public domain. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+const SEMI=(f,n)=>f*Math.pow(2,n/12);
+function brass(freq,dur=1,vol=.2){const c=ac(),t=c.currentTime,o=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o2.type='square';o.frequency.value=freq;o2.frequency.value=freq*1.002;f.type='lowpass';f.Q.value=2;f.frequency.setValueAtTime(freq*1.5,t);f.frequency.linearRampToValueAtTime(Math.min(5000,freq*7),t+.12);f.frequency.linearRampToValueAtTime(freq*3,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.setValueAtTime(vol,Math.max(t+.07,t+dur-.12));g.gain.linearRampToValueAtTime(0,t+dur);o.connect(f);o2.connect(f);f.connect(g);g.connect(c.destination);[o,o2].forEach(x=>{x.start(t);x.stop(t+dur+.05)})}
+function hear(name,fb,max){let done=false;const go=()=>{if(!done){done=true;try{fb&&fb()}catch(e){}}};try{const a=new Audio('audio/'+name+'.mp3');a.addEventListener('error',go);const p=a.play();if(p&&p.catch)p.catch(go);if(max)setTimeout(()=>a.pause(),max*1000)}catch(e){go()}}
+
+const C4=NOTE.C4;const PAIRS={maj:[C4,SEMI(C4,4)],min:[NOTE.E4,NOTE.G4],maj2:[SEMI(NOTE.G3,0),SEMI(NOTE.G3,4)]};
+const pair=(a,b)=>{brass(a,.9,.15);setTimeout(()=>brass(b,1,.15),1000)};
+document.getElementById('exMaj').onclick=()=>pair(...PAIRS.maj);document.getElementById('exMin').onclick=()=>pair(...PAIRS.min);
+document.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{pair(...PAIRS[b.dataset.sg]);localStorage.setItem('mi2s-w32-l2:sang','1')});
+const Q=[['maj',C4],['min',C4],['min',NOTE.G3],['maj',NOTE.G3],['min',NOTE.D4],['maj',NOTE.F4]];let qi=0,sco=0,ans=false;
+const sc=document.getElementById('sc'),lfb=document.getElementById('lfb'),ln=document.getElementById('lnext');
+function curPair(){const [k,r]=Q[qi];return [r,SEMI(r,k==='maj'?4:3)]}
+document.getElementById('pp').onclick=()=>pair(...curPair());
+function guess(g){if(ans||qi>=Q.length)return;ans=true;const ok=Q[qi][0]===g;if(ok)sco++;lfb.className='fb '+(ok?'ok':'no');lfb.textContent=ok?'Yes! That pair was '+(g==='maj'?'major, bright and happy.':'minor, darker and a little sad.'):'Not quite. That pair was '+(Q[qi][0]==='maj'?'major, bright and happy.':'minor, darker and a little sad.');
+ if(qi===Q.length-1){sc.textContent='Finished! '+sco+' of '+Q.length;localStorage.setItem('mi2s-w32-l2:score',sco+' of '+Q.length)}else ln.hidden=false}
+document.getElementById('bMaj').onclick=()=>guess('maj');document.getElementById('bMin').onclick=()=>guess('min');
+ln.onclick=()=>{qi++;ans=false;ln.hidden=true;lfb.textContent='';lfb.className='fb';sc.textContent='Pair '+(qi+1)+' of '+Q.length};
+
+document.querySelectorAll('#lad .rg').forEach((r,i)=>r.onclick=()=>{const F=[NOTE.C4,NOTE.D4,NOTE.E4,NOTE.F4,NOTE.G4,NOTE.A4];brass(F[i],.7,.16);r.classList.add('on');setTimeout(()=>r.classList.remove('on'),400);localStorage.setItem('mi2s-w32-l2:sol','1')});
+window.pdfExtra=()=>{const g=k=>localStorage.getItem('mi2s-w32-l2:'+k);return `<h3>Listening lab score</h3><p>${g('score')||'(not finished)'}</p><h3>Singing</h3><p>${g('sang')?'I sang the pairs on LA.':'(not tried)'}</p>`};
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w32-l2-major-or-minor", "title": "Lesson 2 · Major or Minor? Ear Training", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[{"fw":"tx","code":"117.115(b)(6)(B)","role":"teach"},{"fw":"fl","code":"MU.4.C.1.2","role":"assess"}],"blocks":{"train-your-ears":{"hash":"fe7eeee6e65e","tags":[{"fw":"tx","code":"117.115(b)(6)(B)","role":"teach"}]},"listening-lab":{"hash":"f63495d8414c","tags":[{"fw":"tx","code":"117.115(b)(6)(B)","role":"practice"}]},"sing-it-back":{"hash":"826fb55b19ad","tags":[{"fw":"tx","code":"117.115(b)(3)(A)","role":"practice"}]},"mid-quarter-check-part-2":{"hash":"49e098a472a1","tags":[{"fw":"tx","code":"117.115(b)(6)(B)","role":"assess"},{"fw":"tx","code":"117.115(b)(1)(B)","role":"assess"}]},"how-do-major-and-minor-sound-different-t":{"hash":"fe586af4c20d","tags":[{"fw":"fl","code":"MU.4.C.1.2","role":"assess"}]}}}</script>
+</body></html>

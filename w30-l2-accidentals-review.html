@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2 · Accidentals Review</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+
+.piano{position:relative;display:flex;justify-content:center;margin:16px auto;width:min(100%,560px);height:190px}
+.wk{flex:1;border:2px solid #333;background:#fff;border-radius:0 0 8px 8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:800;cursor:pointer}
+.wk.hit{background:var(--green-l)}
+.bk{position:absolute;top:0;width:9%;height:115px;background:#222;border-radius:0 0 6px 6px;cursor:pointer}
+.bk.hit{background:var(--purple)}
+.big{font-size:34px;text-align:center;font-weight:900}
+.sym{font-size:70px;line-height:1;color:var(--purple);text-align:center}
+.tgt{font-size:44px;text-align:center;font-weight:900;color:var(--purple);margin:6px}
+
+</style></head>
+<body data-lesson="mi2s2-w30-l2">
+<header class="top"><div><div class="brand">OPTIMA ACADEMY ONLINE · MUSIC INTERMEDIATE II</div><h1><a href="index.html" title="Back to the Spring map">Lesson 2 · Accidentals Review</a></h1><div class="meta">Week 30 · The Brass Parade · Lesson 2 of 2 · 10 points · about 20 minutes</div></div>
+<div class="tools"><button class="btn ghost" id="fs-btn">⛶ Full screen</button></div></header>
+<div class="progress"><div class="bar"><div class="fill"></div></div><nav class="path"></nav></div>
+<main>
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD &mdash; LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<section class="tab" data-title="Warm-up">
+<h2>♯ ♭ ♮ Accidentals review</h2><div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to tell what a sharp, a flat and a natural do to a note.</li><li>I will be able to write the names of notes with sharps, flats and naturals in our letter format.</li><li>I will be able to find sharps and flats on a keyboard.</li></ul></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Time to polish your skills! Sharps, flats and naturals are tricky, so we practice them again. Remember: a <b>sharp</b> raises a note, a <b>flat</b> lowers it, and a <b>natural</b> cancels them. Say them out loud as you tap.</div></div><p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p><div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div><div class="grid g3"><div class="card"><div class="sym">♯</div><div class="word">Sharp</div><p>Goes up, like climbing a step.</p><button class="btn green" data-pl="1">▶ Hear C, then C♯</button></div><div class="card"><div class="sym">♭</div><div class="word">Flat</div><p>Goes down, like stepping down.</p><button class="btn green" data-pl="-1">▶ Hear E, then E♭</button></div><div class="card"><div class="sym">♮</div><div class="word">Natural</div><p>Cancels them. The note is plain again.</p><button class="btn green" data-pl="0">▶ Hear F♯, then F</button></div></div><h3>Watch: sharps, flats and naturals</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/WOvy0WxcpKU" title="Sharps, Flats, and Naturals" allowfullscreen></iframe></div><p class="credit"><a href="https://www.youtube.com/watch?v=WOvy0WxcpKU" target="_blank" rel="noopener">▶ Watch on YouTube</a> · Video hosted on YouTube. It belongs to its creator and is shared here for learning.</p><div class="act g"><span class="num">2</span><h3>Quick check</h3><p>A sharp ___ a note.</p><div class="choice" data-q="a" data-label="Sharp" data-ans="Raises it" data-ok="Yes! A sharp raises a note." data-no="Sharp pushes up."><button>Erases it</button><button>Lowers it</button><button>Raises it</button><button>Repeats it</button></div><p>A natural sign...</p><div class="choice" data-q="b" data-label="Natural" data-ans="Cancels a sharp or a flat" data-ok="Right!" data-no="A natural makes the note plain again."><button>Makes a note louder</button><button>Makes a note faster</button><button>Raises a note two steps</button><button>Cancels a sharp or a flat</button></div></div><div class="next"><button class="btn">Continue to Name the Notes →</button></div>
+</section>
+<section class="tab" data-title="Name the Notes">
+<h2>🔤 Letter names</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>In writing, we use simple letters so anyone can read them on a keyboard. We put a small mark after the letter. We write <b>A#</b> for A sharp and <b>Bb</b> for B flat. A natural is written with an <b>n</b>, like <b>Cn</b>. Now name these six notes.</div></div><div class="act g"><span class="num">3</span><h3>Label each note</h3><p>Write a sharp as #, a flat as b, and a natural as n.</p><p>1. A, raised a half step</p><div class="choice" data-q="n1" data-label="A, raised a half step" data-ans="A#" data-ok="Yes! That is A#." data-no="Raised means sharp. Sharp uses #."><button>A#</button><button>Ab</button><button>An</button><button>AA</button></div><p>2. B, lowered a half step</p><div class="choice" data-q="n2" data-label="B, lowered a half step" data-ans="Bb" data-ok="Yes! That is Bb." data-no="Lowered means flat. Flat uses b."><button>B#</button><button>Bb</button><button>Bn</button><button>BB</button></div><p>3. C, with a natural sign</p><div class="choice" data-q="n3" data-label="C, with a natural sign" data-ans="Cn" data-ok="Yes! That is Cn." data-no="Natural uses n. It cancels a sharp or flat."><button>C#</button><button>Cb</button><button>Cn</button><button>CC</button></div><p>4. F, raised a half step</p><div class="choice" data-q="n4" data-label="F, raised a half step" data-ans="F#" data-ok="Yes! That is F#." data-no="Raised means sharp."><button>Fb</button><button>F#</button><button>Fn</button><button>FF</button></div><p>5. E, lowered a half step</p><div class="choice" data-q="n5" data-label="E, lowered a half step" data-ans="Eb" data-ok="Yes! That is Eb." data-no="Lowered means flat."><button>E#</button><button>Eb</button><button>En</button><button>EE</button></div><p>6. G, with a natural sign</p><div class="choice" data-q="n6" data-label="G, with a natural sign" data-ans="Gn" data-ok="Yes! That is Gn." data-no="Natural uses n."><button>G#</button><button>Gb</button><button>Gn</button><button>GG</button></div></div><details class="ask"><summary>💬 Ask Ms. Melody</summary><div class="qs"><button data-a="A half step is the smallest move on a piano. It goes to the very next key, even a black one.">What is a half step?</button><button data-a="A black key can be a sharp of the note on its left or a flat of the note on its right. It sounds the same either way.">Why do some notes have two names?</button><button data-a="Sharp pushes a note up. Flat falls down. Say it out loud as you write.">How do I remember sharp and flat?</button></div><div class="ans"></div></details><div class="next"><button class="btn">Continue to Find the Key →</button></div>
+</section>
+<section class="tab" data-title="Find the Key">
+<h2>🎹 Find the key</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Now find each note on the keyboard. Read the target, then tap the right key. The black keys are the sharps and flats. You will hear the key you tap.</div></div><div class="act"><span class="num">4</span><div class="tgt" id="tgt">Press Start</div><div class="piano" id="piano"></div><div class="fb" id="gfb"></div><div style="text-align:center"><button class="btn green" id="gstart">▶ Start</button></div></div><div class="act g4"><h3>⭐ Grade 4 Challenge</h3><p>Write a short paragraph (3 to 5 sentences) that explains the difference between a sharp, a flat, and a natural. Give one example of each in the written format, such as A#, Bb, and Cn. Then explain in one sentence why a French horn player might put a hand inside the bell.</p><textarea id="ans-g4" data-save="g4" data-label="Grade 4 Challenge: sharp, flat and natural paragraph" placeholder="A sharp raises a note. For example, A# ..."></textarea></div><div class="next"><button class="btn">Continue to My Notes →</button></div>
+</section>
+<section class="tab" data-title="My Notes">
+<h2>📝 My accidentals notes</h2><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Now put it in your own words. Short, clear sentences are best.</div></div><div class="act g"><span class="num">5</span><h3>Label the six notes in our letter format.</h3><p>A sharp, B flat, C natural, F sharp, E flat, G natural. Type one label for each.</p><input type="text" data-save="lab1" data-label="Label 1" placeholder="Label 1"><input type="text" data-save="lab2" data-label="Label 2" placeholder="Label 2"><input type="text" data-save="lab3" data-label="Label 3" placeholder="Label 3"><input type="text" data-save="lab4" data-label="Label 4" placeholder="Label 4"><input type="text" data-save="lab5" data-label="Label 5" placeholder="Label 5"><input type="text" data-save="lab6" data-label="Label 6" placeholder="Label 6"><h3>Tell what a sharp, a flat and a natural do.</h3><textarea id="ans-what" data-save="what" data-label="What sharps, flats and naturals do" placeholder="A sharp ... A flat ... A natural ..."></textarea></div><div class="act"><span class="num">6</span><h3>Before you turn in</h3><div class="checklist"><label><input type="checkbox"> I labeled all six notes.</label><label><input type="checkbox"> I found the keys on the keyboard.</label><label><input type="checkbox"> I told what all three symbols do.</label></div><p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p><button class="btn green" id="pdfBtn">📄 Save my PDF</button></div><div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>You kept trying, and that is perseverance. Well done!</div></div>
+</section>
+</main>
+<footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser or recorded for this course. Instrument photos: The Metropolitan Museum of Art, public domain. Videos belong to their creators.</footer>
+<script src="kit.js"></script>
+<script>
+const SEMI=(f,n)=>f*Math.pow(2,n/12);
+function brass(freq,dur=1,vol=.2){const c=ac(),t=c.currentTime,o=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o2.type='square';o.frequency.value=freq;o2.frequency.value=freq*1.002;f.type='lowpass';f.Q.value=2;f.frequency.setValueAtTime(freq*1.5,t);f.frequency.linearRampToValueAtTime(Math.min(5000,freq*7),t+.12);f.frequency.linearRampToValueAtTime(freq*3,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.setValueAtTime(vol,Math.max(t+.07,t+dur-.12));g.gain.linearRampToValueAtTime(0,t+dur);o.connect(f);o2.connect(f);f.connect(g);g.connect(c.destination);[o,o2].forEach(x=>{x.start(t);x.stop(t+dur+.05)})}
+function hear(name,fb,max){let done=false;const go=()=>{if(!done){done=true;try{fb&&fb()}catch(e){}}};try{const a=new Audio('audio/'+name+'.mp3');a.addEventListener('error',go);const p=a.play();if(p&&p.catch)p.catch(go);if(max)setTimeout(()=>a.pause(),max*1000)}catch(e){go()}}
+
+const SIGN={'1':[NOTE.C4,1],'-1':[NOTE.E4,-1]};
+document.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{const s=b.dataset.pl;let a,c;if(s==='0'){a=SEMI(NOTE.F4,1);c=NOTE.F4}else{a=SIGN[s][0];c=SEMI(a,SIGN[s][1])}brass(a,.8,.16);setTimeout(()=>brass(c,.9,.16),1000)});
+const KEYS=[['C',0,1],['C#',1,0],['D',2,1],['D#',3,0],['E',4,1],['F',5,1],['F#',6,0],['G',7,1],['G#',8,0],['A',9,1],['A#',10,0],['B',11,1]];
+const pn=document.getElementById('piano');let wn=0;const WH=KEYS.filter(k=>k[2]);
+const pos={};WH.forEach(k=>{const e=document.createElement('div');e.className='wk';e.textContent=k[0];e.dataset.s=k[1];pn.appendChild(e);pos[k[1]]=e});
+KEYS.filter(k=>!k[2]).forEach(k=>{const idx=WH.findIndex(w=>w[1]===k[1]-1)+1;const e=document.createElement('div');e.className='bk';e.dataset.s=k[1];e.style.left=(idx/7*100-4.5)+'%';e.setAttribute('aria-label',k[0]);pn.appendChild(e)});
+const TG=[['F sharp (F#)',6],['B flat (Bb)',10],['E flat (Eb)',3],['G natural (G)',7],['A sharp (A#)',10],['C sharp (C#)',1]];let r=-1,score=0,live=false;const tgt=document.getElementById('tgt'),gfb=document.getElementById('gfb');
+function nextR(){r++;if(r>=TG.length){live=false;tgt.textContent='Finished! '+score+' of '+TG.length;localStorage.setItem('mi2s-w30-l2:score',score+' of '+TG.length);gfb.className='fb ok';gfb.textContent='Great reading!';return}tgt.textContent='Find '+TG[r][0];gfb.className='fb';gfb.textContent='';}
+document.getElementById('gstart').onclick=()=>{r=-1;score=0;live=true;nextR()};
+pn.addEventListener('click',e=>{const k=e.target.closest('[data-s]');if(!k)return;const s=+k.dataset.s;brass(SEMI(NOTE.C4,s),.7,.16);k.classList.add('hit');setTimeout(()=>k.classList.remove('hit'),250);if(!live)return;
+ if(s===TG[r][1]){score++;gfb.className='fb ok';gfb.textContent='Yes! That is the key.'}else{gfb.className='fb no';gfb.textContent='Not that one. Black keys are sharps and flats. The answer was the '+(KEYS[TG[r][1]][2]?'white':'black')+' key.'}setTimeout(nextR,1200)});
+
+window.pdfExtra=()=>{const s=localStorage.getItem('mi2s-w30-l2:score');return `<h3>Find the key game</h3><p>${s||'(not played)'}</p>`};
+</script>
+<script type="application/json" id="obl-config">{"subject": "other", "lesson": "5013100-w30-l2-accidentals-review", "title": "Lesson 2 · Accidentals Review", "grading": {"points": 10}, "pad": {"paper": "lined", "required": false}}</script>
+<!-- OBL:start -->
+<link rel="stylesheet" href="obl/obl.css">
+<script src="obl/obl.js"></script>
+<script src="obl/obl-pad.js"></script>
+<!-- OBL:end -->
+<script type="application/json" id="optima-standards">{"schema":"optima-standards-inpage/1","course":"5013100","tagged":"2026-12-10","frameworks":[{"id":"fl","state":"FL","label":"Florida Course Standards (B.E.S.T. / NGSSS via CPALMS)"},{"id":"tx","state":"TX","label":"TEKS"},{"id":"al","state":"AL","label":"Alabama Course of Study"},{"id":"ar","state":"AR","label":"Arkansas Academic Standards"},{"id":"mo","state":"MO","label":"Missouri Learning Standards"}],"item":[],"blocks":{}}</script>
+</body></html>
