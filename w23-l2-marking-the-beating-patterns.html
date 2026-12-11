@@ -234,8 +234,8 @@ canvas{display:block;margin:0 auto;background:#fff;border:2px solid var(--line);
 <section class="tab" data-title="The Three Shapes">
   <h2>🔺 The three beating shapes</h2>
   <div class="goals"><div class="gh">🎯 Today's goals</div><ul><li>I will be able to say the two rules every conducting pattern follows.</li><li>I will be able to name the moves of the 2/4, 3/4 and 4/4 patterns.</li><li>I will be able to draw each pattern and mark the downbeat and the upbeat.</li></ul></div>
-  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>A <b>conducting pattern</b>, also called a <b>beating pattern</b>, is a shape you draw in the air with one hand to mark each beat in a measure. The number on top of the time signature tells you how many beats are in each measure, so it tells you which pattern to draw.</div></div>
-  <p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</p>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w23-l2-m1"><b class="name">Ms. Melody</b>A <b>conducting pattern</b>, also called a <b>beating pattern</b>, is a shape you draw in the air with one hand to mark each beat in a measure. The number on top of the time signature tells you how many beats are in each measure, so it tells you which pattern to draw.</div></div>
+  <p class="ainote">🤖 Ms. Melody is an AI tutor. Her picture and voice were made with AI, and her answers were written ahead of time for this lesson.</p>
   <div class="act"><span class="num">1</span><h3>Your name</h3><input type="text" data-save="name" placeholder="Your first and last name"></div>
   <div class="grid g2"><div class="card"><div style="font-size:44px">⬇️</div><div class="word">Rule 1</div><p>Beat 1 is always a clear motion <b>down</b>. It is the strongest beat, called the <b>downbeat</b>.</p></div><div class="card"><div style="font-size:44px">⬆️</div><div class="word">Rule 2</div><p>The last beat of the measure always <b>rises</b> back up. It is the <b>upbeat</b>. It gets you ready for the next downbeat.</p></div></div>
   <div class="shapes" id="shapes"></div>
@@ -251,7 +251,7 @@ canvas{display:block;margin:0 auto;background:#fff;border:2px solid var(--line);
 </section>
 <section class="tab" data-title="Draw and Label">
   <h2>✏️ Draw and label the patterns</h2>
-  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Now draw each pattern yourself. Pick a time signature. Press and drag inside the box. <b>Start at the top</b>, make beat 1 go <b>down</b>, and end with your hand going <b>up</b>. When you let go, I will check your drawing and save it for your PDF.</div></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w23-l2-m2"><b class="name">Ms. Melody</b>Now draw each pattern yourself. Pick a time signature. Press and drag inside the box. <b>Start at the top</b>, make beat 1 go <b>down</b>, and end with your hand going <b>up</b>. When you let go, I will check your drawing and save it for your PDF.</div></div>
   <div class="act"><span class="num">4</span><h3>Draw it</h3><div class="choice sig" id="dsigs"><button data-n="2">2/4</button><button data-n="3">3/4</button><button data-n="4" class="right">4/4</button></div><canvas id="dv" width="420" height="320" style="cursor:crosshair"></canvas><div class="fb" id="dfb"></div><div style="text-align:center"><button class="btn ghost" id="dguide">👀 Show or hide the guide</button> <button class="btn ghost" id="dclr">↺ Clear</button></div></div>
   <div class="act g"><span class="num">5</span><h3>Label the beats</h3><p>Label each pattern in words. Number every beat and say which way the hand moves.</p><textarea id="ans-moves" data-save="moves" data-label="The moves of each pattern" placeholder="2/4: 1 down, 2 up
 3/4: 1 ..., 2 ..., 3 ...
@@ -262,14 +262,14 @@ canvas{display:block;margin:0 auto;background:#fff;border:2px solid var(--line);
 </section>
 <section class="tab" data-title="Mirror the Conductor">
   <h2>🪞 Mirror the conductor</h2>
-  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Step into the rehearsal room. The gold dot is the conductor's hand. <b>Tap the big button exactly when the dot reaches each numbered point.</b> Beat 1 is the dot at the bottom. You get four clicks to set the speed first.</div></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w23-l2-m3"><b class="name">Ms. Melody</b>Step into the rehearsal room. The gold dot is the conductor's hand. <b>Tap the big button exactly when the dot reaches each numbered point.</b> Beat 1 is the dot at the bottom. You get four clicks to set the speed first.</div></div>
   <div class="room" id="room" data-obl-immersive="rehearsal room: mirror the conductor and tap on each beat of 2/4, 3/4 and 4/4"><div class="choice" id="msig" style="justify-content:center"><button data-n="2">2/4</button><button data-n="3">3/4</button><button data-n="4" class="right">4/4</button></div><div class="choice" id="mtmp" style="justify-content:center"><button data-ms="900">Slow</button><button data-ms="700" class="right">Medium</button></div><canvas id="mc" width="420" height="300"></canvas><div><button class="btn tapbtn" id="mtap">👆 TAP ON THE BEAT</button></div><div class="fb" id="mfb" style="color:#1d2330"></div><button class="btn green" id="mgo">▶ Start (4 measures)</button></div>
   <div class="act g"><span class="num">7</span><h3>Think about it</h3><p>What does mirroring the conductor teach your hands and feet?</p><div class="choice" data-q="mir" data-label="Why mirror the conductor" data-ans="To land on every beat at the right time" data-ok="Yes! Good musicians arrive on the beat together." data-no="Think about the gold dot. Where should your tap land?"><button>To land on every beat at the right time</button><button>To play faster than the conductor</button><button>To skip beat 1</button><button>To change the time signature</button></div></div>
   <div class="next"><button class="btn">Continue to Mid-Quarter Check 2 →</button></div>
 </section>
 <section class="tab" data-title="Mid-Quarter Check 2">
   <h2>⭐ Mid-Quarter Check, part 2</h2>
-  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Here are three more questions for the mid-quarter check. They look back at Module 21 and at this week.</div></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w23-l2-m4"><b class="name">Ms. Melody</b>Here are three more questions for the mid-quarter check. They look back at Module 21 and at this week.</div></div>
   <div class="act g"><span class="num">8</span><h3>Questions 5 to 7</h3><p><b>5.</b> Many K-Pop songs repeat a catchy section called the...</p><div class="choice" data-q="mq5" data-label="Mid-Quarter Check 5: the chorus" data-ans="chorus" data-ok="Yes! The chorus (or hook) is the catchy part that repeats in the song." data-no="Not quite. The part that repeats and gets stuck in your head is the chorus."><button>measure</button><button>staff</button><button>chorus</button><button>clef</button></div><p><b>6.</b> In every conducting pattern, beat 1 always moves in which direction?</p><div class="choice" data-q="mq6" data-label="Mid-Quarter Check 6: direction of beat 1" data-ans="down" data-ok="Right! Beat 1 is a clear downward motion, called the downbeat." data-no="Try again. The strongest beat, beat 1, always moves down."><button>up</button><button>out to the side</button><button>in a circle</button><button>down</button></div><p><b>7.</b> Which conducting pattern makes the shape of a triangle (down, out, up)?</p><div class="choice" data-q="mq7" data-label="Mid-Quarter Check 7: triangle pattern" data-ans="the 3/4 pattern" data-ok="Yes! The 3/4 pattern is down, out, up, which traces a triangle." data-no="Not quite. Count to three: down, out, up makes a triangle. That is 3/4."><button>the 3/4 pattern</button><button>the 2/4 pattern</button><button>the 4/4 pattern</button><button>the 5/4 pattern</button></div></div>
   <div class="next"><button class="btn">Continue to My Notes →</button></div>
 </section>
@@ -281,7 +281,7 @@ canvas{display:block;margin:0 auto;background:#fff;border:2px solid var(--line);
     <p>Tap <b>Save my PDF</b>. Then upload the PDF to this lesson's assignment.</p>
     <button class="btn green" id="pdfBtn">📄 Save my PDF</button>
   </div>
-  <div class="melody"><div class="avatar">♪</div><div class="bubble"><b class="name">Ms. Melody</b>Your hand knows the shapes! Next you will read music and conduct at the same time.</div></div>
+  <div class="melody"><div class="avatar">♪</div><div class="bubble" data-voice="w23-l2-m5"><b class="name">Ms. Melody</b>Your hand knows the shapes! Next you will read music and conduct at the same time.</div></div>
 </section>
 </main>
 <footer>Music Intermediate II · Optima Academy Online · Academic Design and Curriculum · Sounds on this page are made by your browser. Videos belong to their creators.</footer>

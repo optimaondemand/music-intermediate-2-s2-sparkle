@@ -124,7 +124,7 @@ document.getElementById('fs-btn').onclick = () => document.fullscreenElement ? d
   box.innerHTML = '<div class="mm-head"><span class="mm-face big" aria-hidden="true"></span><div><b>Ms. Melody <span class="ai-badge">AI tutor</span></b><span>Pick a question. I always write back!</span></div>' +
     '<button type="button" class="mm-x" aria-label="Close">&times;</button><i class="mm-n n1">&#9834;</i><i class="mm-n n2">&#9835;</i><i class="mm-n n3">&#10022;</i></div>' +
     '<div class="mm-thread" aria-live="polite"><div class="mm-msg her"><span class="mm-face sm" aria-hidden="true"></span><p>Hello, musician! What are you wondering about?</p></div></div>' +
-    '<div class="mm-ainote">Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson.</div>' +
+    '<div class="mm-ainote">Ms. Melody is an AI tutor. Her picture and voice were made with AI, and her answers were written ahead of time for this lesson.</div>' +
     '<div class="mm-notes"><div class="mm-lab">Your question notes</div>' + QS.map((x, i) => '<button type="button" class="mm-note" data-i="' + i + '" style="--r:' + ((i % 3) - 1) * 2 + 'deg">' + esc(x.q) + '</button>').join('') + '</div>';
   document.body.append(tab, box);
   const thread = box.querySelector('.mm-thread');
@@ -193,7 +193,7 @@ const pdfB = document.getElementById('pdfBtn'); if (pdfB) pdfB.onclick = () => {
 (()=>{const m=document.createElement('div');m.className='motes';for(let i=0;i<14;i++){const d=document.createElement('i');d.style.left=(Math.random()*100)+'%';d.style.animationDelay=(-Math.random()*14)+'s';d.style.animationDuration=(10+Math.random()*10)+'s';m.appendChild(d);}document.body.prepend(m);})();
 
 /* AI tutor badge beside Ms. Melody's name in every bubble */
-document.querySelectorAll('.bubble b.name').forEach(n=>{ if(n.querySelector('.ai-badge'))return; const s=document.createElement('span'); s.className='ai-badge'; s.textContent='AI tutor'; s.title="Ms. Melody is an AI tutor. Her picture was made with AI, and her answers were written ahead of time for this lesson."; n.appendChild(s); });
+document.querySelectorAll('.bubble b.name').forEach(n=>{ if(n.querySelector('.ai-badge'))return; const s=document.createElement('span'); s.className='ai-badge'; s.textContent='AI tutor'; s.title="Ms. Melody is an AI tutor. Her picture and voice were made with AI, and her answers were written ahead of time for this lesson."; n.appendChild(s); });
 
 /* Magnifying glass for look-closely images: <img data-zoom> (optional data-zoom="3") */
 document.querySelectorAll('img[data-zoom]').forEach(img=>{
