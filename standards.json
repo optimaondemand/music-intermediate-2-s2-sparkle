@@ -39,7 +39,7 @@
    "file": "us-mo/mls/music/general-music-grade-4.json"
   }
  ],
- "tagged": "2026-12-10",
+ "tagged": "2026-12-11",
  "method": "Claude-proposed at build time. Each tag names its framework, quotes verbatim evidence from its own block, and passed the tag validator. status stays proposed until a reviewer confirms it in the Standards Audit.",
  "lessons": {
   "w26-l1-cello-and-double-bass.html": {
@@ -91,8 +91,8 @@
     {
      "id": "meet-the-giants-of-the-strings",
      "label": "🏔️ Meet the giants of the strings",
-     "hash": "6b9d9399b8dc",
-     "words": 113,
+     "hash": "1862969ed967",
+     "words": 115,
      "tags": []
     },
     {
@@ -260,8 +260,8 @@
     {
      "id": "warm-up-the-reading-sprint",
      "label": "⚡ Warm up: the reading sprint",
-     "hash": "8ef89889ae32",
-     "words": 113,
+     "hash": "f745aa63f0c7",
+     "words": 115,
      "tags": []
     },
     {
@@ -422,8 +422,8 @@
     {
      "id": "meet-the-flute-and-the-oboe",
      "label": "🪈 Meet the flute and the oboe",
-     "hash": "48de3326b774",
-     "words": 117,
+     "hash": "777f166e3a2f",
+     "words": 119,
      "tags": []
     },
     {
@@ -583,8 +583,8 @@
     {
      "id": "instruments-that-tell-a-story",
      "label": "🎭 Instruments that tell a story",
-     "hash": "f22b7990a232",
-     "words": 122,
+     "hash": "48cbc8bc466d",
+     "words": 124,
      "tags": [
       {
        "fw": "ar",
@@ -700,8 +700,8 @@
     {
      "id": "steps-and-leaps-the-third",
      "label": "🦘 Steps and leaps: the third",
-     "hash": "f5196f01dc10",
-     "words": 125,
+     "hash": "fa669f476ada",
+     "words": 127,
      "tags": []
     },
     {
@@ -862,8 +862,8 @@
     {
      "id": "meet-the-clarinet",
      "label": "🎷 Meet the clarinet",
-     "hash": "d96a12c30c2e",
-     "words": 108,
+     "hash": "219e0d58f526",
+     "words": 110,
      "tags": []
     },
     {
@@ -1018,8 +1018,8 @@
     {
      "id": "meet-the-bassoon",
      "label": "🌲 Meet the bassoon",
-     "hash": "a8ca07542839",
-     "words": 123,
+     "hash": "e3960adae994",
+     "words": 125,
      "tags": [
       {
        "fw": "tx",
@@ -1173,8 +1173,8 @@
     {
      "id": "the-space-between-notes",
      "label": "📏 The space between notes",
-     "hash": "c4a2a2e90214",
-     "words": 111,
+     "hash": "749c800b0df2",
+     "words": 113,
      "tags": []
     },
     {
@@ -1321,8 +1321,8 @@
     {
      "id": "the-brass-parade-begins",
      "label": "🎺 The Brass Parade begins",
-     "hash": "1181219f7ae6",
-     "words": 113,
+     "hash": "fb976d836843",
+     "words": 115,
      "tags": []
     },
     {
@@ -1450,8 +1450,8 @@
     {
      "id": "three-tiny-symbols",
      "label": "♯ ♭ ♮ Three tiny symbols",
-     "hash": "d1c1420331b0",
-     "words": 131,
+     "hash": "07f505a385fd",
+     "words": 133,
      "tags": []
     },
     {
@@ -1584,8 +1584,8 @@
     {
      "id": "the-curly-horn",
      "label": "📯 The curly horn",
-     "hash": "971e07d16441",
-     "words": 105,
+     "hash": "da442638998c",
+     "words": 107,
      "tags": [
       {
        "fw": "fl",
@@ -1697,8 +1697,8 @@
     {
      "id": "accidentals-review",
      "label": "♯ ♭ ♮ Accidentals review",
-     "hash": "189efcc4fc70",
-     "words": 122,
+     "hash": "308ef9877981",
+     "words": 124,
      "tags": []
     },
     {
@@ -1793,8 +1793,8 @@
     {
      "id": "the-slide",
      "label": "🎺 The slide!",
-     "hash": "7aac621fddfd",
-     "words": 107,
+     "hash": "0c06935a387a",
+     "words": 109,
      "tags": [
       {
        "fw": "fl",
@@ -1907,8 +1907,8 @@
     {
      "id": "read-the-notes-out-loud",
      "label": "📖 Read the notes out loud",
-     "hash": "6ddba31f4bc4",
-     "words": 146,
+     "hash": "9378efaf4001",
+     "words": 148,
      "tags": []
     },
     {
@@ -2005,8 +2005,8 @@
     {
      "id": "the-biggest-brass-instrument",
      "label": "🎺 The biggest brass instrument",
-     "hash": "c0c1b2a55406",
-     "words": 113,
+     "hash": "3069dc9b41ba",
+     "words": 115,
      "tags": [
       {
        "fw": "fl",
@@ -2146,8 +2146,8 @@
     {
      "id": "train-your-ears",
      "label": "👂 Train your ears",
-     "hash": "fe7eeee6e65e",
-     "words": 139,
+     "hash": "d70386801bfd",
+     "words": 141,
      "tags": [
       {
        "fw": "tx",
@@ -2317,8 +2317,8 @@
     {
      "id": "welcome-to-the-percussion-workshop",
      "label": "🥁 Welcome to the Percussion Workshop",
-     "hash": "984c7f23d496",
-     "words": 105,
+     "hash": "f4c66c8cce87",
+     "words": 107,
      "tags": []
     },
     {
@@ -2503,8 +2503,8 @@
     {
      "id": "a-staircase-of-sound",
      "label": "🎹 A staircase of sound",
-     "hash": "91e2da0c263a",
-     "words": 125,
+     "hash": "e75a71390c03",
+     "words": 127,
      "tags": []
     },
     {
@@ -2690,8 +2690,8 @@
     {
      "id": "the-beat-bank",
      "label": "🏦 The Beat Bank",
-     "hash": "6e68cfaef662",
-     "words": 132,
+     "hash": "66e0100b3338",
+     "words": 134,
      "tags": []
     },
     {
@@ -2900,8 +2900,8 @@
     {
      "id": "lines-and-spaces",
      "label": "📏 Lines and spaces",
-     "hash": "f3e70de6354c",
-     "words": 118,
+     "hash": "93aeea6c0668",
+     "words": 120,
      "tags": [
       {
        "fw": "tx",
@@ -3159,8 +3159,8 @@
     {
      "id": "the-four-parts",
      "label": "🧱 The four parts",
-     "hash": "b4811a3459b4",
-     "words": 123,
+     "hash": "6d6b13ecbabe",
+     "words": 125,
      "tags": []
     },
     {
@@ -3393,8 +3393,8 @@
     {
      "id": "the-hall-of-musicians",
      "label": "🏛️ The Hall of Musicians",
-     "hash": "90a5940cbbc5",
-     "words": 113,
+     "hash": "4e320eb01818",
+     "words": 115,
      "tags": []
     },
     {
@@ -3569,8 +3569,8 @@
     {
      "id": "four-families",
      "label": "🎻 Four families",
-     "hash": "73ba0ac2d353",
-     "words": 111,
+     "hash": "6c938f47d018",
+     "words": 113,
      "tags": []
     },
     {
@@ -3793,8 +3793,8 @@
     {
      "id": "ear-training",
      "label": "👂 Ear training",
-     "hash": "397467625eb2",
-     "words": 124,
+     "hash": "eaaec14a40ad",
+     "words": 126,
      "tags": []
     },
     {
@@ -4052,8 +4052,8 @@
     {
      "id": "look-how-far-you-have-come",
      "label": "🌟 Look how far you have come",
-     "hash": "c5720d469f02",
-     "words": 124,
+     "hash": "7e1d7ee0d17e",
+     "words": 126,
      "tags": []
     },
     {
@@ -4249,8 +4249,8 @@
     {
      "id": "your-year-end-music-project",
      "label": "🌟 Your year-end music project",
-     "hash": "db4af152b1aa",
-     "words": 118,
+     "hash": "d22540bb842e",
+     "words": 120,
      "tags": []
     },
     {
@@ -4440,8 +4440,8 @@
     {
      "id": "review-the-staff-is-a-treasure-map",
      "label": "🗺️ Review: the staff is a treasure map",
-     "hash": "79b992701831",
-     "words": 142,
+     "hash": "7329fb0c614d",
+     "words": 144,
      "tags": []
     },
     {
@@ -4597,8 +4597,8 @@
     {
      "id": "how-long-does-each-note-last",
      "label": "⏱️ How long does each note last?",
-     "hash": "f475add0a260",
-     "words": 130,
+     "hash": "c3dd87533315",
+     "words": 132,
      "tags": [
       {
        "fw": "tx",
@@ -4788,8 +4788,8 @@
     {
      "id": "the-solfege-ladder",
      "label": "🪜 The solfege ladder",
-     "hash": "615d1c5b68c7",
-     "words": 132,
+     "hash": "fb85a36941d3",
+     "words": 134,
      "tags": []
     },
     {
@@ -5004,8 +5004,8 @@
     {
      "id": "memory-tricks-for-rhythm",
      "label": "🍎 Memory tricks for rhythm",
-     "hash": "0661e89fd069",
-     "words": 138,
+     "hash": "e3aa4cfbe492",
+     "words": 140,
      "tags": [
       {
        "fw": "tx",
@@ -5185,8 +5185,8 @@
     {
      "id": "the-dot-adds-half-again",
      "label": "🔴 The dot adds half again",
-     "hash": "5fadf1361e71",
-     "words": 125,
+     "hash": "a90297630d94",
+     "words": 127,
      "tags": [
       {
        "fw": "tx",
@@ -5359,8 +5359,8 @@
     {
      "id": "rhythmic-dictation",
      "label": "👂 Rhythmic dictation",
-     "hash": "410a20d6563e",
-     "words": 112,
+     "hash": "9c46c7d1abbb",
+     "words": 114,
      "tags": [
       {
        "fw": "tx",
@@ -5500,8 +5500,8 @@
     {
      "id": "k-pop-around-the-world",
      "label": "🌏 K-Pop around the world",
-     "hash": "53e1e51e4f66",
-     "words": 113,
+     "hash": "30d08385f7b2",
+     "words": 115,
      "tags": []
     },
     {
@@ -5685,8 +5685,8 @@
     {
      "id": "the-parts-of-a-song",
      "label": "🧱 The parts of a song",
-     "hash": "94143e935c55",
-     "words": 126,
+     "hash": "ee6567eb5621",
+     "words": 128,
      "tags": [
       {
        "fw": "tx",
@@ -5855,8 +5855,8 @@
     {
      "id": "warm-up-your-note-reading",
      "label": "🎼 Warm up your note reading",
-     "hash": "323331690ff7",
-     "words": 131,
+     "hash": "ec10498dbf13",
+     "words": 133,
      "tags": [
       {
        "fw": "tx",
@@ -6044,8 +6044,8 @@
     {
      "id": "who-keeps-everyone-together",
      "label": "🪄 Who keeps everyone together?",
-     "hash": "76aee9c266f1",
-     "words": 114,
+     "hash": "266e0d7fbfd0",
+     "words": 116,
      "tags": []
     },
     {
@@ -6181,8 +6181,8 @@
     {
      "id": "listen-for-the-strong-beat",
      "label": "👂 Listen for the strong beat",
-     "hash": "91a10dd4f524",
-     "words": 136,
+     "hash": "73b25c1fde2a",
+     "words": 138,
      "tags": [
       {
        "fw": "fl",
@@ -6346,8 +6346,8 @@
     {
      "id": "say-the-rhythm",
      "label": "🗣️ Say the rhythm",
-     "hash": "2d278a1e7ce4",
-     "words": 148,
+     "hash": "0e86189220cf",
+     "words": 150,
      "tags": [
       {
        "fw": "tx",
@@ -6569,8 +6569,8 @@
     {
      "id": "how-long-is-each-note",
      "label": "🎼 How long is each note?",
-     "hash": "d6525f7b8a13",
-     "words": 146,
+     "hash": "62a9c633270a",
+     "words": 148,
      "tags": []
     },
     {
@@ -6724,8 +6724,8 @@
     {
      "id": "the-three-beating-shapes",
      "label": "🔺 The three beating shapes",
-     "hash": "bcc2c31003b4",
-     "words": 129,
+     "hash": "a395a7916a1f",
+     "words": 131,
      "tags": [
       {
        "fw": "fl",
@@ -6903,8 +6903,8 @@
     {
      "id": "read-and-conduct",
      "label": "🎶 Read and conduct",
-     "hash": "d71e4111f138",
-     "words": 126,
+     "hash": "e490ce763127",
+     "words": 128,
      "tags": [
       {
        "fw": "tx",
@@ -7131,8 +7131,8 @@
     {
      "id": "your-backstage-pass-is-ready",
      "label": "🎟️ Your backstage pass is ready",
-     "hash": "44656edfe76c",
-     "words": 122,
+     "hash": "2e2fc7bdb891",
+     "words": 124,
      "tags": []
     },
     {
@@ -7327,8 +7327,8 @@
     {
      "id": "a-trip-to-venice-italy",
      "label": "🚤 A trip to Venice, Italy",
-     "hash": "7caa481b49c5",
-     "words": 120,
+     "hash": "79b533b879c9",
+     "words": 122,
      "tags": []
     },
     {
@@ -7549,8 +7549,8 @@
     {
      "id": "meet-the-violin-and-the-viola",
      "label": "🎻 Meet the violin and the viola",
-     "hash": "ba1a31c91b4e",
-     "words": 118,
+     "hash": "63abcae6aaf9",
+     "words": 120,
      "tags": []
     },
     {
@@ -7726,8 +7726,8 @@
     {
      "id": "lines-and-spaces-of-the-treble-clef",
      "label": "🎼 Lines and spaces of the treble clef",
-     "hash": "06bab66d2d81",
-     "words": 122,
+     "hash": "14a4083c8a10",
+     "words": 124,
      "tags": []
     },
     {
